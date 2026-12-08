@@ -195,6 +195,51 @@ python tools/dexpi_export.py     # DEXPI 1.3
 python tools/dexpi2_export.py    # DEXPI 2.0.1
 ```
 
+#### DEXPI 2.0.1 file layout
+
+Each file in `docs/pid/dexpi2/` holds one drawing (one unit) and is self-contained:
+
+```
+Model  name="NVR_PID_11_01"  uri="urn:nvr:pid:NVR-PID-11-01"
+├─ Import  Core, Plant                       https://data.dexpi.org/models/2.0.1/…
+├─ ClassExtension NvrInstrument              extra properties on ProcessInstrumentationFunction
+└─ Object Core/EngineeringModel
+   ├─ ConceptualModel → Plant/PlantModel     the plant data
+   │  ├─ PlantStructureItems                 ProcessPlant Plant_NVR, PlantArea Area_A10, PlantSection Section_U11
+   │  ├─ MetaData, Notes                     title block (drawing number, revision, date) and drawing notes
+   │  ├─ TaggedPlantItems                    equipment EQ_11_P101 …, each with
+   │  │    └─ Nozzles                        ProcessNozzle N1/N2/N3 (process lines) and one InstrumentNozzle per sensor
+   │  ├─ PipingNetworkSystems                one per process line (PNS_U11_k) → Segment →
+   │  │    ├─ Items                          GlobeValve control valves, Flow In/Out PipeOffPageConnector
+   │  │    └─ Connections                    Pipe, from nozzle/valve node to the next
+   │  ├─ ProcessInstrumentationFunctions     one per instrument (PIF_11_TI061 …), with
+   │  │    ├─ ProcessSignalGeneratingFunctions + MeasuringLineFunction   sensor on its instrument nozzle
+   │  │    └─ ActuatingFunction + SignalConveyingFunction                for control loops
+   │  ├─ ActuatingSystems                    ControlledActuator → OperatedValveReference to the valve
+   │  └─ InstrumentationLoopFunctions        one per control loop
+   ├─ Diagram → Core/Diagram.Diagram         the drawing (mm, origin top left, y down)
+   │  └─ Groups                              Border (frame + title block), Label, and one RepresentationGroup per
+   │                                         plant object (References Represents="#EQ_11_P101"), holding the
+   │                                         symbol (ShapeUsage), tag labels and pipe ConnectorLines
+   └─ ShapeCatalogues                        the symbols (pumps, vessels, instrument bubbles, valves, arrows)
+```
+
+**IDs** are stable and readable, so they can be used to look things up across files and runs:
+
+| Prefix | Object | Example |
+|---|---|---|
+| `EQ_` | equipment | `EQ_11_P101` (tag `11-P101`) |
+| `NZ_` | nozzle | `NZ_11_P101_N1`, `NZ_11_E101_I_061_TI` |
+| `PIF_` | instrument and its sub-functions | `PIF_11_TI061` (tag `11-TI061`) |
+| `V_` | control valve, actuating system | `V_11_TV011` |
+| `LOOP_` | control loop | `LOOP_11_TIC011` |
+| `PNS_` | process line, segment, pipe | `PNS_U11_2`, `PNS_U11_2_S1_P_1` |
+| `OPC_` | off-page connector | `OPC_NVR_PID_12_01_IN` |
+
+**OPC UA links.** Equipment carries a `PersistentIdentifier` with context `OPC UA NodeId` (for example `ns=2;s=NVR.A10.U11.11-P101`). Each instrument carries its tag (context `NVR instrument tag`) and one NodeId per signal, with context `OPC UA NodeId PV`, `SP`, `OP`, `CV` or `LV`. Extra instrument data uses the `NvrInstrument` extension: `/NvrInstrument.Service`, `.EngineeringUnit` and `.UpdateRate` as text, and `/NvrInstrument.Values` as a list of `Core/QualifiedValue` (range low/high, normal value, LL/L/H/HH alarm limits, each with a `DisplayText` such as `HH 321.9 degC`).
+
+**Between drawings.** A line leaving a sheet ends in a `FlowOutPipeOffPageConnector` numbered `<drawing>-OUT`; the next sheet starts with a `FlowInPipeOffPageConnector` numbered `<drawing>-IN`. Both hold a `PipeOffPageConnectorReferenceByNumber` that names the other drawing and connector. Connectors at the battery limit have no reference.
+
 #### Validation
 
 `tools/dexpi_validate.py` checks the exports against the official schemas: DEXPI 1.3 files against the Proteus 4.2 XSD, and DEXPI 2.0 files against the DEXPI 2.0.1 XSD plus the DEXPI 2.0.1 class model. The class model check covers what the XSD cannot: known concrete classes, properties that exist on the class, composition/reference/data used as declared, value and reference types, multiplicities, ids and enumeration literals. The schemas are not stored in this repository; `fetch_schemas.py` downloads pinned versions and checks their SHA-256 hashes:
