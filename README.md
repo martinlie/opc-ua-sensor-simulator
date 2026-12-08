@@ -153,6 +153,24 @@ Export the full tag list (NodeId, tag, kind, data type, unit, range, rate, descr
 python opc-ua-server.py --trains 10 --export-tags tags.csv
 ```
 
+## P&ID documentation
+
+[`docs/pid/NVR-PID.pdf`](docs/pid/NVR-PID.pdf) is a set of P&IDs for one train of the plant (`--trains 1`), made for testing tools and AI agents that combine documents with live OPC UA data:
+
+- a drawing list and a legend sheet
+- one A3 P&ID per unit (21 sheets): equipment, process lines with line numbers, control valves, off-page connectors and ISA 5.1 instrument bubbles
+- an instrument index with service, range, unit, normal value, LL/L/H/HH alarm limits, P&ID reference and OPC UA NodeId
+
+The same content is in [`docs/pid/sheets/`](docs/pid/sheets/) as one SVG per drawing (tags are text, so they can be extracted) and in [`docs/pid/instrument-index.csv`](docs/pid/instrument-index.csv). As on real drawings, bubbles show the instrument letters and number only: `TI 012` on sheet `NVR-PID-11-01` is tag `11-TI012`.
+
+Everything is generated from `plant.yaml`, so tags, ranges and alarm limits match the server (with the same `--config` and `--seed`). Regenerate after changing the plant:
+
+```bash
+python tools/pid_docs.py
+```
+
+The PDF is printed with a local Edge or Chrome; without one, use `--no-pdf` and print `NVR-PID.html` from a browser.
+
 ## Options
 
 ```

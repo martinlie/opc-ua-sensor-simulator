@@ -50,6 +50,19 @@ MESSAGES = [
 ]
 
 
+LIMIT_H, LIMIT_HH = 0.10, 0.18   # alarm limits from the normal value, as fraction of the range
+
+
+def limit_levels(base, lo, hi):
+    """Limit alarm settings {2: HH, 1: H, -1: L, -2: LL}. A limit on or beyond the range edge is disabled (+-inf)."""
+    base, lo, hi = (np.asarray(a, dtype=float) for a in (base, lo, hi))
+    span = hi - lo
+    hh, h = base + LIMIT_HH * span, base + LIMIT_H * span
+    l, ll = base - LIMIT_H * span, base - LIMIT_HH * span
+    return {2: np.where(hh < hi, hh, np.inf), 1: np.where(h < hi, h, np.inf),
+            -1: np.where(l > lo, l, -np.inf), -2: np.where(ll > lo, ll, -np.inf)}
+
+
 def _utc(t):
     return datetime.fromtimestamp(t, timezone.utc)
 
@@ -76,13 +89,7 @@ class AlarmEngine:
         self.a_idx = np.array([t.index for t in tags if t.kind == "pv" or t.index in loop_pv], dtype=int)
         base = np.array([tags[i].base for i in self.a_idx])
         span = sim.span[self.a_idx]
-        lo, hi = sim.lo[self.a_idx], sim.hi[self.a_idx]
-        # a limit that would sit on (or beyond) the range edge is disabled
-        up, down = base + np.array([[0.18], [0.10]]) * span, base - np.array([[0.18], [0.10]]) * span
-        self.lim = {
-            2: np.where(up[0] < hi, up[0], np.inf), 1: np.where(up[1] < hi, up[1], np.inf),
-            -1: np.where(down[1] > lo, down[1], -np.inf), -2: np.where(down[0] > lo, down[0], -np.inf),
-        }
+        self.lim = limit_levels(base, sim.lo[self.a_idx], sim.hi[self.a_idx])
         self.deadband = 0.01 * span
         self.a_state = np.zeros(len(self.a_idx), dtype=np.int8)
         self.a_bad = np.zeros(len(self.a_idx), dtype=bool)
