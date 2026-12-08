@@ -1,0 +1,2264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PlantModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="ProteusPIDSchema_4.2.xsd">
+ <PlantInformation SchemaVersion="4.2" OriginatingSystem="opc-ua-sensor-simulator" Date="2026-12-08" Time="00:00:00" Is3D="no" Units="Millimetre" Discipline="PID">
+  <UnitsOfMeasure Distance="Millimetre" />
+ </PlantInformation>
+ <Extent>
+  <Min X="0" Y="0" Z="0" />
+  <Max X="420" Y="297" Z="0" />
+ </Extent>
+ <Drawing Name="NVR-PID-62-01" Type="PID">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="0" Y="0" Z="0" />
+   <Max X="420" Y="297" Z="0" />
+  </Extent>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="DrawingNumberAssignmentClass" Format="string" Value="NVR-PID-62-01" AttributeURI="http://sandbox.dexpi.org/rdl/DrawingNumberAssignmentClass" />
+   <GenericAttribute Name="DrawingNameAssignmentClass" Format="string" Value="A60 OFFSITES - U62 BLENDING" AttributeURI="http://sandbox.dexpi.org/rdl/DrawingNameAssignmentClass" />
+   <GenericAttribute Name="RevisionNumberAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/RevisionNumberAssignmentClass" />
+   <GenericAttribute Name="DrawingSubTitleAssignmentClass" Format="string" Value="PIPING &amp; INSTRUMENTATION DIAGRAM" AttributeURI="http://sandbox.dexpi.org/rdl/DrawingSubTitleAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Plant" Format="string" Value="Nordvik Refinery (NVR), fictional, for testing" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62" />
+  </GenericAttributes>
+ </Drawing>
+ <Equipment ID="EQ-62-P101" ComponentClass="CentrifugalPump" ComponentClassURI="http://sandbox.dexpi.org/rdl/CentrifugalPump" ComponentName="pump">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="39.50" Y="210.75" Z="0" />
+   <Max X="56.50" Y="228.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="47.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-P101" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Centrifugal pump" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-P101-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="40.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-P101-N1-node0" Type="process">
+     <Position>
+      <Location X="40.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-P101-N1-node1" Type="process">
+     <Position>
+      <Location X="40.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-P101-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="56.50" Y="227.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-P101-N2-node0" Type="process">
+     <Position>
+      <Location X="56.50" Y="227.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-P101-N2-node1" Type="process">
+     <Position>
+      <Location X="56.50" Y="227.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-P102" ComponentClass="CentrifugalPump" ComponentClassURI="http://sandbox.dexpi.org/rdl/CentrifugalPump" ComponentName="pump">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="104.50" Y="210.75" Z="0" />
+   <Max X="121.50" Y="228.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="112.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-P102" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Centrifugal pump" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-P102-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="105.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-P102-N1-node0" Type="process">
+     <Position>
+      <Location X="105.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-P102-N1-node1" Type="process">
+     <Position>
+      <Location X="105.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-P102-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="121.50" Y="227.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-P102-N2-node0" Type="process">
+     <Position>
+      <Location X="121.50" Y="227.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-P102-N2-node1" Type="process">
+     <Position>
+      <Location X="121.50" Y="227.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-T101" ComponentClass="Tank" ComponentClassURI="http://sandbox.dexpi.org/rdl/Tank" ComponentName="tank">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="162.50" Y="206.75" Z="0" />
+   <Max X="192.50" Y="234.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="177.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-T101" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Storage tank" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-T101-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="162.50" Y="210.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-T101-N1-node0" Type="process">
+     <Position>
+      <Location X="162.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-T101-N1-node1" Type="process">
+     <Position>
+      <Location X="162.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-T101-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="192.50" Y="210.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-T101-N2-node0" Type="process">
+     <Position>
+      <Location X="192.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-T101-N2-node1" Type="process">
+     <Position>
+      <Location X="192.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-T102" ComponentClass="Tank" ComponentClassURI="http://sandbox.dexpi.org/rdl/Tank" ComponentName="tank">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="227.50" Y="206.75" Z="0" />
+   <Max X="257.50" Y="234.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="242.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-T102" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Storage tank" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-T102-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="227.50" Y="210.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-T102-N1-node0" Type="process">
+     <Position>
+      <Location X="227.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-T102-N1-node1" Type="process">
+     <Position>
+      <Location X="227.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-T102-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="257.50" Y="210.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-T102-N2-node0" Type="process">
+     <Position>
+      <Location X="257.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-T102-N2-node1" Type="process">
+     <Position>
+      <Location X="257.50" Y="210.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-S101" ComponentClass="CustomEquipment" ComponentClassURI="http://sandbox.dexpi.org/rdl/CustomEquipment" ComponentName="stream">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="301.50" Y="209.75" Z="0" />
+   <Max X="313.50" Y="223.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="307.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="2" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-S101" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+   <GenericAttribute Name="TypeAssignmentClass" Format="string" Value="Product sample point" AttributeURI="http://sandbox.dexpi.org/rdl/TypeAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Product stream sample point" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-S101-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="301.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S101-N1-node0" Type="process">
+     <Position>
+      <Location X="301.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S101-N1-node1" Type="process">
+     <Position>
+      <Location X="301.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-S101-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="313.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S101-N2-node0" Type="process">
+     <Position>
+      <Location X="313.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S101-N2-node1" Type="process">
+     <Position>
+      <Location X="313.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-S102" ComponentClass="CustomEquipment" ComponentClassURI="http://sandbox.dexpi.org/rdl/CustomEquipment" ComponentName="stream">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="366.50" Y="209.75" Z="0" />
+   <Max X="378.50" Y="223.75" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="372.50" Y="220.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="2" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-S102" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+   <GenericAttribute Name="TypeAssignmentClass" Format="string" Value="Product sample point" AttributeURI="http://sandbox.dexpi.org/rdl/TypeAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Product stream sample point" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-S102-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="366.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S102-N1-node0" Type="process">
+     <Position>
+      <Location X="366.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S102-N1-node1" Type="process">
+     <Position>
+      <Location X="366.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-S102-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="378.50" Y="220.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S102-N2-node0" Type="process">
+     <Position>
+      <Location X="378.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S102-N2-node1" Type="process">
+     <Position>
+      <Location X="378.50" Y="220.75" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <Equipment ID="EQ-62-S103" ComponentClass="CustomEquipment" ComponentClassURI="http://sandbox.dexpi.org/rdl/CustomEquipment" ComponentName="stream">
+  <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.35" R="0" G="0" B="0" />
+  <Extent>
+   <Min X="41.50" Y="97.25" Z="0" />
+   <Max X="53.50" Y="111.25" Z="0" />
+  </Extent>
+  <Position>
+   <Location X="47.50" Y="108.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="2" Set="DexpiAttributes">
+   <GenericAttribute Name="TagNameAssignmentClass" Format="string" Value="62-S103" AttributeURI="http://sandbox.dexpi.org/rdl/TagNameAssignmentClass" />
+   <GenericAttribute Name="TypeAssignmentClass" Format="string" Value="Product sample point" AttributeURI="http://sandbox.dexpi.org/rdl/TypeAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="4" Set="OpcUaAttributes">
+   <GenericAttribute Name="Name" Format="string" Value="Product stream sample point" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="NodeId" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103" />
+  </GenericAttributes>
+  <Nozzle ID="EQ-62-S103-N1" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="INLET">
+   <Position>
+    <Location X="41.50" Y="108.25" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N1" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S103-N1-node0" Type="process">
+     <Position>
+      <Location X="41.50" Y="108.25" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S103-N1-node1" Type="process">
+     <Position>
+      <Location X="41.50" Y="108.25" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+  <Nozzle ID="EQ-62-S103-N2" ComponentClass="Nozzle" ComponentClassURI="http://sandbox.dexpi.org/rdl/Nozzle" ComponentName="OUTLET">
+   <Position>
+    <Location X="53.50" Y="108.25" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="SubTagNameAssignmentClass" Format="string" Value="N2" AttributeURI="http://sandbox.dexpi.org/rdl/SubTagNameAssignmentClass" />
+   </GenericAttributes>
+   <ConnectionPoints NumPoints="2" FlowIn="1">
+    <Node ID="EQ-62-S103-N2-node0" Type="process">
+     <Position>
+      <Location X="53.50" Y="108.25" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+    <Node ID="EQ-62-S103-N2-node1" Type="process">
+     <Position>
+      <Location X="53.50" Y="108.25" Z="0" />
+      <Axis X="0" Y="0" Z="1" />
+      <Reference X="1" Y="0" Z="0" />
+     </Position>
+    </Node>
+   </ConnectionPoints>
+  </Nozzle>
+ </Equipment>
+ <PipingNetworkSystem ID="PNS-U62-01" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-01-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <PipeOffPageConnector ID="OPC-NVR-PID-62-01-IN" ComponentClass="PipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipeOffPageConnector" ComponentName="FROM NVR-PID-61-01 U61">
+    <PersistentID Identifier="OPC-NVR-PID-62-01-IN" Context="NVR" />
+    <Position>
+     <Location X="38.00" Y="220.75" Z="0" />
+     <Axis X="0" Y="0" Z="1" />
+     <Reference X="1" Y="0" Z="0" />
+    </Position>
+    <ConnectionPoints NumPoints="2" FlowIn="1">
+     <Node ID="OPC-NVR-PID-62-01-IN-node0" Type="process">
+      <Position>
+       <Location X="38.00" Y="220.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="OPC-NVR-PID-62-01-IN-node1" Type="process">
+      <Position>
+       <Location X="38.00" Y="220.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+    </ConnectionPoints>
+    <GenericAttributes Number="1" Set="NvrAttributes">
+     <GenericAttribute Name="TargetDrawing" Format="string" Value="NVR-PID-61-01" />
+    </GenericAttributes>
+    <PipeOffPageConnectorReference ID="OPC-NVR-PID-62-01-IN-REF" ComponentClass="PipeOffPageConnectorObjectReference" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipeOffPageConnectorObjectReference">
+     <Association Type="refers to" PersistentIDIdentifier="OPC-NVR-PID-61-01-OUT" PersistentIDContext="NVR" />
+    </PipeOffPageConnectorReference>
+   </PipeOffPageConnector>
+   <CenterLine NumPoints="2">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="38.00" Y="220.75" Z="0" />
+    <Coordinate X="40.50" Y="220.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="OPC-NVR-PID-62-01-IN" FromNode="1" ToID="EQ-62-P101-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-02" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62001" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-02-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62001" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="2">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="56.50" Y="227.75" Z="0" />
+    <Coordinate X="59.00" Y="227.75" Z="0" />
+   </CenterLine>
+   <PipingComponent ID="V-62-FV_016" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+    <Position>
+     <Location X="61.50" Y="227.75" Z="0" />
+     <Axis X="0" Y="0" Z="1" />
+     <Reference X="1" Y="0" Z="0" />
+    </Position>
+    <GenericAttributes Number="1" Set="DexpiAttributes">
+     <GenericAttribute Name="PipingComponentNameAssignmentClass" Format="string" Value="62-FV016" AttributeURI="http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass" />
+    </GenericAttributes>
+    <ConnectionPoints NumPoints="3" FlowIn="1" FlowOut="2">
+     <Node ID="V-62-FV_016-node0" Type="process">
+      <Position>
+       <Location X="61.50" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="V-62-FV_016-node1" Type="process">
+      <Position>
+       <Location X="59.00" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="V-62-FV_016-node2" Type="process">
+      <Position>
+       <Location X="64.00" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+    </ConnectionPoints>
+   </PipingComponent>
+   <CenterLine NumPoints="5">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="64.00" Y="227.75" Z="0" />
+    <Coordinate X="65.50" Y="227.75" Z="0" />
+    <Coordinate X="101.50" Y="227.75" Z="0" />
+    <Coordinate X="101.50" Y="220.75" Z="0" />
+    <Coordinate X="105.50" Y="220.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-P101-N2" FromNode="1" ToID="EQ-62-P102-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-03" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="4&quot;-P-62002" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="4&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-03-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="4&quot;-P-62002" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="4&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="2">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="121.50" Y="227.75" Z="0" />
+    <Coordinate X="124.00" Y="227.75" Z="0" />
+   </CenterLine>
+   <PipingComponent ID="V-62-FV_026" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+    <Position>
+     <Location X="126.50" Y="227.75" Z="0" />
+     <Axis X="0" Y="0" Z="1" />
+     <Reference X="1" Y="0" Z="0" />
+    </Position>
+    <GenericAttributes Number="1" Set="DexpiAttributes">
+     <GenericAttribute Name="PipingComponentNameAssignmentClass" Format="string" Value="62-FV026" AttributeURI="http://sandbox.dexpi.org/rdl/PipingComponentNameAssignmentClass" />
+    </GenericAttributes>
+    <ConnectionPoints NumPoints="3" FlowIn="1" FlowOut="2">
+     <Node ID="V-62-FV_026-node0" Type="process">
+      <Position>
+       <Location X="126.50" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="V-62-FV_026-node1" Type="process">
+      <Position>
+       <Location X="124.00" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="V-62-FV_026-node2" Type="process">
+      <Position>
+       <Location X="129.00" Y="227.75" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+    </ConnectionPoints>
+   </PipingComponent>
+   <CenterLine NumPoints="5">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="129.00" Y="227.75" Z="0" />
+    <Coordinate X="130.50" Y="227.75" Z="0" />
+    <Coordinate X="158.50" Y="227.75" Z="0" />
+    <Coordinate X="158.50" Y="210.75" Z="0" />
+    <Coordinate X="162.50" Y="210.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-P102-N2" FromNode="1" ToID="EQ-62-T101-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-04" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62003" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-04-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62003" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="3">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="192.50" Y="210.75" Z="0" />
+    <Coordinate X="196.50" Y="210.75" Z="0" />
+    <Coordinate X="227.50" Y="210.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-T101-N2" FromNode="1" ToID="EQ-62-T102-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-05" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="8&quot;-P-62004" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="8&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-05-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="8&quot;-P-62004" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="8&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="5">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="257.50" Y="210.75" Z="0" />
+    <Coordinate X="261.50" Y="210.75" Z="0" />
+    <Coordinate X="297.50" Y="210.75" Z="0" />
+    <Coordinate X="297.50" Y="220.75" Z="0" />
+    <Coordinate X="301.50" Y="220.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-T102-N2" FromNode="1" ToID="EQ-62-S101-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-06" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62005" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-06-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="3&quot;-P-62005" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="3&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="3">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="313.50" Y="220.75" Z="0" />
+    <Coordinate X="317.50" Y="220.75" Z="0" />
+    <Coordinate X="366.50" Y="220.75" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-S101-N2" FromNode="1" ToID="EQ-62-S102-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-07" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="10&quot;-P-62006" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+   <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="10&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-07-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="3" Set="DexpiAttributes">
+    <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="10&quot;-P-62006" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
+    <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="10&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="7">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="378.50" Y="220.75" Z="0" />
+    <Coordinate X="382.50" Y="220.75" Z="0" />
+    <Coordinate X="403.00" Y="220.75" Z="0" />
+    <Coordinate X="403.00" Y="170.50" Z="0" />
+    <Coordinate X="17.00" Y="170.50" Z="0" />
+    <Coordinate X="17.00" Y="108.25" Z="0" />
+    <Coordinate X="41.50" Y="108.25" Z="0" />
+   </CenterLine>
+   <Connection FromID="EQ-62-S102-N2" FromNode="1" ToID="EQ-62-S103-N1" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <PipingNetworkSystem ID="PNS-U62-08" ComponentClass="PipingNetworkSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSystem">
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+  </GenericAttributes>
+  <PipingNetworkSegment ID="PNS-U62-08-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
+   <GenericAttributes Number="1" Set="DexpiAttributes">
+    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+   </GenericAttributes>
+   <CenterLine NumPoints="3">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
+    <Coordinate X="53.50" Y="108.25" Z="0" />
+    <Coordinate X="57.50" Y="108.25" Z="0" />
+    <Coordinate X="382.00" Y="108.25" Z="0" />
+   </CenterLine>
+   <PipeOffPageConnector ID="OPC-NVR-PID-62-01-OUT" ComponentClass="PipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipeOffPageConnector" ComponentName="TO NVR-PID-63-01 U63">
+    <PersistentID Identifier="OPC-NVR-PID-62-01-OUT" Context="NVR" />
+    <Position>
+     <Location X="382.00" Y="108.25" Z="0" />
+     <Axis X="0" Y="0" Z="1" />
+     <Reference X="1" Y="0" Z="0" />
+    </Position>
+    <ConnectionPoints NumPoints="2" FlowIn="1">
+     <Node ID="OPC-NVR-PID-62-01-OUT-node0" Type="process">
+      <Position>
+       <Location X="382.00" Y="108.25" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+     <Node ID="OPC-NVR-PID-62-01-OUT-node1" Type="process">
+      <Position>
+       <Location X="382.00" Y="108.25" Z="0" />
+       <Axis X="0" Y="0" Z="1" />
+       <Reference X="1" Y="0" Z="0" />
+      </Position>
+     </Node>
+    </ConnectionPoints>
+    <GenericAttributes Number="1" Set="NvrAttributes">
+     <GenericAttribute Name="TargetDrawing" Format="string" Value="NVR-PID-63-01" />
+    </GenericAttributes>
+    <PipeOffPageConnectorReference ID="OPC-NVR-PID-62-01-OUT-REF" ComponentClass="PipeOffPageConnectorObjectReference" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipeOffPageConnectorObjectReference">
+     <Association Type="refers to" PersistentIDIdentifier="OPC-NVR-PID-63-01-IN" PersistentIDContext="NVR" />
+    </PipeOffPageConnectorReference>
+   </PipeOffPageConnector>
+   <Connection FromID="EQ-62-S103-N2" FromNode="1" ToID="OPC-NVR-PID-62-01-OUT" ToNode="1" />
+  </PipingNetworkSegment>
+ </PipingNetworkSystem>
+ <ProcessInstrumentationFunction ID="PIF-62-XS011" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="status instrument">
+  <Position>
+   <Location X="34.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="X" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="S" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="011" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="9" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-XS011" />
+   <GenericAttribute Name="Service" Format="string" Value="Running feedback" />
+   <GenericAttribute Name="Type" Format="string" Value="Status" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Boolean" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-XS011_PV" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-XS011-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-XS011-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-XS011-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-XS011" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-PT012" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="47.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="012" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-PT012" />
+   <GenericAttribute Name="Service" Format="string" Value="Discharge pressure" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="barg" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-PT012_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="barg" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="40" Units="barg" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="19.58" Units="barg" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="12.38" Units="barg" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="15.58" Units="barg" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="23.58" Units="barg" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="26.78" Units="barg" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-PT012-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-PT012-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-PT012-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-PT012" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-II013" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="60.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="013" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-II013" />
+   <GenericAttribute Name="Service" Format="string" Value="Motor current" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="A" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-II013_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="A" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="250" Units="A" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="126.2" Units="A" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="81.19" Units="A" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="101.2" Units="A" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="151.2" Units="A" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="171.2" Units="A" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-II013-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-II013-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-II013-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-II013" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-VI014" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="34.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="V" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="014" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="16" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-VI014" />
+   <GenericAttribute Name="Service" Format="string" Value="Bearing vibration" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="mm/s" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-VI014_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="mm/s" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="20" Units="mm/s" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="2.36" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="0.3598" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="4.36" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="5.96" Units="mm/s" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-VI014-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-VI014-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-VI014-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-VI014" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI015" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="47.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="015" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI015" />
+   <GenericAttribute Name="Service" Format="string" Value="Bearing temperature" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-TI015_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="120" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="68.21" Units="degC" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="46.61" Units="degC" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="56.21" Units="degC" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="80.21" Units="degC" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="89.81" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-TI015-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-TI015-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-TI015-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-TI015" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FIC016" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="loop instrument">
+  <Position>
+   <Location X="60.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="IC" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="016" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="19" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FIC016" />
+   <GenericAttribute Name="Service" Format="string" Value="Discharge flow control" />
+   <GenericAttribute Name="Type" Format="string" Value="Control loop" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV/SP/OP" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-FIC016_PV" />
+   <GenericAttribute Name="NodeId_SP" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-FIC016_SP" />
+   <GenericAttribute Name="NodeId_OP" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-FIC016_OP" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="400" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="266.2" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="194.2" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="226.2" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="306.2" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="338.2" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FIC016-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FIC016-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FIC016-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FIC016" />
+  </InformationFlow>
+  <ActuatingFunction ID="PIF-62-FIC016-AF" ComponentClass="ActuatingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingFunction">
+   <Association Type="is fulfilled by" ItemID="V-62-FV_016-AS" />
+  </ActuatingFunction>
+  <InformationFlow ID="PIF-62-FIC016-SL" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FIC016" />
+   <Association Type="has logical end" ItemID="PIF-62-FIC016-AF" />
+   <CenterLine NumPoints="2">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.2" R="0" G="0" B="0" />
+    <Coordinate X="60.50" Y="202.75" Z="0" />
+    <Coordinate X="61.50" Y="234.25" Z="0" />
+   </CenterLine>
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <InstrumentationLoopFunction ID="LOOP-62-FIC016" ComponentClass="InstrumentationLoopFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction">
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="InstrumentationLoopFunctionNumberAssignmentClass" Format="string" Value="62-FIC016" AttributeURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass" />
+  </GenericAttributes>
+  <Association Type="is a collection including" ItemID="PIF-62-FIC016" />
+ </InstrumentationLoopFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-JI017" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="cv instrument">
+  <Position>
+   <Location X="41.00" Y="252.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="J" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="017" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="12" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-JI017" />
+   <GenericAttribute Name="Service" Format="string" Value="Hydraulic power" />
+   <GenericAttribute Name="Type" Format="string" Value="Calculated" />
+   <GenericAttribute Name="Signals" Format="string" Value="CV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kW" />
+   <GenericAttribute Name="NodeId_CV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P101.62-JI017_CV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="kW" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="500" Units="kW" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-XS021" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="status instrument">
+  <Position>
+   <Location X="99.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="X" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="S" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="021" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="9" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-XS021" />
+   <GenericAttribute Name="Service" Format="string" Value="Running feedback" />
+   <GenericAttribute Name="Type" Format="string" Value="Status" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Boolean" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-XS021_PV" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-XS021-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-XS021-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-XS021-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-XS021" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-PT022" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="112.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="022" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-PT022" />
+   <GenericAttribute Name="Service" Format="string" Value="Discharge pressure" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="barg" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-PT022_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="barg" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="40" Units="barg" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="14.8" Units="barg" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="7.599" Units="barg" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="10.8" Units="barg" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="18.8" Units="barg" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="22" Units="barg" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-PT022-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-PT022-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-PT022-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-PT022" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-II023" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="125.50" Y="240.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="023" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-II023" />
+   <GenericAttribute Name="Service" Format="string" Value="Motor current" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="A" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-II023_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="A" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="250" Units="A" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="86.55" Units="A" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="41.55" Units="A" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="61.55" Units="A" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="111.6" Units="A" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="131.6" Units="A" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-II023-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-II023-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-II023-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-II023" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-VI024" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="99.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="V" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="024" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-VI024" />
+   <GenericAttribute Name="Service" Format="string" Value="Bearing vibration" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="mm/s" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-VI024_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="mm/s" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="20" Units="mm/s" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="3.812" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="0.2121" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="1.812" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="5.812" Units="mm/s" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="7.412" Units="mm/s" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-VI024-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-VI024-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-VI024-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-VI024" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI025" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="112.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="025" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI025" />
+   <GenericAttribute Name="Service" Format="string" Value="Bearing temperature" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-TI025_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="120" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="51.55" Units="degC" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="29.95" Units="degC" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="39.55" Units="degC" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="63.55" Units="degC" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="73.15" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-TI025-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-TI025-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-TI025-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-TI025" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FIC026" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="loop instrument">
+  <Position>
+   <Location X="125.50" Y="202.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="IC" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="026" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="19" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FIC026" />
+   <GenericAttribute Name="Service" Format="string" Value="Discharge flow control" />
+   <GenericAttribute Name="Type" Format="string" Value="Control loop" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV/SP/OP" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-FIC026_PV" />
+   <GenericAttribute Name="NodeId_SP" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-FIC026_SP" />
+   <GenericAttribute Name="NodeId_OP" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-FIC026_OP" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="400" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="209.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="137.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="169.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="249.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="281.4" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FIC026-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-P102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FIC026-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FIC026-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FIC026" />
+  </InformationFlow>
+  <ActuatingFunction ID="PIF-62-FIC026-AF" ComponentClass="ActuatingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingFunction">
+   <Association Type="is fulfilled by" ItemID="V-62-FV_026-AS" />
+  </ActuatingFunction>
+  <InformationFlow ID="PIF-62-FIC026-SL" ComponentClass="SignalLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/SignalLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FIC026" />
+   <Association Type="has logical end" ItemID="PIF-62-FIC026-AF" />
+   <CenterLine NumPoints="2">
+    <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.2" R="0" G="0" B="0" />
+    <Coordinate X="125.50" Y="202.75" Z="0" />
+    <Coordinate X="126.50" Y="234.25" Z="0" />
+   </CenterLine>
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <InstrumentationLoopFunction ID="LOOP-62-FIC026" ComponentClass="InstrumentationLoopFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunction">
+  <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttribute Name="InstrumentationLoopFunctionNumberAssignmentClass" Format="string" Value="62-FIC026" AttributeURI="http://sandbox.dexpi.org/rdl/InstrumentationLoopFunctionNumberAssignmentClass" />
+  </GenericAttributes>
+  <Association Type="is a collection including" ItemID="PIF-62-FIC026" />
+ </InstrumentationLoopFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-JI027" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="cv instrument">
+  <Position>
+   <Location X="106.00" Y="252.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="J" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="027" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="12" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-JI027" />
+   <GenericAttribute Name="Service" Format="string" Value="Hydraulic power" />
+   <GenericAttribute Name="Type" Format="string" Value="Calculated" />
+   <GenericAttribute Name="Signals" Format="string" Value="CV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kW" />
+   <GenericAttribute Name="NodeId_CV" Format="string" Value="ns=2;s=NVR.A60.U62.62-P102.62-JI027_CV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="kW" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="500" Units="kW" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-LI061" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="164.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="L" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="061" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-LI061" />
+   <GenericAttribute Name="Service" Format="string" Value="Level" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="%" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101.62-LI061_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="%" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="100" Units="%" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="51.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="33.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="41.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="61.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="69.13" Units="%" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-LI061-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-LI061-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-LI061-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-LI061" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI062" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="177.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="062" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI062" />
+   <GenericAttribute Name="Service" Format="string" Value="Product temperature" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101.62-TI062_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="80" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="16.42" Units="degC" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="2.023" Units="degC" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="8.423" Units="degC" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="24.42" Units="degC" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="30.82" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-TI062-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-TI062-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-TI062-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-TI062" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI063" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="190.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="063" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI063" />
+   <GenericAttribute Name="Service" Format="string" Value="Inflow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101.62-FI063_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="287.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="107.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="187.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="387.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="467.8" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI063-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI063-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI063-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI063" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI064" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="164.50" Y="198.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="064" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="16" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI064" />
+   <GenericAttribute Name="Service" Format="string" Value="Outflow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101.62-FI064_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="171.1" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="71.11" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="271.1" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="351.1" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI064-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI064-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI064-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI064" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-WI065" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="cv instrument">
+  <Position>
+   <Location X="177.50" Y="198.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="W" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="065" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="12" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-WI065" />
+   <GenericAttribute Name="Service" Format="string" Value="Inventory" />
+   <GenericAttribute Name="Type" Format="string" Value="Calculated" />
+   <GenericAttribute Name="Signals" Format="string" Value="CV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3" />
+   <GenericAttribute Name="NodeId_CV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T101.62-WI065_CV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="2.5e+04" Units="m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-LI071" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="229.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="L" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="071" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-LI071" />
+   <GenericAttribute Name="Service" Format="string" Value="Level" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="%" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102.62-LI071_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="%" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="100" Units="%" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="57.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="39.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="47.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="67.13" Units="%" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="75.13" Units="%" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-LI071-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-LI071-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-LI071-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-LI071" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI072" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="242.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="072" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI072" />
+   <GenericAttribute Name="Service" Format="string" Value="Product temperature" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102.62-TI072_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="80" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="27.99" Units="degC" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="13.59" Units="degC" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="19.99" Units="degC" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="35.99" Units="degC" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="42.39" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-TI072-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-TI072-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-TI072-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-TI072" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI073" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="255.50" Y="242.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="073" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI073" />
+   <GenericAttribute Name="Service" Format="string" Value="Inflow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102.62-FI073_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="466.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="286.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="366.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="566.4" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="646.4" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI073-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI073-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI073-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI073" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI074" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="229.50" Y="198.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="074" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="16" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI074" />
+   <GenericAttribute Name="Service" Format="string" Value="Outflow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102.62-FI074_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="m3/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="158.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="58.77" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="258.8" Units="m3/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="338.8" Units="m3/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI074-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-T102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI074-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI074-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI074" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-WI075" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="cv instrument">
+  <Position>
+   <Location X="242.50" Y="198.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="W" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="075" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="12" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-WI075" />
+   <GenericAttribute Name="Service" Format="string" Value="Inventory" />
+   <GenericAttribute Name="Type" Format="string" Value="Calculated" />
+   <GenericAttribute Name="Signals" Format="string" Value="CV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="m3" />
+   <GenericAttribute Name="NodeId_CV" Format="string" Value="ns=2;s=NVR.A60.U62.62-T102.62-WI075_CV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="2.5e+04" Units="m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="slow" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI031" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="294.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="031" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI031" />
+   <GenericAttribute Name="Service" Format="string" Value="Product flow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="t/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101.62-FI031_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="t/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="500" Units="t/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="167.8" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="77.85" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="117.8" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="217.8" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="257.8" Units="t/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI031-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI031-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI031-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI031" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI032" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="307.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="032" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI032" />
+   <GenericAttribute Name="Service" Format="string" Value="Online density analyzer" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101.62-DI032_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="840.1" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="768.1" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="800.1" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="880.1" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="912.1" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-DI032-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S101" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-DI032-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-DI032-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-DI032" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI033" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="320.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="033" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI033" />
+   <GenericAttribute Name="Service" Format="string" Value="Density at 15 degC (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101.62-DI033_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="840.1" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-AI034" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="294.50" Y="201.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="034" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-AI034" />
+   <GenericAttribute Name="Service" Format="string" Value="Sulfur content (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="ppm" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101.62-AI034_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="ppm" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="5000" Units="ppm" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="848.8" Units="ppm" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI035" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="307.50" Y="201.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="035" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI035" />
+   <GenericAttribute Name="Service" Format="string" Value="Flash point (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S101.62-TI035_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="150" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="44.48" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI041" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="359.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="041" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI041" />
+   <GenericAttribute Name="Service" Format="string" Value="Product flow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="t/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102.62-FI041_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="t/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="500" Units="t/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="105.9" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="15.91" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="55.91" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="155.9" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="195.9" Units="t/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI041-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI041-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI041-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI041" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI042" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="372.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="042" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI042" />
+   <GenericAttribute Name="Service" Format="string" Value="Online density analyzer" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102.62-DI042_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="864.4" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="792.4" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="824.4" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="904.4" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="936.4" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-DI042-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S102" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-DI042-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-DI042-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-DI042" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI043" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="385.50" Y="231.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="043" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI043" />
+   <GenericAttribute Name="Service" Format="string" Value="Density at 15 degC (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102.62-DI043_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="864.4" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-AI044" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="359.50" Y="201.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="044" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-AI044" />
+   <GenericAttribute Name="Service" Format="string" Value="Sulfur content (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="ppm" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102.62-AI044_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="ppm" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="5000" Units="ppm" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="1023" Units="ppm" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI045" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="372.50" Y="201.75" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="045" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI045" />
+   <GenericAttribute Name="Service" Format="string" Value="Flash point (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S102.62-TI045_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="150" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="44.66" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-FI051" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="34.50" Y="119.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="F" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="051" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="16" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-FI051" />
+   <GenericAttribute Name="Service" Format="string" Value="Product flow" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="t/h" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103.62-FI051_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="t/h" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="500" Units="t/h" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="64.47" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="14.47" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="114.5" Units="t/h" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="154.5" Units="t/h" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-FI051-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S103" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-FI051-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-FI051-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-FI051" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI052" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="pv instrument">
+  <Position>
+   <Location X="47.50" Y="119.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="052" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="17" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI052" />
+   <GenericAttribute Name="Service" Format="string" Value="Online density analyzer" />
+   <GenericAttribute Name="Type" Format="string" Value="Indicator" />
+   <GenericAttribute Name="Signals" Format="string" Value="PV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_PV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103.62-DI052_PV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="782.3" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitLL" Format="double" Value="710.3" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitL" Format="double" Value="742.3" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitH" Format="double" Value="822.3" Units="kg/m3" />
+   <GenericAttribute Name="AlarmLimitHH" Format="double" Value="854.3" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="fast" />
+  </GenericAttributes>
+  <ProcessSignalGeneratingFunction ID="PIF-62-DI052-PSGF" ComponentClass="ProcessSignalGeneratingFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessSignalGeneratingFunction">
+   <Association Type="is located in" ItemID="EQ-62-S103" />
+  </ProcessSignalGeneratingFunction>
+  <InformationFlow ID="PIF-62-DI052-ML" ComponentClass="MeasuringLineFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/MeasuringLineFunction">
+   <Association Type="has logical start" ItemID="PIF-62-DI052-PSGF" />
+   <Association Type="has logical end" ItemID="PIF-62-DI052" />
+  </InformationFlow>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-DI053" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="60.50" Y="119.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="D" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="053" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-DI053" />
+   <GenericAttribute Name="Service" Format="string" Value="Density at 15 degC (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="kg/m3" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103.62-DI053_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="600" Units="kg/m3" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="1000" Units="kg/m3" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="782.3" Units="kg/m3" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-AI054" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="34.50" Y="89.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="054" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-AI054" />
+   <GenericAttribute Name="Service" Format="string" Value="Sulfur content (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="ppm" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103.62-AI054_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="ppm" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="5000" Units="ppm" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="669.2" Units="ppm" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ProcessInstrumentationFunction ID="PIF-62-TI055" ComponentClass="ProcessInstrumentationFunction" ComponentClassURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunction" ComponentName="lv instrument">
+  <Position>
+   <Location X="47.50" Y="89.25" Z="0" />
+   <Axis X="0" Y="0" Z="1" />
+   <Reference X="1" Y="0" Z="0" />
+  </Position>
+  <GenericAttributes Number="4" Set="DexpiAttributes">
+   <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="T" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="055" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
+   <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="Field" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
+  </GenericAttributes>
+  <GenericAttributes Number="13" Set="OpcUaAttributes">
+   <GenericAttribute Name="Tag" Format="string" Value="62-TI055" />
+   <GenericAttribute Name="Service" Format="string" Value="Flash point (lab)" />
+   <GenericAttribute Name="Type" Format="string" Value="Lab result" />
+   <GenericAttribute Name="Signals" Format="string" Value="LV" />
+   <GenericAttribute Name="Area" Format="string" Value="A60 Offsites" />
+   <GenericAttribute Name="Unit" Format="string" Value="U62 Blending" />
+   <GenericAttribute Name="DataType" Format="string" Value="Double" />
+   <GenericAttribute Name="EngineeringUnit" Format="string" Value="degC" />
+   <GenericAttribute Name="NodeId_LV" Format="string" Value="ns=2;s=NVR.A60.U62.62-S103.62-TI055_LV" />
+   <GenericAttribute Name="RangeLow" Format="double" Value="0" Units="degC" />
+   <GenericAttribute Name="RangeHigh" Format="double" Value="150" Units="degC" />
+   <GenericAttribute Name="NormalValue" Format="double" Value="50.38" Units="degC" />
+   <GenericAttribute Name="UpdateRate" Format="string" Value="lab" />
+  </GenericAttributes>
+ </ProcessInstrumentationFunction>
+ <ActuatingSystem ID="V-62-FV_016-AS" ComponentClass="ActuatingSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingSystem">
+  <Association Type="is a collection including" ItemID="V-62-FV_016" />
+  <Association Type="fulfills" ItemID="PIF-62-FIC016-AF" />
+  <ActuatingSystemComponent ID="V-62-FV_016-ACT" ComponentClass="ControlledActuator" ComponentClassURI="http://sandbox.dexpi.org/rdl/ControlledActuator">
+   <Position>
+    <Location X="61.50" Y="231.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+  </ActuatingSystemComponent>
+ </ActuatingSystem>
+ <ActuatingSystem ID="V-62-FV_026-AS" ComponentClass="ActuatingSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingSystem">
+  <Association Type="is a collection including" ItemID="V-62-FV_026" />
+  <Association Type="fulfills" ItemID="PIF-62-FIC026-AF" />
+  <ActuatingSystemComponent ID="V-62-FV_026-ACT" ComponentClass="ControlledActuator" ComponentClassURI="http://sandbox.dexpi.org/rdl/ControlledActuator">
+   <Position>
+    <Location X="126.50" Y="231.75" Z="0" />
+    <Axis X="0" Y="0" Z="1" />
+    <Reference X="1" Y="0" Z="0" />
+   </Position>
+  </ActuatingSystemComponent>
+ </ActuatingSystem>
+</PlantModel>

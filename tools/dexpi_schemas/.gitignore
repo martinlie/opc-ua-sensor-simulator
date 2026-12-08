@@ -1,0 +1,3 @@
+# third-party files, downloaded by fetch_schemas.py
+*.xsd
+reference_pid.xml

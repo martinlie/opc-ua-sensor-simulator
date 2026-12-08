@@ -171,6 +171,43 @@ python tools/pid_docs.py
 
 The PDF is printed with a local Edge or Chrome; without one, use `--no-pdf` and print `NVR-PID.html` from a browser.
 
+### DEXPI export
+
+The unit P&IDs are also exported in both DEXPI formats, one file per drawing (`NVR-PID-11-01.xml` and so on). Both contain the same plant model, taken from the same layout as the PDF:
+
+- equipment with tag name, DEXPI class (`CentrifugalPump`, `ProcessColumn`, `Tank`, ...) and nozzles
+- one piping network system per process line, with line number, nominal diameter, fluid code, control valves and connections from nozzle to nozzle
+- off-page connectors that name the matching connector on the next drawing
+- one process instrumentation function per instrument (ISA category, modifier, functions and number), with its sensing location, signal lines to its valve, and loop functions and actuating systems for control loops
+- the OPC UA NodeId of every signal, plus range, engineering unit, normal value and LL/L/H/HH alarm limits
+
+| | DEXPI 1.3 | DEXPI 2.0.1 |
+|---|---|---|
+| Folder | [`docs/pid/dexpi/`](docs/pid/dexpi/) | [`docs/pid/dexpi2/`](docs/pid/dexpi2/) |
+| Format | Proteus XML, schema 4.2 (`PlantModel`) | DEXPI XML (`Model`, imports Core and Plant 2.0.1) |
+| Graphics | positions and centre lines (mm, origin bottom left), no symbols | complete drawing: shape catalogue with the symbols, labels bound to the plant attributes, connector lines, frame and title block (mm, origin top left) |
+| OPC UA data | generic attribute set `OpcUaAttributes` (`NodeId_PV`, `RangeLow`, `AlarmLimitHH`, ...) | `PersistentIdentifiers` with context `OPC UA NodeId PV` (and the instrument tag with context `NVR instrument tag`); range, normal value and alarm limits as `Core/QualifiedValue` (scope Rated/Operating/Alarm, range LowerLimit/Normal/UpperLimit) in `/NvrInstrument.Values`, a `ClassExtension` declared in each file |
+
+Regenerate with:
+
+```bash
+python tools/dexpi_export.py     # DEXPI 1.3
+python tools/dexpi2_export.py    # DEXPI 2.0.1
+```
+
+#### Validation
+
+`tools/dexpi_validate.py` checks the exports against the official schemas: DEXPI 1.3 files against the Proteus 4.2 XSD, and DEXPI 2.0 files against the DEXPI 2.0.1 XSD plus the DEXPI 2.0.1 class model. The class model check covers what the XSD cannot: known concrete classes, properties that exist on the class, composition/reference/data used as declared, value and reference types, multiplicities, ids and enumeration literals. The schemas are not stored in this repository; `fetch_schemas.py` downloads pinned versions and checks their SHA-256 hashes:
+
+```bash
+pip install -r requirements-dev.txt
+python tools/dexpi_schemas/fetch_schemas.py
+python tools/dexpi_validate.py --selftest   # the official DEXPI 2.0.1 example P&ID must pass
+python tools/dexpi_validate.py              # all exports
+```
+
+The class model ([`tools/dexpi_schemas/dexpi-2.0.1/classes.json`](tools/dexpi_schemas/dexpi-2.0.1/classes.json)) is derived from the model sources of the [DEXPI Specification 2.0.1](https://gitlab.com/dexpi/Specification) by `build_dexpi2_classes.py`, which reads them with `ast` without running them. Literals of enumerations that the specification defines in spreadsheets (units of measure, most `Plant/Enumerations`) are not in those sources, so the validator lists them instead of checking them; the exports only use literals that appear in the official example P&ID.
+
 ## Options
 
 ```
