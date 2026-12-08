@@ -171,6 +171,22 @@ python tools/pid_docs.py
 
 The PDF is printed with a local Edge or Chrome; without one, use `--no-pdf` and print `NVR-PID.html` from a browser.
 
+### DEXPI export
+
+[`docs/pid/dexpi/`](docs/pid/dexpi/) has the same unit P&IDs as DEXPI 1.3 files (Proteus XML, schema 4.2), one `PlantModel` per drawing (`NVR-PID-11-01.xml` and so on). The positions match the PDF (mm on the A3 sheet, origin bottom left):
+
+- `Equipment` with tag name, DEXPI class (`CentrifugalPump`, `ProcessColumn`, `Tank`, ...) and nozzles
+- `PipingNetworkSystem` / `PipingNetworkSegment` per process line, with line number, nominal diameter, fluid code, centre lines, control valves (`OperatedValve`) and `Connection` from nozzle to nozzle
+- `PipeOffPageConnector` with a `CrossPageConnection` to the matching connector on the next drawing
+- `ProcessInstrumentationFunction` per instrument (ISA letters and number), with the sensing equipment, signal lines to its valve, and `InstrumentationLoopFunction` / `ActuatingSystem` for control loops
+- an `OpcUaAttributes` generic attribute set on every instrument: NodeId per signal (`NodeId_PV`, `NodeId_SP`, ...), range, engineering unit, normal value and LL/L/H/HH alarm limits
+
+There is no shape catalogue, so DEXPI viewers show positions and lines but not the symbols. Regenerate with:
+
+```bash
+python tools/dexpi_export.py
+```
+
 ## Options
 
 ```

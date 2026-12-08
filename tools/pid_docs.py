@@ -275,6 +275,15 @@ def offpage(x, y, text, side):
     return f'<polygon points="{pts}" class="opc"/>{t}'
 
 
+def neighbours(area, unit):
+    """Previous and next unit on the process line of an area (units with no in-line equipment are skipped)."""
+    line = [u for u in area.units if any(e.template not in NOT_IN_LINE for e in u.equipment)]
+    if unit not in line:
+        return None, None
+    i = line.index(unit)
+    return (line[i - 1] if i > 0 else None), (line[i + 1] if i + 1 < len(line) else None)
+
+
 def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_unit, sheet, sheets, today):
     eqs = sorted(unit.equipment, key=lambda e: (FLOW_RANK.get(e.template, 99), e.id))
     n = len(eqs)
@@ -285,6 +294,8 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
     rng_seed = zlib.crc32(unit.path.encode())
     body, inline = [], []
     instruments = []
+    # the same layout as plain data, for exporters (tools/dexpi_export.py); coordinates in mm, y down
+    model = {"equipment": [], "instruments": [], "valves": [], "lines": []}
     for k, eq in enumerate(eqs):
         r, c = divmod(k, cols)
         cx = dx0 + cw * (c + 0.5)
@@ -296,6 +307,10 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
              f'<text x="{cx:.2f}" y="{top + 7.8:.2f}" class="eqname">{esc(eq.name.upper())}</text>']
         ins = instruments_of(eq)
         instruments.extend(ins)
+        rec = {"eq": eq, "x": cx, "y": cy, "bbox": (cx + bx0, cy + by0, cx + bx1, cy + by1),
+               "inlet": (cx + inlet[0], cy + inlet[1]) if inlet else None,
+               "outlet": (cx + outlet[0], cy + outlet[1]) if outlet else None, "valves": []}
+        model["equipment"].append(rec)
         # bubbles in rows of three: above, below, above, below
         valves = []
         for j, i in enumerate(ins):
@@ -323,9 +338,14 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
                 g.append(f'<text x="{fx - 17:.2f}" y="{fy - 1:.2f}" class="note">FG</text>')
                 g.append(valve(fx - 8, fy, f"TV {i.number}"))
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{fx - 8:.2f},{fy - 6.5:.2f}" class="sig"/>')
+                v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq}
+                model["valves"].append(v)
+                model["lines"].append({"label": None, "fluid": "FG", "from": None, "to": eq,
+                                       "pts": [(fx - 17, fy), (fx, fy)], "valves": [v], "offpage": None})
             elif i.kind == "loop":
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{cx:.2f},{cy:.2f}" class="sig"/>')
             g.append(bubble(round(bx, 2), round(by, 2), i))
+            model["instruments"].append({"ins": i, "x": bx, "y": by, "eq": eq})
         stub_end = None
         if outlet:
             ox, oy = cx + outlet[0], cy + outlet[1]
@@ -335,6 +355,9 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
             for v, (i, bx, by, above) in enumerate(valves):
                 vx = ox + 5 + 8 * v
                 g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}"))
+                v = {"ins": i, "x": vx, "y": oy, "label": f"{VALVE_LOOPS[i.letters]} {i.number}", "eq": eq}
+                model["valves"].append(v)
+                rec["valves"].append(v)
                 g.append(f'<path d="M{bx:.2f},{by + (4.5 if above else -4.5):.2f} L{vx:.2f},{oy - 6.5:.2f}" '
                          f'class="sig"/>')
         body.append("".join(g))
@@ -360,29 +383,42 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
         if row == nrow:
             mx = ix - 4
             pts = [(sx, sy), (mx, sy), (mx, iy), (ix, iy)] if abs(sy - iy) > 0.01 else [(sx, sy), (ix, iy)]
-            line_label(sx, mx, sy, k)
+            label = line_label(sx, mx, sy, k)
         else:
             gap = dy0 + ch * nrow - 1
             rx = max(dx1 - 2, sx + 2)
             pts = [(sx, sy), (rx, sy), (rx, gap), (dx0 + 2, gap), (dx0 + 2, iy), (ix, iy)]
-            line_label(dx0 + 2, dx1 - 2, gap, k)
+            label = line_label(dx0 + 2, dx1 - 2, gap, k)
         body.append(polyline(pts))
+        src_rec = next(r for r in model["equipment"] if r["eq"] is eq)
+        model["lines"].append({"label": label, "fluid": code, "from": eq,
+                               "to": inline[k + 1][0], "pts": [src_rec["outlet"]] + pts,
+                               "valves": src_rec["valves"], "offpage": None})
     if inline:
-        _, (ix, iy), _, _ = inline[0]
+        first_eq, (ix, iy), _, _ = inline[0]
         src = f"FROM {dwg_of_unit[prev_unit.path]}\n{prev_unit.id}" if prev_unit else "FROM\nBATTERY LIMIT"
         body.append(offpage(dx0 - 3, iy, src, "in"))
         body.append(polyline([(dx0 + 23, iy), (ix, iy)]))
+        model["lines"].insert(0, {"label": None, "fluid": code, "from": None, "to": first_eq,
+                                  "pts": [(dx0 + 23, iy), (ix, iy)], "valves": [],
+                                  "offpage": {"side": "in", "text": src, "x": dx0 - 3, "y": iy,
+                                              "drawing": dwg_of_unit[prev_unit.path] if prev_unit else None}})
         last_eq, _, (sx, sy), last_row = inline[-1]
         dst = f"TO {dwg_of_unit[next_unit.path]}\n{next_unit.id}" if next_unit else "TO\nBATTERY LIMIT"
+        last_rec = next(r for r in model["equipment"] if r["eq"] is last_eq)
         if eqs.index(last_eq) < len(eqs) - 1 and (len(eqs) - 1) // cols == last_row:
             # equipment off the process line sits further along this row: pass below it
             lane = dy0 + ch * (last_row + 1) - 4
             drop = dx0 + cw * (eqs.index(last_eq) % cols + 1) - 3   # cell edge, clear of the bubbles
-            body.append(polyline([(sx, sy), (drop, sy), (drop, lane), (dx1 - 23, lane)]))
-            body.append(offpage(dx1 + 3, lane, dst, "out"))
+            out_pts = [(sx, sy), (drop, sy), (drop, lane), (dx1 - 23, lane)]
         else:
-            body.append(polyline([(sx, sy), (dx1 - 23, sy)]))
-            body.append(offpage(dx1 + 3, sy, dst, "out"))
+            out_pts = [(sx, sy), (dx1 - 23, sy)]
+        body.append(polyline(out_pts))
+        body.append(offpage(dx1 + 3, out_pts[-1][1], dst, "out"))
+        model["lines"].append({"label": None, "fluid": code, "from": last_eq, "to": None,
+                               "pts": [last_rec["outlet"]] + out_pts, "valves": last_rec["valves"],
+                               "offpage": {"side": "out", "text": dst, "x": dx1 + 3, "y": out_pts[-1][1],
+                                           "drawing": dwg_of_unit[next_unit.path] if next_unit else None}})
 
     notes = [
         "NOTES",
@@ -399,7 +435,7 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
     body.append(nt)
     body.append(frame(dwg, "PIPING & INSTRUMENTATION DIAGRAM", f"{area.id} {area.name.upper()} - {unit.id} "
                       f"{unit.name.upper()}", sheet, sheets, today))
-    return svg_doc("".join(body)), instruments
+    return svg_doc("".join(body)), instruments, model
 
 
 def legend_sheet(sheet, sheets, today):
@@ -589,11 +625,8 @@ def main():
              ("NVR-PID-001", legend_sheet(2, sheets, args.date))]
     for k, (area, unit) in enumerate(units):
         # process units are fed by the previous unit of the same area
-        units_in_area = area.units
-        i = units_in_area.index(unit)
-        prev_u = units_in_area[i - 1] if i > 0 else None
-        next_u = units_in_area[i + 1] if i + 1 < len(units_in_area) else None
-        svg, _ = unit_sheet(plant, area, unit, unit.id[1:], dwg_of_unit[unit.path], dwg_of_unit,
+        prev_u, next_u = neighbours(area, unit)
+        svg, _, _ = unit_sheet(plant, area, unit, unit.id[1:], dwg_of_unit[unit.path], dwg_of_unit,
                             prev_u, next_u, 3 + k, sheets, args.date)
         pages.append((dwg_of_unit[unit.path], svg))
 
