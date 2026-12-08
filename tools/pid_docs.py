@@ -142,6 +142,14 @@ class Instrument:
         return "/".join(t.name.rsplit("_", 1)[1] for t in self.tags)
 
 
+def isa_parts(letters):
+    """ISA 5.1 letters -> (measured variable, variable modifier, succeeding functions): PDI -> P, D, I."""
+    first, rest = letters[0], letters[1:]
+    if rest[:1] in ("D", "F", "Q") and first in ("P", "T", "F", "L") and len(rest) > 1:
+        return first, rest[0], rest[1:]
+    return first, "", rest
+
+
 def instruments_of(eq):
     groups = {}
     for t in eq.tags:
@@ -307,7 +315,7 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
              f'<text x="{cx:.2f}" y="{top + 7.8:.2f}" class="eqname">{esc(eq.name.upper())}</text>']
         ins = instruments_of(eq)
         instruments.extend(ins)
-        rec = {"eq": eq, "x": cx, "y": cy, "bbox": (cx + bx0, cy + by0, cx + bx1, cy + by1),
+        rec = {"eq": eq, "x": cx, "y": cy, "top": top, "bbox": (cx + bx0, cy + by0, cx + bx1, cy + by1),
                "inlet": (cx + inlet[0], cy + inlet[1]) if inlet else None,
                "outlet": (cx + outlet[0], cy + outlet[1]) if outlet else None, "valves": []}
         model["equipment"].append(rec)
@@ -324,13 +332,15 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
             if above:
                 by = cy + by0 - 8 - lift - 12 * tier
                 ex, ey = min(max(bx, cx + bx0), cx + bx1), cy + by0
-                g.append(f'<path d="M{bx:.2f},{by + 4.5:.2f} L{ex:.2f},{ey:.2f}" class="thin"/>')
+                leader = [(bx, by + 4.5), (ex, ey)]
             else:
                 by = cy + by1 + 8 + 12 * tier
                 ex, ey = min(max(bx, cx + bx0), cx + bx1), cy + by1
-                g.append(f'<path d="M{bx:.2f},{by - 4.5:.2f} L{ex:.2f},{ey:.2f}" class="thin"/>')
+                leader = [(bx, by - 4.5), (ex, ey)]
+            g.append(f'<path d="M{leader[0][0]:.2f},{leader[0][1]:.2f} L{ex:.2f},{ey:.2f}" class="thin"/>')
+            irec = {"ins": i, "x": bx, "y": by, "eq": eq, "leader": leader, "signal": None}
             if i.kind == "loop" and i.letters in VALVE_LOOPS and outlet:
-                valves.append((i, bx, by, above))
+                valves.append((i, bx, by, above, irec))
             elif i.kind == "loop" and i.letters == "TIC" and eq.template == "furnace":
                 # fuel gas valve on a line into the firebox
                 fx, fy = cx - 13, cy + 11
@@ -338,21 +348,24 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
                 g.append(f'<text x="{fx - 17:.2f}" y="{fy - 1:.2f}" class="note">FG</text>')
                 g.append(valve(fx - 8, fy, f"TV {i.number}"))
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{fx - 8:.2f},{fy - 6.5:.2f}" class="sig"/>')
+                irec["signal"] = [(bx, by), (fx - 8, fy - 6.5)]
                 v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq}
                 model["valves"].append(v)
                 model["lines"].append({"label": None, "fluid": "FG", "from": None, "to": eq,
-                                       "pts": [(fx - 17, fy), (fx, fy)], "valves": [v], "offpage": None})
+                                       "pts": [(fx - 17, fy), (fx, fy)], "valves": [v], "offpage": None,
+                                       "text": ("FG", fx - 17, fy - 1)})
             elif i.kind == "loop":
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{cx:.2f},{cy:.2f}" class="sig"/>')
+                irec["signal"] = [(bx, by), (cx, cy)]
             g.append(bubble(round(bx, 2), round(by, 2), i))
-            model["instruments"].append({"ins": i, "x": bx, "y": by, "eq": eq})
+            model["instruments"].append(irec)
         stub_end = None
         if outlet:
             ox, oy = cx + outlet[0], cy + outlet[1]
             length = 9 + 8 * max(len(valves) - 1, 0) if valves else 4
             stub_end = (ox + length, oy)
             g.append(f'<path d="M{ox:.2f},{oy:.2f} H{ox + length:.2f}" class="proc"/>')
-            for v, (i, bx, by, above) in enumerate(valves):
+            for v, (i, bx, by, above, irec) in enumerate(valves):
                 vx = ox + 5 + 8 * v
                 g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}"))
                 v = {"ins": i, "x": vx, "y": oy, "label": f"{VALVE_LOOPS[i.letters]} {i.number}", "eq": eq}
@@ -360,6 +373,7 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
                 rec["valves"].append(v)
                 g.append(f'<path d="M{bx:.2f},{by + (4.5 if above else -4.5):.2f} L{vx:.2f},{oy - 6.5:.2f}" '
                          f'class="sig"/>')
+                irec["signal"] = [(bx, by + (4.5 if above else -4.5)), (vx, oy - 6.5)]
         body.append("".join(g))
         if eq.template not in NOT_IN_LINE:
             inline.append((eq, (cx + inlet[0], cy + inlet[1]), stub_end, r))
@@ -373,9 +387,11 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
         nonlocal seq
         label = f'{sizes[i]}-{code}-{unit_code}{seq:03d}'
         seq += 1
+        pos = None
         if abs(x1 - x0) > 16:
-            body.append(f'<text x="{(x0 + x1) / 2:.2f}" y="{y - 1.2:.2f}" class="line mid">{esc(label)}</text>')
-        return label
+            pos = ((x0 + x1) / 2, y - 1.2)
+            body.append(f'<text x="{pos[0]:.2f}" y="{pos[1]:.2f}" class="line mid">{esc(label)}</text>')
+        return label, pos
 
     for k in range(len(inline) - 1):
         eq, _, (sx, sy), row = inline[k]
@@ -383,15 +399,15 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
         if row == nrow:
             mx = ix - 4
             pts = [(sx, sy), (mx, sy), (mx, iy), (ix, iy)] if abs(sy - iy) > 0.01 else [(sx, sy), (ix, iy)]
-            label = line_label(sx, mx, sy, k)
+            label, label_pos = line_label(sx, mx, sy, k)
         else:
             gap = dy0 + ch * nrow - 1
             rx = max(dx1 - 2, sx + 2)
             pts = [(sx, sy), (rx, sy), (rx, gap), (dx0 + 2, gap), (dx0 + 2, iy), (ix, iy)]
-            label = line_label(dx0 + 2, dx1 - 2, gap, k)
+            label, label_pos = line_label(dx0 + 2, dx1 - 2, gap, k)
         body.append(polyline(pts))
         src_rec = next(r for r in model["equipment"] if r["eq"] is eq)
-        model["lines"].append({"label": label, "fluid": code, "from": eq,
+        model["lines"].append({"label": label, "label_pos": label_pos, "fluid": code, "from": eq,
                                "to": inline[k + 1][0], "pts": [src_rec["outlet"]] + pts,
                                "valves": src_rec["valves"], "offpage": None})
     if inline:
@@ -433,8 +449,10 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
     nt = "".join(f'<text x="13" y="{251 + 4 * i}" class="notes{" eqtag" if i == 0 else ""}"'
                  f'{" style=\"text-anchor:start\"" if i == 0 else ""}>{esc(s)}</text>' for i, s in enumerate(notes))
     body.append(nt)
-    body.append(frame(dwg, "PIPING & INSTRUMENTATION DIAGRAM", f"{area.id} {area.name.upper()} - {unit.id} "
-                      f"{unit.name.upper()}", sheet, sheets, today))
+    model["notes"], model["notes_svg"] = notes, nt
+    model["frame"] = frame(dwg, "PIPING & INSTRUMENTATION DIAGRAM", f"{area.id} {area.name.upper()} - {unit.id} "
+                           f"{unit.name.upper()}", sheet, sheets, today)
+    body.append(model["frame"])
     return svg_doc("".join(body)), instruments, model
 
 

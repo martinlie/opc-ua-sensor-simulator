@@ -1,0 +1,2 @@
+-r requirements.txt
+lxml>=5.0   # tools/dexpi_validate.py (XSD validation of the DEXPI exports)

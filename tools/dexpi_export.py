@@ -86,8 +86,8 @@ class Doc:
         """Proteus: the first Node is the reference point, the next ones are numbered connection points."""
         cp = self.el(parent, "ConnectionPoints", NumPoints=1 + len(nodes), FlowIn="1",
                      FlowOut="2" if len(nodes) > 1 else None)
-        for x, y in (ref, *nodes):
-            n = self.el(cp, "Node", Type="process")
+        for k, (x, y) in enumerate((ref, *nodes)):
+            n = self.el(cp, "Node", ID=f"{parent.get('ID')}-node{k}", Type="process")
             self.position(n, x, y)
 
     def attrs(self, parent, set_name, items):
@@ -107,10 +107,10 @@ def num(v):
 
 def instrument_attrs(ins, area, unit):
     pv = ins.pv
-    letters = ins.letters
-    first = 2 if letters[:2] in ("PD", "TD") else 1
-    dexpi = [("ProcessInstrumentationFunctionCategoryAssignmentClass", "string", letters[:first]),
-             ("ProcessInstrumentationFunctionModifierAssignmentClass", "string", letters[first:]),
+    cat, mod, funcs = P.isa_parts(ins.letters)
+    dexpi = [("ProcessInstrumentationFunctionCategoryAssignmentClass", "string", cat),
+             ("ProcessInstrumentationFunctionModifierAssignmentClass", "string", mod),
+             ("ProcessInstrumentationFunctionsAssignmentClass", "string", funcs),
              ("ProcessInstrumentationFunctionNumberAssignmentClass", "string", ins.number),
              ("LocationAssignmentClass", "string", "Field" if ins.kind == "lv" else "CentralControlRoom")]
     lim = {}
@@ -231,9 +231,10 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
             a = doc.item(f, "ActuatingFunction", pid + "-AF", "ActuatingFunction")
             doc.el(a, "Association", Type="is fulfilled by", ItemID=vid + "-AS")
             s = doc.item(f, "InformationFlow", pid + "-SL", "SignalLineFunction")
-            doc.centerline(s, [(rec["x"], rec["y"]), (v["x"], v["y"] - 6.5)], weight="0.2")
+            # Proteus: inherited PlantItem content (Association) comes before the subtype's own (CenterLine)
             doc.el(s, "Association", Type="has logical start", ItemID=pid)
             doc.el(s, "Association", Type="has logical end", ItemID=pid + "-AF")
+            doc.centerline(s, [(rec["x"], rec["y"]), (v["x"], v["y"] - 6.5)], weight="0.2")
         if ins.kind == "loop":
             lf = doc.item(root, "InstrumentationLoopFunction", "LOOP-" + ins.stem, "InstrumentationLoopFunction")
             doc.attrs(lf, "DexpiAttributes", [("InstrumentationLoopFunctionNumberAssignmentClass", "string",
@@ -243,24 +244,27 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
     for v in model["valves"]:
         vid = valve_ids[id(v)]
         a = doc.item(root, "ActuatingSystem", vid + "-AS", "ActuatingSystem")
-        c = doc.item(a, "ActuatingSystemComponent", vid + "-ACT", "ControlledActuator")
-        doc.position(c, v["x"], v["y"] - 4)
         doc.el(a, "Association", Type="is a collection including", ItemID=vid)
         doc.el(a, "Association", Type="fulfills", ItemID=f"PIF-{v['ins'].stem}-AF")
+        c = doc.item(a, "ActuatingSystemComponent", vid + "-ACT", "ControlledActuator")
+        doc.position(c, v["x"], v["y"] - 4)
 
 
 def offpage(doc, seg, unit, dwg, op, at, link_ids):
     side = op["side"].upper()
     cid = f"OPC-{dwg}-{side}"
-    c = doc.item(seg, "PipeConnectorSymbol", cid, "PipeOffPageConnector", op["text"].replace("\n", " "))
+    c = doc.item(seg, "PipeOffPageConnector", cid, "PipeOffPageConnector", op["text"].replace("\n", " "))
+    # IDs are only unique per file; the persistent ID is what the other drawing refers to
+    doc.el(c, "PersistentID", Identifier=cid, Context="NVR")
     doc.position(c, *at)
     doc.connection_points(c, at, at)
     target = op["drawing"]
-    doc.attrs(c, "DexpiAttributes", [("PipeOffPageConnectorReferenceAssignmentClass", "string",
-                                      target or "BATTERY LIMIT")])
+    doc.attrs(c, "NvrAttributes", [("TargetDrawing", "string", target or "BATTERY LIMIT")])
     if target:
-        doc.el(c, "CrossPageConnection", LinkedPersistentID=f"OPC-{target}-{'IN' if side == 'OUT' else 'OUT'}")
-        link_ids.append((cid, f"OPC-{target}-{'IN' if side == 'OUT' else 'OUT'}"))
+        other = f"OPC-{target}-{'IN' if side == 'OUT' else 'OUT'}"
+        r = doc.item(c, "PipeOffPageConnectorReference", cid + "-REF", "PipeOffPageConnectorObjectReference")
+        doc.el(r, "Association", Type="refers to", PersistentIDIdentifier=other, PersistentIDContext="NVR")
+        link_ids.append((cid, other))
     return cid
 
 

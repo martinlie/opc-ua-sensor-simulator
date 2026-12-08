@@ -100,7 +100,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="011" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -139,7 +139,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="012" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -177,7 +177,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="013" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -214,7 +214,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="014" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -252,7 +252,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="015" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -279,7 +279,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="021" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -318,7 +318,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="022" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -357,7 +357,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="023" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -395,7 +395,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="024" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -434,7 +434,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="025" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -461,7 +461,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="031" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -500,7 +500,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="032" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -539,7 +539,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="033" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -576,7 +576,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="034" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
@@ -615,7 +615,7 @@
   </Position>
   <GenericAttributes Number="4" Set="DexpiAttributes">
    <GenericAttribute Name="ProcessInstrumentationFunctionCategoryAssignmentClass" Format="string" Value="A" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionCategoryAssignmentClass" />
-   <GenericAttribute Name="ProcessInstrumentationFunctionModifierAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionModifierAssignmentClass" />
+   <GenericAttribute Name="ProcessInstrumentationFunctionsAssignmentClass" Format="string" Value="I" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionsAssignmentClass" />
    <GenericAttribute Name="ProcessInstrumentationFunctionNumberAssignmentClass" Format="string" Value="035" AttributeURI="http://sandbox.dexpi.org/rdl/ProcessInstrumentationFunctionNumberAssignmentClass" />
    <GenericAttribute Name="LocationAssignmentClass" Format="string" Value="CentralControlRoom" AttributeURI="http://sandbox.dexpi.org/rdl/LocationAssignmentClass" />
   </GenericAttributes>
