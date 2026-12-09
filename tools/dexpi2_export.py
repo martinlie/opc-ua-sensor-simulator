@@ -25,8 +25,12 @@ OPC UA data, using standard DEXPI constructs where they exist:
 
 Diagram (Core/Diagram.Diagram): a shape catalogue with the drawing's symbols, one representation group per plant
 object with shape usages, labels (text templates bound to the plant attributes), connector lines between piping
-node positions, and the drawing frame as the border. Coordinates are mm on the A3 sheet, origin top left, y down
+node positions, and the drawing notes as a label. Coordinates are mm on the A3 sheet, origin top left, y down
 (the DEXPI 2.0 convention).
+
+By default the diagram has no drawing frame or title block (the title block data is still in MetaData), and its
+extent is fitted to the content, so the files read as a process diagram on screen rather than a printed sheet.
+--frame adds the frame and title block as the diagram border and uses the full A3 sheet as the extent.
 """
 
 import argparse
@@ -421,7 +425,21 @@ def pipe_node(w, owner, node_id, size):
     return node_id
 
 
-def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets):
+def fit_extent(dia, margin=10.0):
+    """Shrink the diagram's MinX/MinY/MaxX/MaxY to the points it uses, plus a margin for symbols and text that
+    extend beyond their anchor point."""
+    xs, ys = [], []
+    for agg in dia.iter("AggregatedDataValue"):
+        if agg.get("type") == "Core/Diagram.Point":
+            xs.append(float(agg.find("Data[@property='X']/Double").text))
+            ys.append(float(agg.find("Data[@property='Y']/Double").text))
+    ext = {"MinX": max(0.0, min(xs) - margin), "MinY": max(0.0, min(ys) - margin),
+           "MaxX": min(float(P.W), max(xs) + margin), "MaxY": min(float(P.H), max(ys) + margin)}
+    for k, v in ext.items():
+        dia.find(f"Data[@property='{k}']/Double").text = repr(round(v, 3))
+
+
+def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets, frame=False):
     w = Writer()
     root = ET.Element("Model", name=sid(dwg), uri=f"urn:nvr:pid:{dwg}")
     w.root = root
@@ -488,9 +506,10 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
     w.data(dia, "Name", dwg)
     w.ref(dia, "Represents", "PlantModel")
     shapes = shape_catalogue(w, em)
-    border = w.obj(dia, "Groups", "Core/Diagram.Border")
-    for p in svg_primitives(model["frame"]):
-        add_primitive(w, border, "Elements", p)
+    if frame:
+        border = w.obj(dia, "Groups", "Core/Diagram.Border")
+        for p in svg_primitives(model["frame"]):
+            add_primitive(w, border, "Elements", p)
     label = w.obj(dia, "Groups", "Core/Diagram.Label")
     for p in svg_primitives(model["notes_svg"]):
         add_primitive(w, label, "Elements", p)
@@ -737,6 +756,8 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
                        sid("LOOP", ins.stem))
             w.data(lf, "InstrumentationLoopFunctionNumber", ins.stem)
             w.ref(lf, "ProcessInstrumentationFunctions", pif_id)
+    if not frame:
+        fit_extent(dia)
     return root, w
 
 
@@ -797,6 +818,8 @@ def main():
     ap.add_argument("--seed", type=int, default=42, help="must match the server's --seed")
     ap.add_argument("--out", default=str(ROOT / "docs" / "pid" / "dexpi2"))
     ap.add_argument("--date", default=datetime.now().date().isoformat(), help="issue date")
+    ap.add_argument("--frame", action="store_true",
+                    help="draw the A3 drawing frame and title block (default: diagram only, fitted to the content)")
     args = ap.parse_args()
 
     plant = load_plant(args.config, trains=1, seed=args.seed)
@@ -811,7 +834,8 @@ def main():
         dwg = dwg_of_unit[unit.path]
         _, _, model = P.unit_sheet(plant, area, unit, unit.id[1:], dwg, dwg_of_unit, prev_u, next_u, 3 + k,
                                    sheets, args.date)
-        root, w = export_unit(plant, area, unit, model, dwg, dwg_of_unit, args.date, 3 + k, sheets)
+        root, w = export_unit(plant, area, unit, model, dwg, dwg_of_unit, args.date, 3 + k, sheets,
+                              frame=args.frame)
         for o in root.iter("Object"):
             if o.get("type", "").endswith("PipeOffPageConnector"):
                 num = o.find("Data[@property='PipeConnectorNumber']/String").text

@@ -185,7 +185,7 @@ The unit P&IDs are also exported in both DEXPI formats, one file per drawing (`N
 |---|---|---|
 | Folder | [`docs/pid/dexpi/`](docs/pid/dexpi/) | [`docs/pid/dexpi2/`](docs/pid/dexpi2/) |
 | Format | Proteus XML, schema 4.2 (`PlantModel`) | DEXPI XML (`Model`, imports Core and Plant 2.0.1) |
-| Graphics | positions and centre lines (mm, origin bottom left), no symbols | complete drawing: shape catalogue with the symbols, labels bound to the plant attributes, connector lines, frame and title block (mm, origin top left) |
+| Graphics | positions and centre lines (mm, origin bottom left), no symbols | complete drawing: shape catalogue with the symbols, labels bound to the plant attributes, connector lines and drawing notes, without drawing frame or title block (mm, origin top left; `--frame` adds them) |
 | OPC UA data | generic attribute set `OpcUaAttributes` (`NodeId_PV`, `RangeLow`, `AlarmLimitHH`, ...) | `PersistentIdentifiers` with context `OPC UA NodeId PV` (and the instrument tag with context `NVR instrument tag`); range, normal value and alarm limits as `Core/QualifiedValue` (scope Rated/Operating/Alarm, range LowerLimit/Normal/UpperLimit) in `/NvrInstrument.Values`, a `ClassExtension` declared in each file |
 
 Regenerate with:
@@ -194,6 +194,8 @@ Regenerate with:
 python tools/dexpi_export.py     # DEXPI 1.3
 python tools/dexpi2_export.py    # DEXPI 2.0.1
 ```
+
+The DEXPI 2.0.1 diagram is exported without the A3 drawing frame and the title block in the lower right corner, and its extent (`MinX`/`MinY`/`MaxX`/`MaxY`) is fitted to the content, so it reads as a process diagram on screen rather than a printed sheet. The title block data (drawing number, revision, sheet, date) is still in `MetaData`. Add `--frame` to export the full sheet with frame and title block, as in the PDF.
 
 #### DEXPI 2.0.1 file layout
 
@@ -217,8 +219,8 @@ Model  name="NVR_PID_11_01"  uri="urn:nvr:pid:NVR-PID-11-01"
    │  │    └─ ActuatingFunction + SignalConveyingFunction                for control loops
    │  ├─ ActuatingSystems                    ControlledActuator → OperatedValveReference to the valve
    │  └─ InstrumentationLoopFunctions        one per control loop
-   ├─ Diagram → Core/Diagram.Diagram         the drawing (mm, origin top left, y down)
-   │  └─ Groups                              Border (frame + title block), Label, and one RepresentationGroup per
+   ├─ Diagram → Core/Diagram.Diagram         the drawing (mm, origin top left, y down; extent fitted to content)
+   │  └─ Groups                              Label (drawing notes), Border (only with --frame), one RepresentationGroup per
    │                                         plant object (References Represents="#EQ_11_P101"), holding the
    │                                         symbol (ShapeUsage), tag labels and pipe ConnectorLines
    └─ ShapeCatalogues                        the symbols (pumps, vessels, instrument bubbles, valves, arrows)
