@@ -1172,6 +1172,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_1_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1238,6 +1241,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_2_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1249,6 +1255,9 @@
         </Data>
         <Components property="Items">
          <Object id="V_61_FV096" type="Plant/Piping.GlobeValve">
+          <Data property="Operation">
+           <DataReference data="Plant/Enumerations.OperationClassification.ContinuousOperation" />
+          </Data>
           <Data property="PipingComponentName">
            <String>control valve</String>
           </Data>
@@ -1320,6 +1329,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_3_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1331,6 +1343,9 @@
         </Data>
         <Components property="Items">
          <Object id="V_61_FV106" type="Plant/Piping.GlobeValve">
+          <Data property="Operation">
+           <DataReference data="Plant/Enumerations.OperationClassification.ContinuousOperation" />
+          </Data>
           <Data property="PipingComponentName">
            <String>control valve</String>
           </Data>
@@ -1402,6 +1417,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_4_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1444,6 +1462,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_5_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1486,6 +1507,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_6_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1528,6 +1552,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_7_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1570,6 +1597,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_8_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1612,6 +1642,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_9_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1654,6 +1687,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_10_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -1684,6 +1720,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U61_11_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>P</String>
         </Data>
@@ -10887,9 +10926,15 @@
        <String>FV096</String>
       </Data>
       <Components property="ControlledActuator">
-       <Object type="Plant/Instrumentation.ControlledActuator">
+       <Object id="V_61_FV096_ACT" type="Plant/Instrumentation.ControlledActuator">
         <Data property="DeviceTypeName">
          <String>general</String>
+        </Data>
+        <Data property="FailAction">
+         <DataReference data="Plant/Enumerations.FailActionClassification.FailClose" />
+        </Data>
+        <Data property="FailActionRepresentation">
+         <String>FC</String>
         </Data>
        </Object>
       </Components>
@@ -10904,9 +10949,15 @@
        <String>FV106</String>
       </Data>
       <Components property="ControlledActuator">
-       <Object type="Plant/Instrumentation.ControlledActuator">
+       <Object id="V_61_FV106_ACT" type="Plant/Instrumentation.ControlledActuator">
         <Data property="DeviceTypeName">
          <String>general</String>
+        </Data>
+        <Data property="FailAction">
+         <DataReference data="Plant/Enumerations.FailActionClassification.FailClose" />
+        </Data>
+        <Data property="FailActionRepresentation">
+         <String>FC</String>
         </Data>
        </Object>
       </Components>
@@ -13255,6 +13306,70 @@
              </Object>
             </Components>
            </Object>
+           <Object type="Core/Diagram.RepresentationGroup">
+            <References property="Represents" objects="#V_61_FV096_ACT" />
+            <Components property="Groups">
+             <Object type="Plant/Diagram.FailActionLabel">
+              <Components property="Elements">
+               <Object type="Core/Diagram.Text">
+                <Data property="Alignment">
+                 <DataReference data="Core/Diagram.TextAlignment.LeftBottom" />
+                </Data>
+                <Data property="Color">
+                 <AggregatedDataValue type="Core/Diagram.Color">
+                  <Data property="R">
+                   <Integer>0</Integer>
+                  </Data>
+                  <Data property="G">
+                   <Integer>0</Integer>
+                  </Data>
+                  <Data property="B">
+                   <Integer>0</Integer>
+                  </Data>
+                 </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                 <String>Arial</String>
+                </Data>
+                <Data property="Position">
+                 <AggregatedDataValue type="Core/Diagram.Point">
+                  <Data property="X">
+                   <Double>64.4</Double>
+                  </Data>
+                  <Data property="Y">
+                   <Double>66.85</Double>
+                  </Data>
+                 </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                 <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                 <Double>1.9</Double>
+                </Data>
+                <Data property="Text">
+                 <String>FC</String>
+                </Data>
+                <Components property="Template">
+                 <Object type="Core/Diagram.TextTemplate">
+                  <Components property="Fragments">
+                   <Object type="Core/Diagram.AttributeRepresentation">
+                    <Data property="AttributeName">
+                     <String>FailActionRepresentation</String>
+                    </Data>
+                    <References property="Object" objects="#V_61_FV096_ACT" />
+                    <Data property="Type">
+                     <DataReference data="Core/Diagram.AttributeRepresentationType.Value" />
+                    </Data>
+                   </Object>
+                  </Components>
+                 </Object>
+                </Components>
+               </Object>
+              </Components>
+             </Object>
+            </Components>
+           </Object>
           </Components>
           <Components property="NodePositions">
            <Object id="NP_V_61_FV096_N1" type="Plant/Diagram.PipingNodePosition">
@@ -13557,6 +13672,70 @@
                   <Data property="Type">
                    <DataReference data="Core/Diagram.AttributeRepresentationType.Value" />
                   </Data>
+                 </Object>
+                </Components>
+               </Object>
+              </Components>
+             </Object>
+            </Components>
+           </Object>
+           <Object type="Core/Diagram.RepresentationGroup">
+            <References property="Represents" objects="#V_61_FV106_ACT" />
+            <Components property="Groups">
+             <Object type="Plant/Diagram.FailActionLabel">
+              <Components property="Elements">
+               <Object type="Core/Diagram.Text">
+                <Data property="Alignment">
+                 <DataReference data="Core/Diagram.TextAlignment.LeftBottom" />
+                </Data>
+                <Data property="Color">
+                 <AggregatedDataValue type="Core/Diagram.Color">
+                  <Data property="R">
+                   <Integer>0</Integer>
+                  </Data>
+                  <Data property="G">
+                   <Integer>0</Integer>
+                  </Data>
+                  <Data property="B">
+                   <Integer>0</Integer>
+                  </Data>
+                 </AggregatedDataValue>
+                </Data>
+                <Data property="Font">
+                 <String>Arial</String>
+                </Data>
+                <Data property="Position">
+                 <AggregatedDataValue type="Core/Diagram.Point">
+                  <Data property="X">
+                   <Double>129.4</Double>
+                  </Data>
+                  <Data property="Y">
+                   <Double>66.85</Double>
+                  </Data>
+                 </AggregatedDataValue>
+                </Data>
+                <Data property="Rotation">
+                 <Double>0.0</Double>
+                </Data>
+                <Data property="Size">
+                 <Double>1.9</Double>
+                </Data>
+                <Data property="Text">
+                 <String>FC</String>
+                </Data>
+                <Components property="Template">
+                 <Object type="Core/Diagram.TextTemplate">
+                  <Components property="Fragments">
+                   <Object type="Core/Diagram.AttributeRepresentation">
+                    <Data property="AttributeName">
+                     <String>FailActionRepresentation</String>
+                    </Data>
+                    <References property="Object" objects="#V_61_FV106_ACT" />
+                    <Data property="Type">
+                     <DataReference data="Core/Diagram.AttributeRepresentationType.Value" />
+                    </Data>
+                   </Object>
+                  </Components>
                  </Object>
                 </Components>
                </Object>

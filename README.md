@@ -158,7 +158,7 @@ python opc-ua-server.py --trains 10 --export-tags tags.csv
 [`docs/pid/NVR-PID.pdf`](docs/pid/NVR-PID.pdf) is a set of P&IDs for one train of the plant (`--trains 1`), made for testing tools and AI agents that combine documents with live OPC UA data:
 
 - a drawing list and a legend sheet
-- one A3 P&ID per unit (21 sheets): equipment, process lines with line numbers, control valves, off-page connectors and ISA 5.1 instrument bubbles
+- one A3 P&ID per unit (21 sheets): equipment, process lines with line numbers, control valves with their fail action (FC/FO), off-page connectors and ISA 5.1 instrument bubbles
 - an instrument index with service, range, unit, normal value, LL/L/H/HH alarm limits, P&ID reference and OPC UA NodeId
 
 The same content is in [`docs/pid/sheets/`](docs/pid/sheets/) as one SVG per drawing (tags are text, so they can be extracted) and in [`docs/pid/instrument-index.csv`](docs/pid/instrument-index.csv). As on real drawings, bubbles show the instrument letters and number only: `TI 012` on sheet `NVR-PID-11-01` is tag `11-TI012`.
@@ -176,7 +176,8 @@ The PDF is printed with a local Edge or Chrome; without one, use `--no-pdf` and 
 The unit P&IDs are also exported in both DEXPI formats, one file per drawing (`NVR-PID-11-01.xml` and so on). Both contain the same plant model, taken from the same layout as the PDF:
 
 - equipment with tag name, DEXPI class (`CentrifugalPump`, `ProcessColumn`, `Tank`, ...) and nozzles
-- one piping network system per process line, with line number, nominal diameter, fluid code, control valves and connections from nozzle to nozzle
+- one piping network system per process line, with line number, nominal diameter, fluid code, flow direction (single flow), control valves and connections from nozzle to nozzle
+- control valves with their DEXPI valve class (`GlobeValve`, `ButterflyValve`, `AngleGlobeValve`) and an actuator with its fail action (`FailClose`/`FailOpen`, shown as FC/FO)
 - off-page connectors that name the matching connector on the next drawing
 - one process instrumentation function per instrument (ISA category, modifier, functions and number), with its sensing location, signal lines to its valve, and loop functions and actuating systems for control loops
 - the OPC UA NodeId of every signal, plus range, engineering unit, normal value and LL/L/H/HH alarm limits
@@ -212,12 +213,14 @@ Model  name="NVR_PID_11_01"  uri="urn:nvr:pid:NVR-PID-11-01"
    │  ├─ TaggedPlantItems                    equipment EQ_11_P101 …, each with
    │  │    └─ Nozzles                        ProcessNozzle N1/N2/N3 (process lines) and one InstrumentNozzle per sensor
    │  ├─ PipingNetworkSystems                one per process line (PNS_U11_k) → Segment →
-   │  │    ├─ Items                          GlobeValve control valves, Flow In/Out PipeOffPageConnector
+   │  │    ├─ Items                          control valves (GlobeValve, ButterflyValve, AngleGlobeValve; Operation
+   │  │    │                                 ContinuousOperation), Flow In/Out PipeOffPageConnector
    │  │    └─ Connections                    Pipe, from nozzle/valve node to the next
    │  ├─ ProcessInstrumentationFunctions     one per instrument (PIF_11_TI061 …), with
    │  │    ├─ ProcessSignalGeneratingFunctions + MeasuringLineFunction   sensor on its instrument nozzle
    │  │    └─ ActuatingFunction + SignalConveyingFunction                for control loops
-   │  ├─ ActuatingSystems                    ControlledActuator → OperatedValveReference to the valve
+   │  ├─ ActuatingSystems                    ControlledActuator V_…_ACT (FailAction, FailActionRepresentation FC/FO)
+   │  │                                      → OperatedValveReference to the valve
    │  └─ InstrumentationLoopFunctions        one per control loop
    ├─ Diagram → Core/Diagram.Diagram         the drawing (mm, origin top left, y down; extent fitted to content)
    │  └─ Groups                              Label (drawing notes), Border (only with --frame), one RepresentationGroup per
@@ -242,6 +245,8 @@ Model  name="NVR_PID_11_01"  uri="urn:nvr:pid:NVR-PID-11-01"
 
 **Between drawings.** A line leaving a sheet ends in a `FlowOutPipeOffPageConnector` numbered `<drawing>-OUT`; the next sheet starts with a `FlowInPipeOffPageConnector` numbered `<drawing>-IN`. Both hold a `PipeOffPageConnectorReferenceByNumber` that names the other drawing and connector. Connectors at the battery limit have no reference.
 
+**Valves and flow.** The valve class and fail action of each control valve come from `simulator/plant.yaml` (`valve:` and `fail:` on the loop tags, for example `valve: ButterflyValve, fail: FO` on the drum pressure loop). Every `PipingNetworkSegment` has `FlowDirection` `SingleFlowPipingNetworkSegment`, and its pipes run from source to target in the direction of flow. The fail action is drawn next to the actuator with a `FailActionLabel` bound to `FailActionRepresentation`. The DEXPI 1.3 files carry the same data as the `ComponentClass` of the valve and as the generic attributes `FailActionSpecialization`, `FailActionRepresentationAssignmentClass` and `FlowDirectionSpecialization`.
+
 #### Validation
 
 `tools/dexpi_validate.py` checks the exports against the official schemas: DEXPI 1.3 files against the Proteus 4.2 XSD, and DEXPI 2.0 files against the DEXPI 2.0.1 XSD plus the DEXPI 2.0.1 class model. The class model check covers what the XSD cannot: known concrete classes, properties that exist on the class, composition/reference/data used as declared, value and reference types, multiplicities, ids and enumeration literals. The schemas are not stored in this repository; `fetch_schemas.py` downloads pinned versions and checks their SHA-256 hashes:
@@ -253,7 +258,7 @@ python tools/dexpi_validate.py --selftest   # the official DEXPI 2.0.1 example P
 python tools/dexpi_validate.py              # all exports
 ```
 
-The class model ([`tools/dexpi_schemas/dexpi-2.0.1/classes.json`](tools/dexpi_schemas/dexpi-2.0.1/classes.json)) is derived from the model sources of the [DEXPI Specification 2.0.1](https://gitlab.com/dexpi/Specification) by `build_dexpi2_classes.py`, which reads them with `ast` without running them. Literals of enumerations that the specification defines in spreadsheets (units of measure, most `Plant/Enumerations`) are not in those sources, so the validator lists them instead of checking them; the exports only use literals that appear in the official example P&ID.
+The class model ([`tools/dexpi_schemas/dexpi-2.0.1/classes.json`](tools/dexpi_schemas/dexpi-2.0.1/classes.json)) is derived from the model sources of the [DEXPI Specification 2.0.1](https://gitlab.com/dexpi/Specification) by `build_dexpi2_classes.py`, which reads them with `ast` without running them. Literals of enumerations that the specification defines in spreadsheets (units of measure, most `Plant/Enumerations`) are not in those sources, so the validator lists them instead of checking them. The exports use literals that appear in the official example P&ID (`FailClose`, `FailOpen`, `CentralLocation`, `PrimaryPipingNetworkSegment`) or, where the example has none, the names published in [OPC 30250 (OPC UA for DEXPI)](https://reference.opcfoundation.org/specs/OPC-30250/9.23) (`SingleFlowPipingNetworkSegment`, `ContinuousOperation`).
 
 ## Options
 

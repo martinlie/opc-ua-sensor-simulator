@@ -8,11 +8,12 @@ Plant model (Plant/PlantModel):
   TaggedPlantItems                equipment with tag name, description, process nozzles N1 (inlet), N2 (outlet),
                                   N3 (fuel gas) and one instrument nozzle per sensor
   PipingNetworkSystems            one per process line: line number, size, fluid code; a segment with pipes from
-                                  nozzle to nozzle, control valves (GlobeValve) and off-page connectors that name
-                                  the connector and drawing at the other end
+                                  nozzle to nozzle (FlowDirection single flow), control valves (class from
+                                  plant.yaml: GlobeValve, ButterflyValve, AngleGlobeValve, ...) and off-page
+                                  connectors that name the connector and drawing at the other end
   ProcessInstrumentationFunctions one per instrument: ISA category/modifier/functions and number, sensing function
                                   at an instrument nozzle, actuating function and signal lines for control loops
-  InstrumentationLoopFunctions, ActuatingSystems
+  InstrumentationLoopFunctions, ActuatingSystems (ControlledActuator with FailAction from plant.yaml)
   MetaData, Notes                 title block and drawing notes
 
 OPC UA data, using standard DEXPI constructs where they exist:
@@ -580,6 +581,8 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             w.data(pns, "NominalDiameterTypeRepresentation", "NPS")
         seg_id = pns_id + "_S1"
         seg = w.obj(pns, "Segments", "Plant/Piping.PipingNetworkSegment", seg_id)
+        w.data(seg, "FlowDirection",
+               Enum("Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment"))
         w.data(seg, "FluidCode", fluid)
         w.data(seg, "PrimarySecondaryPipingNetworkSegment",
                Enum("Plant/Enumerations.PrimarySecondaryPipingNetworkSegmentClassification.PrimaryPipingNetworkSegment"))
@@ -606,7 +609,8 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
         for v in sorted(ln["valves"], key=lambda v: v["x"] * (1 if pts[-1][0] >= pts[0][0] else -1)):
             num = f"{unit.id[1:]}-{v['label'].replace(' ', '')}"
             vid = sid("V", num)
-            vo = w.obj(seg, "Items", "Plant/Piping.GlobeValve", vid)
+            vo = w.obj(seg, "Items", f"Plant/Piping.{v['cls']}", vid)
+            w.data(vo, "Operation", Enum("Plant/Enumerations.OperationClassification.ContinuousOperation"))
             w.data(vo, "PipingComponentName", "control valve")
             w.data(vo, "PipingComponentNumber", v["label"].replace(" ", ""))
             n1 = pipe_node(w, vo, vid + "_N1", size)
@@ -616,6 +620,11 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             shape_usage(w, st, shapes["VALVE"], v["x"], v["y"])
             add_primitive(w, st, "Elements", text(v["label"], v["x"], v["y"] + 4.4, 1.9),
                           [(vid, "PipingComponentNumber")])
+            if v["fail"]:
+                ga = group(w, gv, "Groups", vid + "_ACT")
+                lab = w.obj(ga, "Groups", "Plant/Diagram.FailActionLabel")
+                add_primitive(w, lab, "Elements", text(v["fail"], v["x"] + 2.9, v["y"] - 2.4, 1.9, False),
+                              [(vid + "_ACT", "FailActionRepresentation")])
             a, b = (v["x"] - 2.5, v["y"]), (v["x"] + 2.5, v["y"])
             node_position(w, gv, *a, n1)
             node_position(w, gv, *b, n2)
@@ -745,8 +754,12 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             add_primitive(w, w.obj(gs, "Groups", "Core/Diagram.Static"), "Elements", sig)
             a = w.obj(pm, "ActuatingSystems", "Plant/Instrumentation.ActuatingSystem", vid + "_AS")
             w.data(a, "ActuatingSystemNumber", num)
-            ca = w.obj(a, "ControlledActuator", "Plant/Instrumentation.ControlledActuator")
+            ca = w.obj(a, "ControlledActuator", "Plant/Instrumentation.ControlledActuator", vid + "_ACT")
             w.data(ca, "DeviceTypeName", "general")
+            if v["fail"]:
+                fa = P.DEXPI_FAIL_ACTION[v["fail"]]
+                w.data(ca, "FailAction", Enum(f"Plant/Enumerations.FailActionClassification.{fa}"))
+                w.data(ca, "FailActionRepresentation", v["fail"])
             ovr = w.obj(a, "OperatedValveReference", "Plant/Instrumentation.OperatedValveReference")
             w.ref(ovr, "Valve", vid)
         if not valves and rec["signal"]:

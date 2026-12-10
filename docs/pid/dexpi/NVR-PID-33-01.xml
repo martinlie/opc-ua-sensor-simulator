@@ -345,8 +345,9 @@
    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
   </GenericAttributes>
   <PipingNetworkSegment ID="PNS-U33-01-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
-   <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttributes Number="2" Set="DexpiAttributes">
     <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+    <GenericAttribute Name="FlowDirectionSpecialization" Format="string" Value="SingleFlowPipingNetworkSegment" AttributeURI="http://sandbox.dexpi.org/rdl/FlowDirectionSpecialization" />
    </GenericAttributes>
    <PipeOffPageConnector ID="OPC-NVR-PID-33-01-IN" ComponentClass="PipeOffPageConnector" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipeOffPageConnector" ComponentName="FROM NVR-PID-32-01 U32">
     <PersistentID Identifier="OPC-NVR-PID-33-01-IN" Context="NVR" />
@@ -393,10 +394,11 @@
    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
   </GenericAttributes>
   <PipingNetworkSegment ID="PNS-U33-02-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
-   <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttributes Number="4" Set="DexpiAttributes">
     <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="10&quot;-P-33001" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
     <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="10&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
     <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+    <GenericAttribute Name="FlowDirectionSpecialization" Format="string" Value="SingleFlowPipingNetworkSegment" AttributeURI="http://sandbox.dexpi.org/rdl/FlowDirectionSpecialization" />
    </GenericAttributes>
    <CenterLine NumPoints="5">
     <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
@@ -416,17 +418,18 @@
    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
   </GenericAttributes>
   <PipingNetworkSegment ID="PNS-U33-03-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
-   <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttributes Number="4" Set="DexpiAttributes">
     <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="12&quot;-P-33002" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
     <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="12&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
     <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+    <GenericAttribute Name="FlowDirectionSpecialization" Format="string" Value="SingleFlowPipingNetworkSegment" AttributeURI="http://sandbox.dexpi.org/rdl/FlowDirectionSpecialization" />
    </GenericAttributes>
    <CenterLine NumPoints="2">
     <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
     <Coordinate X="141.00" Y="150.50" Z="0" />
     <Coordinate X="143.50" Y="150.50" Z="0" />
    </CenterLine>
-   <PipingComponent ID="V-33-PV_015" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+   <PipingComponent ID="V-33-PV_015" ComponentClass="AngleGlobeValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/AngleGlobeValve" ComponentName="control valve">
     <Position>
      <Location X="146.00" Y="150.50" Z="0" />
      <Axis X="0" Y="0" Z="1" />
@@ -477,17 +480,18 @@
    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
   </GenericAttributes>
   <PipingNetworkSegment ID="PNS-U33-04-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
-   <GenericAttributes Number="3" Set="DexpiAttributes">
+   <GenericAttributes Number="4" Set="DexpiAttributes">
     <GenericAttribute Name="LineNumberAssignmentClass" Format="string" Value="10&quot;-P-33003" AttributeURI="http://sandbox.dexpi.org/rdl/LineNumberAssignmentClass" />
     <GenericAttribute Name="NominalDiameterRepresentationAssignmentClass" Format="string" Value="10&quot;" AttributeURI="http://sandbox.dexpi.org/rdl/NominalDiameterRepresentationAssignmentClass" />
     <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+    <GenericAttribute Name="FlowDirectionSpecialization" Format="string" Value="SingleFlowPipingNetworkSegment" AttributeURI="http://sandbox.dexpi.org/rdl/FlowDirectionSpecialization" />
    </GenericAttributes>
    <CenterLine NumPoints="2">
     <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
     <Coordinate X="224.00" Y="164.50" Z="0" />
     <Coordinate X="226.50" Y="164.50" Z="0" />
    </CenterLine>
-   <PipingComponent ID="V-33-LV_021" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+   <PipingComponent ID="V-33-LV_021" ComponentClass="GlobeValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/GlobeValve" ComponentName="control valve">
     <Position>
      <Location X="229.00" Y="164.50" Z="0" />
      <Axis X="0" Y="0" Z="1" />
@@ -525,7 +529,7 @@
     <Coordinate X="231.50" Y="164.50" Z="0" />
     <Coordinate X="234.50" Y="164.50" Z="0" />
    </CenterLine>
-   <PipingComponent ID="V-33-PV_022" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+   <PipingComponent ID="V-33-PV_022" ComponentClass="ButterflyValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/ButterflyValve" ComponentName="control valve">
     <Position>
      <Location X="237.00" Y="164.50" Z="0" />
      <Axis X="0" Y="0" Z="1" />
@@ -572,15 +576,16 @@
    <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
   </GenericAttributes>
   <PipingNetworkSegment ID="PNS-U33-05-S1" ComponentClass="PipingNetworkSegment" ComponentClassURI="http://sandbox.dexpi.org/rdl/PipingNetworkSegment">
-   <GenericAttributes Number="1" Set="DexpiAttributes">
+   <GenericAttributes Number="2" Set="DexpiAttributes">
     <GenericAttribute Name="FluidCodeAssignmentClass" Format="string" Value="P" AttributeURI="http://sandbox.dexpi.org/rdl/FluidCodeAssignmentClass" />
+    <GenericAttribute Name="FlowDirectionSpecialization" Format="string" Value="SingleFlowPipingNetworkSegment" AttributeURI="http://sandbox.dexpi.org/rdl/FlowDirectionSpecialization" />
    </GenericAttributes>
    <CenterLine NumPoints="2">
     <Presentation Layer="Default" Color="Black" LineType="Solid" LineWeight="0.5" R="0" G="0" B="0" />
     <Coordinate X="297.00" Y="171.50" Z="0" />
     <Coordinate X="299.50" Y="171.50" Z="0" />
    </CenterLine>
-   <PipingComponent ID="V-33-FV_046" ComponentClass="OperatedValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/OperatedValve" ComponentName="control valve">
+   <PipingComponent ID="V-33-FV_046" ComponentClass="GlobeValve" ComponentClassURI="http://sandbox.dexpi.org/rdl/GlobeValve" ComponentName="control valve">
     <Position>
      <Location X="302.00" Y="171.50" Z="0" />
      <Axis X="0" Y="0" Z="1" />
@@ -1787,6 +1792,10 @@
     <Axis X="0" Y="0" Z="1" />
     <Reference X="1" Y="0" Z="0" />
    </Position>
+   <GenericAttributes Number="2" Set="DexpiAttributes">
+    <GenericAttribute Name="FailActionSpecialization" Format="string" Value="FailOpen" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionSpecialization" />
+    <GenericAttribute Name="FailActionRepresentationAssignmentClass" Format="string" Value="FO" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionRepresentationAssignmentClass" />
+   </GenericAttributes>
   </ActuatingSystemComponent>
  </ActuatingSystem>
  <ActuatingSystem ID="V-33-LV_021-AS" ComponentClass="ActuatingSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingSystem">
@@ -1798,6 +1807,10 @@
     <Axis X="0" Y="0" Z="1" />
     <Reference X="1" Y="0" Z="0" />
    </Position>
+   <GenericAttributes Number="2" Set="DexpiAttributes">
+    <GenericAttribute Name="FailActionSpecialization" Format="string" Value="FailClose" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionSpecialization" />
+    <GenericAttribute Name="FailActionRepresentationAssignmentClass" Format="string" Value="FC" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionRepresentationAssignmentClass" />
+   </GenericAttributes>
   </ActuatingSystemComponent>
  </ActuatingSystem>
  <ActuatingSystem ID="V-33-PV_022-AS" ComponentClass="ActuatingSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingSystem">
@@ -1809,6 +1822,10 @@
     <Axis X="0" Y="0" Z="1" />
     <Reference X="1" Y="0" Z="0" />
    </Position>
+   <GenericAttributes Number="2" Set="DexpiAttributes">
+    <GenericAttribute Name="FailActionSpecialization" Format="string" Value="FailOpen" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionSpecialization" />
+    <GenericAttribute Name="FailActionRepresentationAssignmentClass" Format="string" Value="FO" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionRepresentationAssignmentClass" />
+   </GenericAttributes>
   </ActuatingSystemComponent>
  </ActuatingSystem>
  <ActuatingSystem ID="V-33-FV_046-AS" ComponentClass="ActuatingSystem" ComponentClassURI="http://sandbox.dexpi.org/rdl/ActuatingSystem">
@@ -1820,6 +1837,10 @@
     <Axis X="0" Y="0" Z="1" />
     <Reference X="1" Y="0" Z="0" />
    </Position>
+   <GenericAttributes Number="2" Set="DexpiAttributes">
+    <GenericAttribute Name="FailActionSpecialization" Format="string" Value="FailClose" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionSpecialization" />
+    <GenericAttribute Name="FailActionRepresentationAssignmentClass" Format="string" Value="FC" AttributeURI="http://sandbox.dexpi.org/rdl/FailActionRepresentationAssignmentClass" />
+   </GenericAttributes>
   </ActuatingSystemComponent>
  </ActuatingSystem>
 </PlantModel>

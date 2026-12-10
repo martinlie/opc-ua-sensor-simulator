@@ -5,7 +5,7 @@ positions come from the same layout as tools/pid_docs.py, so the XML matches the
 
   Equipment                       with tag name, position and nozzles (inlet N1, outlet N2, fuel gas N3)
   PipingNetworkSystem/Segment     process lines with line number, nominal diameter, fluid code, centre lines,
-                                  control valves (OperatedValve) and off-page connectors to the next drawing
+                                  control valves (GlobeValve, ButterflyValve, ... from plant.yaml) and off-page connectors to the next drawing
   ProcessInstrumentationFunction  one per instrument (ISA letters + number), with the sensing equipment,
                                   signal lines to the valves and an OpcUaAttributes set: NodeId per signal,
                                   range, engineering unit, normal value and alarm limits
@@ -180,7 +180,8 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
                  ("FluidCodeAssignmentClass", "string", fluid or ln["fluid"])]
         doc.attrs(pns, "DexpiAttributes", dexpi)
         seg = doc.item(pns, "PipingNetworkSegment", sys_id + "-S1", "PipingNetworkSegment")
-        doc.attrs(seg, "DexpiAttributes", dexpi)
+        doc.attrs(seg, "DexpiAttributes", dexpi + [("FlowDirectionSpecialization", "string",
+                                                     "SingleFlowPipingNetworkSegment")])
 
         pts = list(ln["pts"])
         from_id = from_node = to_id = None
@@ -197,7 +198,7 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
             a, b = (v["x"] - 2.5, v["y"]), (v["x"] + 2.5, v["y"])
             doc.centerline(seg, [cursor, a])
             vid = "V-" + nid(f"{unit.id[1:]}-{v['label']}")
-            pc = doc.item(seg, "PipingComponent", vid, "OperatedValve", "control valve")
+            pc = doc.item(seg, "PipingComponent", vid, v["cls"], "control valve")
             doc.position(pc, v["x"], v["y"])
             doc.attrs(pc, "DexpiAttributes", [("PipingComponentNameAssignmentClass", "string",
                                                f"{unit.id[1:]}-{v['label'].replace(' ', '')}")])
@@ -248,6 +249,10 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
         doc.el(a, "Association", Type="fulfills", ItemID=f"PIF-{v['ins'].stem}-AF")
         c = doc.item(a, "ActuatingSystemComponent", vid + "-ACT", "ControlledActuator")
         doc.position(c, v["x"], v["y"] - 4)
+        if v["fail"]:
+            fa = P.DEXPI_FAIL_ACTION[v["fail"]]
+            doc.attrs(c, "DexpiAttributes", [("FailActionSpecialization", "string", fa),
+                                             ("FailActionRepresentationAssignmentClass", "string", v["fail"])])
 
 
 def offpage(doc, seg, unit, dwg, op, at, link_ids):

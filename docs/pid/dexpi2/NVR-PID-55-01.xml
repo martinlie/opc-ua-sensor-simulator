@@ -440,6 +440,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U55_1_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>U</String>
         </Data>
@@ -504,6 +507,9 @@
       </Data>
       <Components property="Segments">
        <Object id="PNS_U55_2_S1" type="Plant/Piping.PipingNetworkSegment">
+        <Data property="FlowDirection">
+         <DataReference data="Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment" />
+        </Data>
         <Data property="FluidCode">
          <String>U</String>
         </Data>

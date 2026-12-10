@@ -17,6 +17,9 @@
 #   gate   status key; the value drops to lo while that equipment is stopped
 #   expr   calc expression over sibling keys (loops also expose <key>_sp, <key>_op)
 #   follows  lab tags: key of the online PV the lab sample correlates with
+#   valve  loops with a control valve: DEXPI valve class (GlobeValve, ButterflyValve, AngleGlobeValve, ...)
+#   fail   loops with a control valve: fail action FC (fail closed) | FO (fail open) | FL (fail last/locked)
+#          Neither affects the simulation; they are used by the P&ID and DEXPI exports.
 #
 # For lab (lv) tags noise and drift are fractions of the value itself, not of the range.
 
@@ -40,7 +43,7 @@ templates:
       - {key: amps, isa: II,  desc: Motor current, eu: A, range: [0, 250], base: [60, 140], gate: run}
       - {key: vib,  isa: VI,  desc: Bearing vibration, eu: mm/s, range: [0, 20], base: [1.5, 4], noise: 0.01, gate: run}
       - {key: tb,   isa: TI,  desc: Bearing temperature, eu: degC, range: [0, 120], base: [45, 70], daily: 0.02}
-      - {key: flow, isa: FIC, kind: loop, desc: Discharge flow control, eu: m3/h, range: [0, 400], base: [120, 300], tau_p: 20}
+      - {key: flow, isa: FIC, kind: loop, desc: Discharge flow control, eu: m3/h, range: [0, 400], base: [120, 300], tau_p: 20, valve: GlobeValve, fail: FC}
       - {key: hyd,  isa: JI,  kind: cv, desc: Hydraulic power, eu: kW, range: [0, 500], expr: "flow * pd / 36"}
 
   compressor:
@@ -64,8 +67,8 @@ templates:
       - {key: tbot,   isa: TI,  desc: Bottom temperature, eu: degC, range: [0, 400], base: [300, 360]}
       - {key: ptop,   isa: PT,  desc: Top pressure, eu: barg, range: [0, 5], base: [0.8, 1.1]}
       - {key: pbot,   isa: PT,  desc: Bottom pressure, eu: barg, range: [0, 5], base: [1.3, 1.7]}
-      - {key: lvl,    isa: LIC, kind: loop, desc: Bottom level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 180}
-      - {key: reflux, isa: FIC, kind: loop, desc: Reflux flow control, eu: m3/h, range: [0, 300], base: [80, 160]}
+      - {key: lvl,    isa: LIC, kind: loop, desc: Bottom level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 180, valve: GlobeValve, fail: FC}
+      - {key: reflux, isa: FIC, kind: loop, desc: Reflux flow control, eu: m3/h, range: [0, 300], base: [80, 160], valve: GlobeValve, fail: FO}
       - {key: dp,     isa: PDI, kind: cv, desc: Column differential pressure, eu: mbar, range: [0, 2000], expr: "(pbot - ptop) * 1000"}
 
   exchanger:
@@ -85,7 +88,7 @@ templates:
     prefix: H
     desc: Fired heater
     tags:
-      - {key: cot,   isa: TIC, kind: loop, desc: Coil outlet temperature control, eu: degC, range: [0, 500], base: [340, 420], tau_p: 120}
+      - {key: cot,   isa: TIC, kind: loop, desc: Coil outlet temperature control, eu: degC, range: [0, 500], base: [340, 420], tau_p: 120, valve: GlobeValve, fail: FC}
       - {key: stack, isa: TI,  desc: Stack temperature, eu: degC, range: [0, 600], base: [160, 240]}
       - {key: o2,    isa: AI,  desc: Flue gas oxygen, eu: "%", range: [0, 21], base: [2, 4], noise: 0.005}
       - {key: fg,    isa: FI,  desc: Fuel gas flow, eu: Nm3/h, range: [0, 5000], base: [1500, 3000]}
@@ -96,8 +99,8 @@ templates:
     prefix: V
     desc: Separator drum
     tags:
-      - {key: lvl,  isa: LIC, kind: loop, desc: Level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 120}
-      - {key: pres, isa: PIC, kind: loop, desc: Pressure control, eu: barg, range: [0, 20], base: [3, 12], tau_p: 15}
+      - {key: lvl,  isa: LIC, kind: loop, desc: Level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 120, valve: GlobeValve, fail: FC}
+      - {key: pres, isa: PIC, kind: loop, desc: Pressure control, eu: barg, range: [0, 20], base: [3, 12], tau_p: 15, valve: ButterflyValve, fail: FO}
       - {key: temp, isa: TI,  desc: Temperature, eu: degC, range: [0, 200], base: [35, 80]}
 
   reactor:
@@ -108,7 +111,7 @@ templates:
       - {key: tmid, isa: TI,  desc: Bed middle temperature, eu: degC, range: [0, 500], base: [355, 375]}
       - {key: tout, isa: TI,  desc: Bed outlet temperature, eu: degC, range: [0, 500], base: [380, 400]}
       - {key: dp,   isa: PDI, desc: Bed differential pressure, eu: bar, range: [0, 10], base: [1, 3], drift: 0.05, tau: 7200}
-      - {key: pres, isa: PIC, kind: loop, desc: Reactor pressure control, eu: barg, range: [0, 200], base: [40, 90], tau_p: 45}
+      - {key: pres, isa: PIC, kind: loop, desc: Reactor pressure control, eu: barg, range: [0, 200], base: [40, 90], tau_p: 45, valve: AngleGlobeValve, fail: FO}
       - {key: dt,   isa: TDI, kind: cv, desc: Bed temperature rise, eu: degC, range: [0, 100], expr: "tout - tin"}
       - {key: wabt, isa: TI,  kind: cv, desc: Weighted average bed temperature, eu: degC, range: [0, 500], expr: "(tin + 2 * tmid + tout) / 4"}
 

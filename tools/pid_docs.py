@@ -182,10 +182,25 @@ def bubble(x, y, ins):
             f'<text x="{x}" y="{y + 3.3}" class="in">{num}</text></g>')
 
 
-def valve(x, y, label):
+FAIL_ACTIONS = {"FC": "FAIL CLOSED", "FO": "FAIL OPEN", "FL": "FAIL LAST"}
+DEXPI_FAIL_ACTION = {"FC": "FailClose", "FO": "FailOpen", "FL": "FailRetainPosition"}   # FailActionClassification
+
+
+def valve_spec(ins):
+    """(DEXPI valve class, fail action FC/FO/FL or None) of a loop's control valve, from plant.yaml."""
+    p = ins.pv.params
+    fail = p.get("fail")
+    if fail is not None and fail not in FAIL_ACTIONS:
+        raise ValueError(f"{ins.stem}: fail must be one of {', '.join(FAIL_ACTIONS)}, not {fail!r}")
+    return p.get("valve", "GlobeValve"), fail
+
+
+def valve(x, y, label, fail=None):
+    # ISA 5.1: fail action written next to the actuator
+    fa = f'<text x="{x + 2.9}" y="{y - 2.4}" class="note">{esc(fail)}</text>' if fail else ""
     return (f'<g class="valve"><path d="M{x - 2.5},{y - 1.8} L{x + 2.5},{y + 1.8} V{y - 1.8} L{x - 2.5},{y + 1.8} Z" '
             f'class="vfill"/><path d="M{x},{y} V{y - 4}" class="thin"/>'
-            f'<path d="M{x - 2.5},{y - 4} A2.5,2.5 0 0 1 {x + 2.5},{y - 4} Z" class="vfill"/>'
+            f'<path d="M{x - 2.5},{y - 4} A2.5,2.5 0 0 1 {x + 2.5},{y - 4} Z" class="vfill"/>{fa}'
             f'<text x="{x}" y="{y + 4.4}" class="note mid">{esc(label)}</text></g>')
 
 
@@ -346,10 +361,11 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
                 fx, fy = cx - 13, cy + 11
                 g.append(f'<path d="M{fx - 17:.2f},{fy:.2f} H{fx:.2f}" class="proc"/>' + arrow(fx, fy))
                 g.append(f'<text x="{fx - 17:.2f}" y="{fy - 1:.2f}" class="note">FG</text>')
-                g.append(valve(fx - 8, fy, f"TV {i.number}"))
+                cls, fail = valve_spec(i)
+                g.append(valve(fx - 8, fy, f"TV {i.number}", fail))
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{fx - 8:.2f},{fy - 6.5:.2f}" class="sig"/>')
                 irec["signal"] = [(bx, by), (fx - 8, fy - 6.5)]
-                v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq}
+                v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq, "cls": cls, "fail": fail}
                 model["valves"].append(v)
                 model["lines"].append({"label": None, "fluid": "FG", "from": None, "to": eq,
                                        "pts": [(fx - 17, fy), (fx, fy)], "valves": [v], "offpage": None,
@@ -367,8 +383,10 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
             g.append(f'<path d="M{ox:.2f},{oy:.2f} H{ox + length:.2f}" class="proc"/>')
             for v, (i, bx, by, above, irec) in enumerate(valves):
                 vx = ox + 5 + 8 * v
-                g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}"))
-                v = {"ins": i, "x": vx, "y": oy, "label": f"{VALVE_LOOPS[i.letters]} {i.number}", "eq": eq}
+                cls, fail = valve_spec(i)
+                g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}", fail))
+                v = {"ins": i, "x": vx, "y": oy, "label": f"{VALVE_LOOPS[i.letters]} {i.number}", "eq": eq,
+                     "cls": cls, "fail": fail}
                 model["valves"].append(v)
                 rec["valves"].append(v)
                 g.append(f'<path d="M{bx:.2f},{by + (4.5 if above else -4.5):.2f} L{vx:.2f},{oy - 6.5:.2f}" '
@@ -485,9 +503,11 @@ def legend_sheet(sheet, sheets, today):
         body.append(bubble(x0 + 6, y, Fake(kind, letters)))
         body.append(f'<text x="{x0 + 16}" y="{y + 1}" class="tbl">{esc(text)}</text>')
     y = 42 + len(items) * 14
-    body.append(valve(x0 + 6, y + 3, "FV 012"))
+    body.append(valve(x0 + 6, y + 3, "FV 012", "FC"))
     body.append(f'<path d="M{x0},{y + 3} H{x0 + 12}" class="proc"/>')
     body.append(f'<text x="{x0 + 16}" y="{y + 4}" class="tbl">CONTROL VALVE (FV, LV, PV, TV)</text>')
+    body.append(f'<text x="{x0 + 16}" y="{y + 8}" class="tbl">FAIL ACTION: '
+                f'{esc(", ".join(f"{k} {v}" for k, v in FAIL_ACTIONS.items()))}</text>')
     y += 14
     body.append(f'<path d="M{x0},{y} H{x0 + 12}" class="proc"/>' + arrow(x0 + 12, y))
     body.append(f'<text x="{x0 + 16}" y="{y + 1}" class="tbl">PROCESS LINE WITH FLOW DIRECTION</text>')
