@@ -5,7 +5,9 @@ positions come from the same layout as tools/pid_docs.py, so the XML matches the
 
   Equipment                       with tag name, position and nozzles (inlet N1, outlet N2, fuel gas N3)
   PipingNetworkSystem/Segment     process lines with line number, nominal diameter, fluid code, centre lines,
-                                  control valves (GlobeValve, ButterflyValve, ... from plant.yaml) and off-page connectors to the next drawing
+                                  control valves (GlobeValve, ButterflyValve, ... from plant.yaml) and off-page connectors to the next drawing;
+                                  on detailed units also manual block and check valves (NvrAttributes NormalPosition),
+                                  tees with vent and drain branches, and vent/drain nozzles N4/N5
   ProcessInstrumentationFunction  one per instrument (ISA letters + number), with the sensing equipment,
                                   signal lines to the valves and an OpcUaAttributes set: NodeId per signal,
                                   range, engineering unit, normal value and alarm limits
@@ -17,6 +19,7 @@ No shape catalogue is included: viewers show positions and lines, not the symbol
 """
 
 import argparse
+import math
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -39,6 +42,9 @@ CUSTOM_TYPE = {"stream": "Product sample point", "analyzer": "Stack with emissio
                "generator": "Gas turbine generator"}
 SIGNAL_SUFFIX = ("PV", "SP", "OP", "CV", "LV")
 
+
+POSITION_TEXT = {"NO": "NormallyOpen", "NC": "NormallyClosed", "LO": "LockedOpen", "LC": "LockedClosed"}
+VALVE_NAME = {"block": "block valve", "check": "check valve", "vent": "vent valve", "drain": "drain valve"}
 
 def nid(s):
     """XML IDs must not start with a digit; tags such as 11-P101 get a prefix."""
@@ -114,7 +120,7 @@ def instrument_attrs(ins, area, unit):
              ("ProcessInstrumentationFunctionNumberAssignmentClass", "string", ins.number),
              ("LocationAssignmentClass", "string", "Field" if ins.kind == "lv" else "CentralControlRoom")]
     lim = {}
-    if ins.kind in ("pv", "loop"):
+    if ins.kind in ("pv", "loop") and not pv.params.get("tracks"):
         lim = {k: float(v[0]) for k, v in limit_levels([pv.base], [pv.lo], [pv.hi]).items()}
     opc = [("Tag", "string", ins.stem), ("Service", "string", pv.desc), ("Type", "string", P.KIND_TEXT[ins.kind]),
            ("Signals", "string", ins.signals), ("Area", "string", f"{area.id} {area.name}"),
@@ -156,6 +162,12 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
                 doc.position(nz, *rec[key])
                 doc.attrs(nz, "DexpiAttributes", [("SubTagNameAssignmentClass", "string", f"N{n}")])
                 doc.connection_points(nz, rec[key], rec[key])
+        for n, at in rec["extra_nozzles"]:
+            # vent (N4) and drain (N5) nozzles on detailed units
+            nz = doc.item(e, "Nozzle", f"EQ-{eq.id}-{n}", "Nozzle", "VENT" if n == "N4" else "DRAIN")
+            doc.position(nz, *at)
+            doc.attrs(nz, "DexpiAttributes", [("SubTagNameAssignmentClass", "string", n)])
+            doc.connection_points(nz, at, at)
         eq_ids[id(eq)] = e
 
     # fuel gas inlet on fired heaters
@@ -168,16 +180,50 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
             doc.connection_points(nz, ln["pts"][-1], ln["pts"][-1])
 
     valve_ids = {}
+
+    def ends(v):
+        rot, h = math.radians(v.get("rot", 0.0)), v["h"]
+        return ((v["x"] - h * math.cos(rot), v["y"] - h * math.sin(rot)),
+                (v["x"] + h * math.cos(rot), v["y"] + h * math.sin(rot)))
+
+    def add_valve(seg, v):
+        """A control, manual or check valve; returns its id."""
+        a, b = ends(v)
+        if v["kind"] == "control":
+            vid = "V-" + nid(f"{unit.id[1:]}-{v['label']}")
+            name, number, extra = "control valve", f"{unit.id[1:]}-{v['label'].replace(' ', '')}", []
+            if v.get("position_ins"):
+                extra = [("PositionTag", "string", v["position_ins"].stem),
+                         ("PositionNodeId", "string", f"ns={P.NS};s={v['position_ins'].pv.path}")]
+        else:
+            vid = "V-" + nid(v["tag"])
+            name, number = VALVE_NAME[v["kind"]], v["tag"]
+            extra = [("NormalPosition", "string", POSITION_TEXT.get(v["position"]))]
+        pc = doc.item(seg, "PipingComponent", vid, v["cls"], name)
+        doc.position(pc, v["x"], v["y"])
+        doc.attrs(pc, "DexpiAttributes", [("PipingComponentNameAssignmentClass", "string", number)])
+        doc.attrs(pc, "NvrAttributes", extra)
+        doc.connection_points(pc, (v["x"], v["y"]), a, b)
+        valve_ids[id(v)] = vid
+        return vid
+
+    def add_end(seg, end, tag):
+        eid = "END-" + nid(tag)
+        pc = doc.item(seg, "PipingComponent", eid, end["kind"], "drain funnel" if end["kind"] == "Funnel" else "vent")
+        doc.position(pc, end["x"], end["y"])
+        doc.connection_points(pc, (end["x"], end["y"]), (end["x"], end["y"]))
+        return eid
+
     for k, ln in enumerate(model["lines"], 1):
         label = ln["label"]
         sys_id = f"PNS-{unit.id}-{k:02d}"
         pns = doc.item(root, "PipingNetworkSystem", sys_id, "PipingNetworkSystem")
-        size = fluid = None
+        size, fluid = ln.get("size"), ln["fluid"]
         if label:
             size, fluid = label.split("-")[0], label.split("-")[1]
         dexpi = [("LineNumberAssignmentClass", "string", label),
                  ("NominalDiameterRepresentationAssignmentClass", "string", size),
-                 ("FluidCodeAssignmentClass", "string", fluid or ln["fluid"])]
+                 ("FluidCodeAssignmentClass", "string", fluid)]
         doc.attrs(pns, "DexpiAttributes", dexpi)
         seg = doc.item(pns, "PipingNetworkSegment", sys_id + "-S1", "PipingNetworkSegment")
         doc.attrs(seg, "DexpiAttributes", dexpi + [("FlowDirectionSpecialization", "string",
@@ -186,30 +232,53 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
         pts = list(ln["pts"])
         from_id = from_node = to_id = None
         if ln["from"] is not None:
-            from_id, from_node = f"EQ-{ln['from'].id}-N2", "1"
+            nozzle = ln.get("from_nozzle", "N2")
+            from_id, from_node = f"EQ-{ln['from'].id}-{nozzle}", "1"
         if ln["to"] is not None:
             to_id = f"EQ-{ln['to'].id}-N3" if ln["fluid"] == "FG" else f"EQ-{ln['to'].id}-N1"
         op = ln["offpage"]
         if op and op["side"] == "in":
             from_id, from_node = offpage(doc, seg, unit, dwg, op, pts[0], link_ids), "1"
-        # centre lines are split at the valves, which sit on the first straight leg
-        cursor = pts.pop(0)
-        for v in sorted(ln["valves"], key=lambda v: v["x"] * (1 if pts[0][0] >= cursor[0] else -1)):
-            a, b = (v["x"] - 2.5, v["y"]), (v["x"] + 2.5, v["y"])
-            doc.centerline(seg, [cursor, a])
-            vid = "V-" + nid(f"{unit.id[1:]}-{v['label']}")
-            pc = doc.item(seg, "PipingComponent", vid, v["cls"], "control valve")
-            doc.position(pc, v["x"], v["y"])
-            doc.attrs(pc, "DexpiAttributes", [("PipingComponentNameAssignmentClass", "string",
-                                               f"{unit.id[1:]}-{v['label'].replace(' ', '')}")])
-            doc.connection_points(pc, (v["x"], v["y"]), a, b)
-            valve_ids[id(v)] = vid
-            cursor = b
-        doc.centerline(seg, [cursor, *pts])
+        # centre lines are split at the valves and tees
+        s0, branches = 0.0, []
+        for it in ln["valves"]:
+            if it["kind"] == "tee":
+                s_in = s_out = P.along(pts, (it["x"], it["y"]))
+            else:
+                s_in, s_out = (P.along(pts, q) for q in ends(it))
+            doc.centerline(seg, P.cut(pts, s0, s_in))
+            s0 = s_out
+            if it["kind"] == "tee":
+                tid = "TEE-" + nid(it["branch"]["valve"]["tag"])
+                pc = doc.item(seg, "PipingComponent", tid, "PipeTee", "branch tee")
+                doc.position(pc, it["x"], it["y"])
+                doc.connection_points(pc, (it["x"], it["y"]), *[(it["x"], it["y"])] * 3)
+                branches.append((it, tid))
+            else:
+                add_valve(seg, it)
+        doc.centerline(seg, P.cut(pts, s0, P.length(pts)))
+        if ln.get("end"):
+            to_id = add_end(seg, ln["end"], ln["valves"][-1]["tag"])
         if op and op["side"] == "out":
             to_id = offpage(doc, seg, unit, dwg, op, pts[-1], link_ids)
         doc.el(seg, "Connection", FromID=from_id, FromNode=from_node if from_id else None,
                ToID=to_id, ToNode="1" if to_id else None)
+
+        # vent and drain branches: one more segment each, from the tee's third connection point
+        for n, (t, tid) in enumerate(branches, 2):
+            br = t["branch"]
+            bseg = doc.item(pns, "PipingNetworkSegment", f"{sys_id}-S{n}", "PipingNetworkSegment")
+            doc.attrs(bseg, "DexpiAttributes", [("NominalDiameterRepresentationAssignmentClass", "string",
+                                                 br["size"]), ("FluidCodeAssignmentClass", "string", fluid),
+                                                ("FlowDirectionSpecialization", "string",
+                                                 "SingleFlowPipingNetworkSegment")])
+            bp = br["pts"]
+            s_in, s_out = (P.along(bp, q) for q in ends(br["valve"]))
+            doc.centerline(bseg, P.cut(bp, 0.0, s_in))
+            add_valve(bseg, br["valve"])
+            doc.centerline(bseg, P.cut(bp, s_out, P.length(bp)))
+            end_id = add_end(bseg, br["end"], br["valve"]["tag"])
+            doc.el(bseg, "Connection", FromID=tid, FromNode="3", ToID=end_id, ToNode="1")
 
     for rec in model["instruments"]:
         ins, eq = rec["ins"], rec["eq"]
@@ -222,7 +291,9 @@ def unit_model(doc, root, area, unit, model, dwg, link_ids):
         doc.attrs(f, "OpcUaAttributes", opc)
         if ins.kind in ("pv", "loop", "status"):
             s = doc.item(f, "ProcessSignalGeneratingFunction", pid + "-PSGF", "ProcessSignalGeneratingFunction")
-            doc.el(s, "Association", Type="is located in", ItemID="EQ-" + eq.id)
+            # a valve position transmitter is located on its control valve
+            located = valve_ids[id(rec["valve"])] if rec.get("valve") else "EQ-" + eq.id
+            doc.el(s, "Association", Type="is located in", ItemID=located)
             m = doc.item(f, "InformationFlow", pid + "-ML", "MeasuringLineFunction")
             doc.el(m, "Association", Type="has logical start", ItemID=pid + "-PSGF")
             doc.el(m, "Association", Type="has logical end", ItemID=pid)

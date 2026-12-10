@@ -20,6 +20,20 @@
 #   valve  loops with a control valve: DEXPI valve class (GlobeValve, ButterflyValve, AngleGlobeValve, ...)
 #   fail   loops with a control valve: fail action FC (fail closed) | FO (fail open) | FL (fail last/locked)
 #          Neither affects the simulation; they are used by the P&ID and DEXPI exports.
+#   tracks valve position feedback (ZI): key of the loop whose control valve it measures; the value follows
+#          the loop _OP with the valve's stroke time (stroke, seconds) and a small calibration offset
+#   detailed  only created on detailed units (see below)
+#
+# Detailed units (detailed: true on the unit) are the P&ID test bed: their sheets also show the manual
+# valves, check valves, vents and drains from the template's piping section, and they get the tags marked
+# detailed. piping (drawn on detailed units only):
+#   inlet       valves on the incoming line, just upstream of the equipment
+#   outlet      valves between the equipment and its control valves
+#   downstream  valves on the outgoing line, after the control valves
+#   vent, drain a valve on a branch from the top / bottom of the equipment
+# Each valve: type block | check | vent | drain (vent and drain sit on a tee branch), valve: DEXPI class
+# (GateValve, BallValve, SwingCheckValve, ...), position: normal position NO | NC | LO | LC (normally
+# open / closed, locked open / closed; not for check valves). Quote them: YAML reads a bare NO as false.
 #
 # For lab (lv) tags noise and drift are fractions of the value itself, not of the range.
 
@@ -45,6 +59,11 @@ templates:
       - {key: tb,   isa: TI,  desc: Bearing temperature, eu: degC, range: [0, 120], base: [45, 70], daily: 0.02}
       - {key: flow, isa: FIC, kind: loop, desc: Discharge flow control, eu: m3/h, range: [0, 400], base: [120, 300], tau_p: 20, valve: GlobeValve, fail: FC}
       - {key: hyd,  isa: JI,  kind: cv, desc: Hydraulic power, eu: kW, range: [0, 500], expr: "flow * pd / 36"}
+      - {key: fvpos, isa: ZI, desc: Flow control valve position, eu: "%", range: [0, 100], base: 50, tracks: flow, stroke: 4, noise: 0.002, detailed: true}
+    piping:
+      inlet:  [{type: block, valve: GateValve, position: "NO"}]
+      outlet: [{type: check, valve: SwingCheckValve}, {type: block, valve: GateValve, position: "NO"},
+               {type: vent, valve: BallValve, position: "NC"}]
 
   compressor:
     prefix: K
@@ -102,6 +121,13 @@ templates:
       - {key: lvl,  isa: LIC, kind: loop, desc: Level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 120, valve: GlobeValve, fail: FC}
       - {key: pres, isa: PIC, kind: loop, desc: Pressure control, eu: barg, range: [0, 20], base: [3, 12], tau_p: 15, valve: ButterflyValve, fail: FO}
       - {key: temp, isa: TI,  desc: Temperature, eu: degC, range: [0, 200], base: [35, 80]}
+      - {key: lvpos, isa: ZI, desc: Level control valve position, eu: "%", range: [0, 100], base: 50, tracks: lvl, stroke: 6, noise: 0.002, detailed: true}
+      - {key: pvpos, isa: ZI, desc: Pressure control valve position, eu: "%", range: [0, 100], base: 50, tracks: pres, stroke: 3, noise: 0.002, detailed: true}
+    piping:
+      inlet:      [{type: block, valve: GateValve, position: "LO"}]
+      downstream: [{type: block, valve: GateValve, position: "NO"}]
+      vent:  {valve: BallValve, position: "NC"}
+      drain: {valve: GateValve, position: "LC"}
 
   reactor:
     prefix: R
@@ -161,9 +187,9 @@ areas:
   - id: A10
     name: Crude
     units:
-      - {id: 11, name: Crude Distillation, equipment: {furnace: 1, column: 1, pump: 3, exchanger: 3, drum: 1, stream: 3}}
+      - {id: 11, name: Crude Distillation, detailed: true, equipment: {furnace: 1, column: 1, pump: 3, exchanger: 3, drum: 1, stream: 3}}
       - {id: 12, name: Vacuum Distillation, equipment: {furnace: 1, column: 1, pump: 2, exchanger: 2, drum: 1, stream: 2}}
-      - {id: 13, name: Desalter, equipment: {drum: 2, pump: 2, exchanger: 1, stream: 1}}
+      - {id: 13, name: Desalter, detailed: true, equipment: {drum: 2, pump: 2, exchanger: 1, stream: 1}}
   - id: A20
     name: Conversion
     units:

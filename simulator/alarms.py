@@ -85,8 +85,9 @@ class AlarmEngine:
         kinds = np.array([t.kind for t in tags])
         loop_pv = {pv.index for pv, _, _ in plant.loops}
 
-        # limit alarms on sensor and loop PVs
-        self.a_idx = np.array([t.index for t in tags if t.kind == "pv" or t.index in loop_pv], dtype=int)
+        # limit alarms on sensor and loop PVs (not on valve positions, which follow their loop's output)
+        self.a_idx = np.array([t.index for t in tags if (t.kind == "pv" or t.index in loop_pv)
+                               and not t.params.get("tracks")], dtype=int)
         base = np.array([tags[i].base for i in self.a_idx])
         span = sim.span[self.a_idx]
         self.lim = limit_levels(base, sim.lo[self.a_idx], sim.hi[self.a_idx])

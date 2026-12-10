@@ -195,13 +195,13 @@ def valve_spec(ins):
     return p.get("valve", "GlobeValve"), fail
 
 
-def valve(x, y, label, fail=None):
-    # ISA 5.1: fail action written next to the actuator
+def valve(x, y, label, fail=None, halo=False):
+    # ISA 5.1: fail action written next to the actuator; halo keeps the tag readable over a connection line
     fa = f'<text x="{x + 2.9}" y="{y - 2.4}" class="note">{esc(fail)}</text>' if fail else ""
     return (f'<g class="valve"><path d="M{x - 2.5},{y - 1.8} L{x + 2.5},{y + 1.8} V{y - 1.8} L{x - 2.5},{y + 1.8} Z" '
             f'class="vfill"/><path d="M{x},{y} V{y - 4}" class="thin"/>'
             f'<path d="M{x - 2.5},{y - 4} A2.5,2.5 0 0 1 {x + 2.5},{y - 4} Z" class="vfill"/>{fa}'
-            f'<text x="{x}" y="{y + 4.4}" class="note mid">{esc(label)}</text></g>')
+            f'<text x="{x}" y="{y + 4.4}" class="note mid{" halo" if halo else ""}">{esc(label)}</text></g>')
 
 
 # ---------------------------------------------------------------------------------------------- sheets
@@ -244,6 +244,12 @@ STYLE = """<style>
 .sheet .fill{fill:#000}
 .sheet .bub{fill:#fff;stroke-width:0.3}
 .sheet .vfill{fill:#fff;stroke-width:0.25}
+.sheet .vclosed{fill:#000;stroke-width:0.25}
+.sheet .br{stroke-width:0.35}
+.sheet .hvl{font-size:1.6px}
+.sheet .halo{paint-order:stroke;stroke:#fff;stroke-width:0.6px;stroke-linejoin:round}
+.sheet .start{text-anchor:start}
+.sheet .end{text-anchor:end}
 .sheet .proc{stroke-width:0.5}
 .sheet .arrow{fill:#000;stroke:none}
 .sheet .il{font-size:2.2px;font-weight:bold;text-anchor:middle}
@@ -298,6 +304,159 @@ def offpage(x, y, text, side):
     return f'<polygon points="{pts}" class="opc"/>{t}'
 
 
+# ---------------------------------------------------------------------------------------------- piping details
+# Detailed units (plant.yaml) also show manual valves, check valves, vents and drains.
+
+POSITIONS = {"NO": "NORMALLY OPEN", "NC": "NORMALLY CLOSED", "LO": "LOCKED OPEN", "LC": "LOCKED CLOSED"}
+PIPING_TYPES = {"block", "check", "vent", "drain"}
+HALF = {"control": 3.5, "block": 3.0, "check": 3.0, "vent": 1.5, "drain": 1.5}   # half pitch along a line, mm
+BRANCH_SIZE = '3/4"'
+
+
+def valve_body(cls, closed=False):
+    """Manual or check valve body in local coordinates, flow from left to right, about 4.4 x 3.2 mm."""
+    if cls.endswith("CheckValve"):
+        return ('<path d="M-2.2,-1.6 L2.2,0 L-2.2,1.6 Z" class="vfill"/>'
+                '<path d="M2.2,-1.6 V1.6" class="thin"/>')
+    s = f'<path d="M-2.2,-1.6 L2.2,1.6 V-1.6 L-2.2,1.6 Z" class="{"vclosed" if closed else "vfill"}"/>'
+    if "Ball" in cls:
+        s += '<circle cx="0" cy="0" r="0.8" class="vfill"/>'
+    elif "Globe" in cls:
+        s += '<circle cx="0" cy="0" r="0.5" class="fill"/>'
+    return s
+
+
+def is_closed(mv):
+    return mv["position"] in ("NC", "LC")
+
+
+def manual_valve(mv):
+    x, y = mv["x"], mv["y"]
+    title = f'{mv["tag"]} {mv["cls"]}' + (f' {POSITIONS[mv["position"]]}' if mv["position"] else "")
+    s = (f'<g class="hv" data-tag="{esc(mv["tag"])}"><title>{esc(title)}</title>'
+         f'<g transform="translate({x:.2f},{y:.2f}) rotate({mv["rot"]:g}) scale({mv["scale"]:g})">'
+         f'{valve_body(mv["cls"], is_closed(mv))}</g>')
+    lx, ly, la = mv["label_pos"]
+    s += f'<text x="{lx:.2f}" y="{ly:.2f}" class="hvl {la}">{esc(mv["label"])}</text>'
+    if mv["position"] in ("LO", "LC"):
+        mx, my, ma = mv["mark_pos"]
+        s += f'<text x="{mx:.2f}" y="{my:.2f}" class="hvl {ma}">{mv["position"]}</text>'
+    return s + "</g>"
+
+
+def end_fitting(kind, x, y):
+    """Open end of a vent (VentLine, pipe end at the top) or drain (Funnel below the pipe end)."""
+    if kind == "Funnel":
+        return f'<path d="M{x - 1.6:.2f},{y + 0.5:.2f} L{x:.2f},{y + 2.4:.2f} L{x + 1.6:.2f},{y + 0.5:.2f}" class="thin"/>'
+    return f'<path d="M{x:.2f},{y:.2f} A0.8,0.8 0 0 1 {x + 1.6:.2f},{y:.2f} V{y + 1.0:.2f}" class="br"/>'
+
+
+def branch(br):
+    (x0, y0), (x1, y1) = br["pts"]
+    return (f'<path d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}" class="br"/>' + manual_valve(br["valve"])
+            + end_fitting(br["end"]["kind"], br["end"]["x"], br["end"]["y"]))
+
+
+def legs(pts):
+    out, s = [], 0.0
+    for a, b in zip(pts, pts[1:]):
+        n = math.dist(a, b)
+        out.append((a, b, s, n))
+        s += n
+    return out
+
+
+def length(pts):
+    return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+
+
+def point_at(pts, s):
+    """Point and direction (degrees, clockwise with y down) at arc length s along pts."""
+    lg = legs(pts)
+    for a, b, s0, n in lg:
+        if s <= s0 + n + 1e-9 or (a, b) == lg[-1][:2]:
+            t = (s - s0) / n if n else 0.0
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t), math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+
+
+def along(pts, p):
+    """Arc length of the point on pts nearest to p."""
+    best = None
+    for a, b, s0, n in legs(pts):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / max(dx * dx + dy * dy, 1e-12)))
+        d = math.dist(p, (a[0] + dx * t, a[1] + dy * t))
+        if best is None or d < best[0] - 1e-9:
+            best = (d, s0 + n * t)
+    return best[1]
+
+
+def cut(pts, s0, s1):
+    """The part of pts from arc length s0 to s1, with the bends in between."""
+    out = [point_at(pts, s0)[0]]
+    for a, b, st, n in legs(pts)[:-1]:
+        if s0 + 1e-6 < st + n < s1 - 1e-6:
+            out.append(b)
+    out.append(point_at(pts, s1)[0])
+    return out
+
+
+def place(pts, halves, from_end=False, start=4.0, clear=2.0):
+    """Arc lengths along pts for items with the given half pitches, in order from the start (or the end),
+    each on a straight leg and clear of the bends."""
+    work = pts[::-1] if from_end else list(pts)
+    lg, total = legs(work), length(work)
+    out, cursor = [], start
+    for h in halves:
+        c = cursor + h
+        while True:
+            leg = next((g for g in lg if g[2] - 1e-9 <= c <= g[2] + g[3] + 1e-9), None)
+            if leg is None:
+                raise ValueError(f"no room for {len(halves)} valves on the line {pts}")
+            if abs(leg[0][1] - leg[1][1]) > 1e-6:
+                # manual valves go on horizontal stretches, where their tags have room
+                nxt = lg.index(leg) + 1
+                if nxt >= len(lg):
+                    raise ValueError(f"no room for {len(halves)} valves on the line {pts}")
+                c = lg[nxt][2] + clear + h
+                continue
+            lo = leg[2] + (clear if leg[2] > 0 else 0)
+            hi = leg[2] + leg[3] - (clear if leg[2] + leg[3] < total - 1e-9 else start)
+            if c - h >= lo - 1e-9 and c + h <= hi + 1e-9:
+                break
+            if c - h < lo:
+                c = lo + h
+                continue
+            nxt = lg.index(leg) + 1
+            if nxt >= len(lg):
+                raise ValueError(f"no room for {len(halves)} valves on the line {pts}")
+            c = lg[nxt][2] + clear + h
+        out.append(total - c if from_end else c)
+        cursor = c + h
+    return out
+
+
+def piping_specs(eq, key):
+    """Validated valve specs of an equipment's piping section (detailed units only)."""
+    items = (eq.piping or {}).get(key) or []
+    if isinstance(items, dict):
+        items = [dict(items, type=key)]
+    for it in items:
+        if it.get("type") not in PIPING_TYPES:
+            raise ValueError(f"{eq.id} piping {key}: type must be one of {', '.join(sorted(PIPING_TYPES))}")
+        if "valve" not in it:
+            raise ValueError(f"{eq.id} piping {key}: valve class missing")
+        pos = it.get("position")
+        if it["valve"].endswith("CheckValve"):
+            if pos:
+                raise ValueError(f"{eq.id} piping {key}: a check valve has no normal position")
+        elif pos not in POSITIONS:
+            hint = " (quote it in YAML: a bare NO reads as false)" if isinstance(pos, bool) else ""
+            raise ValueError(f"{eq.id} piping {key}: position must be one of {', '.join(POSITIONS)}, "
+                             f"not {pos!r}{hint}")
+    return items
+
+
 def neighbours(area, unit):
     """Previous and next unit on the process line of an area (units with no in-line equipment are skipped)."""
     line = [u for u in area.units if any(e.template not in NOT_IN_LINE for e in u.equipment)]
@@ -319,6 +478,59 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
     instruments = []
     # the same layout as plain data, for exporters (tools/dexpi_export.py); coordinates in mm, y down
     model = {"equipment": [], "instruments": [], "valves": [], "lines": []}
+    code = LINE_CODE.get(area.id, "P")
+    hv_seq = [0]
+    extra_lines = []   # vent and drain branches from equipment nozzles
+
+    def manual(spec, eq, x, y, rot=0.0, small=False, label_pos=None, mark_pos=None):
+        hv_seq[0] += 1
+        num = f"{hv_seq[0]:03d}"
+        sc = 0.75 if small else 1.0
+        return {"kind": spec["type"], "x": x, "y": y, "rot": rot, "scale": sc, "h": 2.2 * sc, "cls": spec["valve"],
+                "position": spec.get("position"), "label": f"HV {num}", "tag": f"{unit_code}-HV{num}", "eq": eq,
+                "label_pos": label_pos or (x, y + 3.9, "mid"), "mark_pos": mark_pos or (x, y - 2.3, "mid")}
+
+    def tee(spec, eq, x, y):
+        """A vent (up) or drain (down) branch from a horizontal line at (x, y)."""
+        up = spec["type"] == "vent"
+        d = -1 if up else 1
+        vy, ey = y + d * 5, y + d * 10
+        mv = manual(spec, eq, x, vy, rot=-90 if up else 90, small=True,
+                    label_pos=(x, ey - 2.2, "mid") if up else (x, ey + 5.0, "mid"),
+                    mark_pos=(x + 1.8, vy + 0.6, "start"))
+        br = {"pts": [(x, y), (x, ey)], "valve": mv, "size": BRANCH_SIZE,
+              "end": {"kind": "VentLine" if up else "Funnel", "x": x, "y": ey}}
+        return {"kind": "tee", "x": x, "y": y, "h": 0.0, "branch": br, "eq": eq}
+
+    def inline_item(spec, eq, pts, at):
+        (x, y), ang = point_at(pts, at)
+        horizontal = abs(math.sin(math.radians(ang))) < 1e-6
+        if spec["type"] in ("vent", "drain"):
+            if not horizontal:
+                raise ValueError(f"{eq.id}: vent and drain branches need a horizontal stretch of line")
+            return tee(spec, eq, x, y)
+        if horizontal:
+            return manual(spec, eq, x, y, rot=round(ang % 360, 3))
+        return manual(spec, eq, x, y, rot=round(ang % 360, 3), label_pos=(x - 2.6, y + 0.6, "end"),
+                      mark_pos=(x + 2.6, y + 0.6, "start"))
+
+    def line_items(src, dst, pts):
+        """Manual valves and branches placed on a line: after the source's control valves, before the target."""
+        items = []
+        specs = piping_specs(src, "downstream") if src is not None else []
+        if specs:
+            for spec, at in zip(specs, place(pts, [HALF[x["type"]] for x in specs], start=3.0)):
+                items.append(inline_item(spec, src, pts, at))
+        specs = piping_specs(dst, "inlet") if dst is not None else []
+        if specs:
+            back = list(reversed(specs))
+            placed = list(zip(back, place(pts, [HALF[x["type"]] for x in back], from_end=True)))
+            for spec, at in reversed(placed):
+                items.append(inline_item(spec, dst, pts, at))
+        return items
+
+    def draw_item(it):
+        return branch(it["branch"]) if it["kind"] == "tee" else manual_valve(it)
     for k, eq in enumerate(eqs):
         r, c = divmod(k, cols)
         cx = dx0 + cw * (c + 0.5)
@@ -330,13 +542,18 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
              f'<text x="{cx:.2f}" y="{top + 7.8:.2f}" class="eqname">{esc(eq.name.upper())}</text>']
         ins = instruments_of(eq)
         instruments.extend(ins)
+        # valve position transmitters sit next to their control valve, the rest around the equipment
+        tracking = [i for i in ins if i.pv.params.get("tracks")]
+        tracked_by = {i.pv.params["tracks"]: i for i in tracking}
+        rows = [i for i in ins if i not in tracking]
         rec = {"eq": eq, "x": cx, "y": cy, "top": top, "bbox": (cx + bx0, cy + by0, cx + bx1, cy + by1),
                "inlet": (cx + inlet[0], cy + inlet[1]) if inlet else None,
-               "outlet": (cx + outlet[0], cy + outlet[1]) if outlet else None, "valves": []}
+               "outlet": (cx + outlet[0], cy + outlet[1]) if outlet else None, "valves": [], "items": [],
+               "extra_nozzles": []}
         model["equipment"].append(rec)
         # bubbles in rows of three: above, below, above, below
         valves = []
-        for j, i in enumerate(ins):
+        for j, i in enumerate(rows):
             row, pos = divmod(j, 3)
             above = row % 2 == 0
             tier = row // 2
@@ -365,7 +582,8 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
                 g.append(valve(fx - 8, fy, f"TV {i.number}", fail))
                 g.append(f'<path d="M{bx:.2f},{by:.2f} L{fx - 8:.2f},{fy - 6.5:.2f}" class="sig"/>')
                 irec["signal"] = [(bx, by), (fx - 8, fy - 6.5)]
-                v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq, "cls": cls, "fail": fail}
+                v = {"ins": i, "x": fx - 8, "y": fy, "label": f"TV {i.number}", "eq": eq, "cls": cls, "fail": fail,
+                     "kind": "control", "h": 2.5}
                 model["valves"].append(v)
                 model["lines"].append({"label": None, "fluid": "FG", "from": None, "to": eq,
                                        "pts": [(fx - 17, fy), (fx, fy)], "valves": [v], "offpage": None,
@@ -378,63 +596,139 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
         stub_end = None
         if outlet:
             ox, oy = cx + outlet[0], cy + outlet[1]
-            length = 9 + 8 * max(len(valves) - 1, 0) if valves else 4
+            outlet_specs = piping_specs(eq, "outlet")
+            if outlet_specs:
+                # manual valves and branches first, then the control valves
+                cursor, xs, vxs = ox + 0.5, [], []
+                for spec in outlet_specs:
+                    xs.append(cursor + HALF[spec["type"]])
+                    cursor += 2 * HALF[spec["type"]]
+                for _ in valves:
+                    vxs.append(cursor + HALF["control"])
+                    cursor += 2 * HALF["control"]
+                length = cursor + 1 - ox
+            else:
+                length = 9 + 8 * max(len(valves) - 1, 0) if valves else 4
+                vxs = [ox + 5 + 8 * v for v in range(len(valves))]
             stub_end = (ox + length, oy)
             g.append(f'<path d="M{ox:.2f},{oy:.2f} H{ox + length:.2f}" class="proc"/>')
+            for spec, x in zip(outlet_specs, xs if outlet_specs else []):
+                it = tee(spec, eq, x, oy) if spec["type"] in ("vent", "drain") else manual(spec, eq, x, oy)
+                rec["items"].append(it)
+                g.append(draw_item(it))
             for v, (i, bx, by, above, irec) in enumerate(valves):
-                vx = ox + 5 + 8 * v
+                vx = vxs[v]
                 cls, fail = valve_spec(i)
-                g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}", fail))
+                zi = tracked_by.get(i.pv.params.get("key"))
+                if zi:
+                    # position transmitter below the valve; its connection passes behind the valve tag
+                    zx, zy = vx, oy + 10 + 11 * tracking.index(zi)
+                    g.append(f'<path d="M{zx:.2f},{zy - 4.5:.2f} V{oy + 1.8:.2f}" class="thin"/>')
+                g.append(valve(vx, oy, f"{VALVE_LOOPS[i.letters]} {i.number}", fail, halo=bool(zi)))
                 v = {"ins": i, "x": vx, "y": oy, "label": f"{VALVE_LOOPS[i.letters]} {i.number}", "eq": eq,
-                     "cls": cls, "fail": fail}
+                     "cls": cls, "fail": fail, "kind": "control", "h": 2.5}
+                if zi:
+                    g.append(bubble(round(zx, 2), round(zy, 2), zi))
+                    v["position_ins"] = zi
+                    model["instruments"].append({"ins": zi, "x": zx, "y": zy, "eq": eq, "signal": None, "valve": v,
+                                                 "leader": [(zx, zy - 4.5), (zx, oy + 1.8)]})
                 model["valves"].append(v)
                 rec["valves"].append(v)
                 g.append(f'<path d="M{bx:.2f},{by + (4.5 if above else -4.5):.2f} L{vx:.2f},{oy - 6.5:.2f}" '
                          f'class="sig"/>')
                 irec["signal"] = [(bx, by + (4.5 if above else -4.5)), (vx, oy - 6.5)]
+        for i in tracking:
+            if not any(r.get("valve") and r["ins"] is i for r in model["instruments"]):
+                raise ValueError(f"{i.stem}: loop {i.pv.params['tracks']!r} has no control valve on the drawing")
+        n_above = sum(1 for j in range(len(rows)) if (j // 3) % 2 == 0)
+        for key in ("vent", "drain"):
+            for spec in piping_specs(eq, key):
+                up = key == "vent"
+                crowded = n_above if up else len(rows) - n_above
+                x = cx + (-6.5 if crowded else 0.0)
+                y0 = cy + (by0 if up else by1)
+                d = -1 if up else 1
+                vy, ey = y0 + d * 5.5, y0 + d * 11
+                mv = manual(spec, eq, x, vy, rot=-90 if up else 90, small=True,
+                            label_pos=(x, ey - 2.2, "mid") if up else (x, ey + 5.0, "mid"),
+                            mark_pos=(x + 1.8, vy + 0.6, "start"))
+                end = {"kind": "VentLine" if up else "Funnel", "x": x, "y": ey}
+                g.append(branch({"pts": [(x, y0), (x, ey)], "valve": mv, "end": end}))
+                nz = "N4" if up else "N5"
+                rec["extra_nozzles"].append((nz, (x, y0)))
+                extra_lines.append({"label": None, "label_pos": None, "fluid": code, "from": eq, "from_nozzle": nz,
+                                    "to": None, "pts": [(x, y0), (x, ey)], "valves": [mv], "offpage": None,
+                                    "end": end, "size": BRANCH_SIZE})
         body.append("".join(g))
         if eq.template not in NOT_IN_LINE:
             inline.append((eq, (cx + inlet[0], cy + inlet[1]), stub_end, r))
 
     # process lines between equipment, numbered per unit
-    code = LINE_CODE.get(area.id, "P")
     seq = 1
     sizes = [PIPE_SIZES[(rng_seed >> (2 * i)) % len(PIPE_SIZES)] for i in range(len(inline) + 1)]
 
-    def line_label(x0, x1, y, i):
+    def line_label(x0, x1, y, i, items=()):
         nonlocal seq
         label = f'{sizes[i]}-{code}-{unit_code}{seq:03d}'
         seq += 1
         pos = None
-        if abs(x1 - x0) > 16:
-            pos = ((x0 + x1) / 2, y - 1.2)
+        blocked = sorted((it["x"] - HALF.get(it["kind"], 1.5) - 0.8, it["x"] + HALF.get(it["kind"], 1.5) + 0.8)
+                         for it in items if abs(it["y"] - y) < 0.01)
+        if not unit.detailed:
+            if abs(x1 - x0) > 16:
+                pos = ((x0 + x1) / 2, y - 1.2)
+        else:
+            # the first free stretch beside the valves, else above them
+            a0, a1 = min(x0, x1), max(x0, x1)
+            need = 0.95 * len(label) + 1
+            free, cur = [], a0
+            for b0, b1 in blocked:
+                if b0 > cur:
+                    free.append((cur, min(b0, a1)))
+                cur = max(cur, b1)
+            free.append((cur, a1))
+            # 2.5 mm clear of whatever ends the stretch on the left (a valve's fail action, a tag)
+            fit = [f for f in free if f[1] - f[0] >= need + 2.5]
+            if fit:
+                pos = (fit[0][0] + 2.5 + need / 2, y - 1.2)
+            elif a1 - a0 >= need:
+                pos = ((a0 + a1) / 2, y - 4.6)
+        if pos:
             body.append(f'<text x="{pos[0]:.2f}" y="{pos[1]:.2f}" class="line mid">{esc(label)}</text>')
         return label, pos
 
     for k in range(len(inline) - 1):
         eq, _, (sx, sy), row = inline[k]
-        _, (ix, iy), _, nrow = inline[k + 1]
+        dst, (ix, iy), _, nrow = inline[k + 1]
         if row == nrow:
-            mx = ix - 4
-            pts = [(sx, sy), (mx, sy), (mx, iy), (ix, iy)] if abs(sy - iy) > 0.01 else [(sx, sy), (ix, iy)]
-            label, label_pos = line_label(sx, mx, sy, k)
+            # room for the target's inlet valves before the last bend
+            mx = ix - (12 if piping_specs(dst, "inlet") else 4)
+            if abs(sy - iy) > 0.01:
+                pts, leg = [(sx, sy), (mx, sy), (mx, iy), (ix, iy)], (sx, mx, sy)
+            else:
+                pts, leg = [(sx, sy), (ix, iy)], (sx, ix if unit.detailed else mx, sy)
         else:
             gap = dy0 + ch * nrow - 1
             rx = max(dx1 - 2, sx + 2)
             pts = [(sx, sy), (rx, sy), (rx, gap), (dx0 + 2, gap), (dx0 + 2, iy), (ix, iy)]
-            label, label_pos = line_label(dx0 + 2, dx1 - 2, gap, k)
+            leg = (dx0 + 2, dx1 - 2, gap)
+        items = line_items(eq, dst, pts)
+        label, label_pos = line_label(*leg, k, items)
         body.append(polyline(pts))
+        body.extend(draw_item(it) for it in items)
         src_rec = next(r for r in model["equipment"] if r["eq"] is eq)
         model["lines"].append({"label": label, "label_pos": label_pos, "fluid": code, "from": eq,
-                               "to": inline[k + 1][0], "pts": [src_rec["outlet"]] + pts,
-                               "valves": src_rec["valves"], "offpage": None})
+                               "to": dst, "pts": [src_rec["outlet"]] + pts,
+                               "valves": src_rec["items"] + src_rec["valves"] + items, "offpage": None})
     if inline:
         first_eq, (ix, iy), _, _ = inline[0]
         src = f"FROM {dwg_of_unit[prev_unit.path]}\n{prev_unit.id}" if prev_unit else "FROM\nBATTERY LIMIT"
         body.append(offpage(dx0 - 3, iy, src, "in"))
         body.append(polyline([(dx0 + 23, iy), (ix, iy)]))
+        items = line_items(None, first_eq, [(dx0 + 23, iy), (ix, iy)])
+        body.extend(draw_item(it) for it in items)
         model["lines"].insert(0, {"label": None, "fluid": code, "from": None, "to": first_eq,
-                                  "pts": [(dx0 + 23, iy), (ix, iy)], "valves": [],
+                                  "pts": [(dx0 + 23, iy), (ix, iy)], "valves": items,
                                   "offpage": {"side": "in", "text": src, "x": dx0 - 3, "y": iy,
                                               "drawing": dwg_of_unit[prev_unit.path] if prev_unit else None}})
         last_eq, _, (sx, sy), last_row = inline[-1]
@@ -448,11 +742,21 @@ def unit_sheet(plant, area, unit, unit_code, dwg, dwg_of_unit, prev_unit, next_u
         else:
             out_pts = [(sx, sy), (dx1 - 23, sy)]
         body.append(polyline(out_pts))
+        items = line_items(last_eq, None, out_pts)
+        body.extend(draw_item(it) for it in items)
         body.append(offpage(dx1 + 3, out_pts[-1][1], dst, "out"))
         model["lines"].append({"label": None, "fluid": code, "from": last_eq, "to": None,
-                               "pts": [last_rec["outlet"]] + out_pts, "valves": last_rec["valves"],
+                               "pts": [last_rec["outlet"]] + out_pts,
+                               "valves": last_rec["items"] + last_rec["valves"] + items,
                                "offpage": {"side": "out", "text": dst, "x": dx1 + 3, "y": out_pts[-1][1],
                                            "drawing": dwg_of_unit[next_unit.path] if next_unit else None}})
+
+    model["lines"].extend(extra_lines)
+    for ln in model["lines"]:
+        # items in flow order, with their arc length along the line
+        for it in ln["valves"]:
+            it["s"] = along(ln["pts"], (it["x"], it["y"]))
+        ln["valves"] = sorted(ln["valves"], key=lambda it: it["s"])
 
     notes = [
         "NOTES",
@@ -532,6 +836,34 @@ def legend_sheet(sheet, sheets, today):
         tx, ty = x0 + col * 58, y0 + 7 + row * 4.4
         body.append(f'<text x="{tx}" y="{ty}" class="tbl" style="font-weight:bold">{l}</text>'
                     f'<text x="{tx + 7}" y="{ty}" class="tbl">{esc(t)}</text>')
+    # manual valves, vents and drains (detailed sheets)
+    px, py = 150, 190
+    body.append(f'<text x="{px}" y="{py}" class="h2" style="font-weight:bold">PIPING (DETAILED SHEETS)</text>')
+
+    def hv(cls, position=None, rot=0, scale=1.0, x=px + 6, y=0.0):
+        return {"x": x, "y": y, "rot": rot, "scale": scale, "cls": cls, "position": position, "tag": "", "label": "",
+                "label_pos": (x, y, "mid"), "mark_pos": (x, y - 2.3, "mid")}
+
+    rows = [("GateValve", None, "GATE VALVE, NORMALLY OPEN (HV 001: TAG 11-HV001)"),
+            ("GateValve", "NC", "NORMALLY CLOSED VALVE IS DRAWN FILLED"),
+            ("BallValve", None, "BALL VALVE"),
+            ("GateValve", "LO", "LO / LC: LOCKED OPEN / LOCKED CLOSED"),
+            ("SwingCheckValve", None, "CHECK VALVE, FLOW LEFT TO RIGHT")]
+    for k, (cls, pos, text) in enumerate(rows):
+        y = py + 8 + 7 * k
+        body.append(f'<path d="M{px},{y} H{px + 12}" class="proc"/>')
+        body.append(manual_valve(hv(cls, pos, y=y)))
+        body.append(f'<text x="{px + 16}" y="{y + 1}" class="tbl">{esc(text)}</text>')
+    y = py + 8 + 7 * len(rows) + 1
+    for k, (end, text) in enumerate((("VentLine", "VENT: BRANCH WITH VALVE, OPEN TO ATMOSPHERE"),
+                                     ("Funnel", "DRAIN: BRANCH WITH VALVE TO A DRAIN FUNNEL"))):
+        x = px + 3 + 8 * k
+        up = end == "VentLine"
+        y0, ey = (y + 4, y - 4) if up else (y - 4, y + 3)
+        body.append(branch({"pts": [(x, y0), (x, ey)], "end": {"kind": end, "x": x, "y": ey},
+                            "valve": hv("BallValve", "NC", rot=-90 if up else 90, scale=0.75, x=x, y=(y0 + ey) / 2)}))
+    body.append(f'<text x="{px + 16}" y="{y - 1}" class="tbl">VENT (LEFT) AND DRAIN (RIGHT) BRANCHES</text>')
+    body.append(f'<text x="{px + 16}" y="{y + 3}" class="tbl">ZI: VALVE POSITION, BELOW ITS CONTROL VALVE</text>')
     body.append(frame("NVR-PID-001", "LEGEND AND SYMBOLS", "PIPING & INSTRUMENTATION DIAGRAMS", sheet, sheets, today))
     return svg_doc("".join(body))
 
@@ -566,7 +898,7 @@ def index_rows(plant, dwg_of_unit):
                 for ins in instruments_of(eq):
                     pv = ins.pv
                     lim = {2: "", 1: "", -1: "", -2: ""}
-                    if ins.kind in ("pv", "loop"):
+                    if ins.kind in ("pv", "loop") and not pv.params.get("tracks"):
                         lv = limit_levels([pv.base], [pv.lo], [pv.hi])
                         lim = {k: fmt(float(v[0])) for k, v in lv.items()}
                     normal = "" if ins.kind in ("cv", "status") else fmt(pv.base)

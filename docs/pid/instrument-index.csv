@@ -19,6 +19,7 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 11-TI035,Bearing temperature,Indicator,PV,11-P101,A10,U11,0 - 120,degC,52.71,31.11,40.71,64.71,74.31,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P101.11-TI035_PV
 11-FIC036,Discharge flow control,Control loop,PV/SP/OP,11-P101,A10,U11,0 - 400,m3/h,252.2,180.2,212.2,292.2,324.2,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P101.11-FIC036_PV
 11-JI037,Hydraulic power,Calculated,CV,11-P101,A10,U11,0 - 500,kW,,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P101.11-JI037_CV
+11-ZI038,Flow control valve position,Indicator,PV,11-P101,A10,U11,0 - 100,%,50,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P101.11-ZI038_PV
 11-XS041,Running feedback,Status,PV,11-P102,A10,U11,0 / 1,,,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-XS041_PV
 11-PT042,Discharge pressure,Indicator,PV,11-P102,A10,U11,0 - 40,barg,15.37,8.172,11.37,19.37,22.57,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-PT042_PV
 11-II043,Motor current,Indicator,PV,11-P102,A10,U11,0 - 250,A,63.77,18.77,38.77,88.77,108.8,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-II043_PV
@@ -26,6 +27,7 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 11-TI045,Bearing temperature,Indicator,PV,11-P102,A10,U11,0 - 120,degC,46.93,25.33,34.93,58.93,68.53,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-TI045_PV
 11-FIC046,Discharge flow control,Control loop,PV/SP/OP,11-P102,A10,U11,0 - 400,m3/h,220.2,148.2,180.2,260.2,292.2,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-FIC046_PV
 11-JI047,Hydraulic power,Calculated,CV,11-P102,A10,U11,0 - 500,kW,,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-JI047_CV
+11-ZI048,Flow control valve position,Indicator,PV,11-P102,A10,U11,0 - 100,%,50,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P102.11-ZI048_PV
 11-XS051,Running feedback,Status,PV,11-P103,A10,U11,0 / 1,,,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-XS051_PV
 11-PT052,Discharge pressure,Indicator,PV,11-P103,A10,U11,0 - 40,barg,21.08,13.88,17.08,25.08,28.28,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-PT052_PV
 11-II053,Motor current,Indicator,PV,11-P103,A10,U11,0 - 250,A,82.94,37.94,57.94,107.9,127.9,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-II053_PV
@@ -33,6 +35,7 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 11-TI055,Bearing temperature,Indicator,PV,11-P103,A10,U11,0 - 120,degC,51.79,30.19,39.79,63.79,73.39,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-TI055_PV
 11-FIC056,Discharge flow control,Control loop,PV/SP/OP,11-P103,A10,U11,0 - 400,m3/h,226.1,154.1,186.1,266.1,298.1,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-FIC056_PV
 11-JI057,Hydraulic power,Calculated,CV,11-P103,A10,U11,0 - 500,kW,,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-JI057_CV
+11-ZI058,Flow control valve position,Indicator,PV,11-P103,A10,U11,0 - 100,%,50,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-P103.11-ZI058_PV
 11-TI061,Hot side inlet temperature,Indicator,PV,11-E101,A10,U11,0 - 400,degC,249.9,177.9,209.9,289.9,321.9,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-E101.11-TI061_PV
 11-TI062,Hot side outlet temperature,Indicator,PV,11-E101,A10,U11,0 - 400,degC,120.8,48.81,80.81,160.8,192.8,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-E101.11-TI062_PV
 11-TI063,Cold side inlet temperature,Indicator,PV,11-E101,A10,U11,0 - 200,degC,30.56,,10.56,50.56,66.56,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-E101.11-TI063_PV
@@ -57,6 +60,8 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 11-LIC091,Level control,Control loop,PV/SP/OP,11-V101,A10,U11,0 - 100,%,58,40,48,68,76,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-V101.11-LIC091_PV
 11-PIC092,Pressure control,Control loop,PV/SP/OP,11-V101,A10,U11,0 - 20,barg,9.389,5.789,7.389,11.39,12.99,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-V101.11-PIC092_PV
 11-TI093,Temperature,Indicator,PV,11-V101,A10,U11,0 - 200,degC,48.55,12.55,28.55,68.55,84.55,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-V101.11-TI093_PV
+11-ZI094,Level control valve position,Indicator,PV,11-V101,A10,U11,0 - 100,%,50,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-V101.11-ZI094_PV
+11-ZI095,Pressure control valve position,Indicator,PV,11-V101,A10,U11,0 - 100,%,50,,,,,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-V101.11-ZI095_PV
 11-FI101,Product flow,Indicator,PV,11-S101,A10,U11,0 - 500,t/h,160.7,70.74,110.7,210.7,250.7,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-S101.11-FI101_PV
 11-DI102,Online density analyzer,Indicator,PV,11-S101,A10,U11,600 - 1000,kg/m3,780.4,708.4,740.4,820.4,852.4,fast,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-S101.11-DI102_PV
 11-DI103,Density at 15 degC (lab),Lab result,LV,11-S101,A10,U11,600 - 1000,kg/m3,780.4,,,,,lab,NVR-PID-11-01,ns=2;s=NVR.A10.U11.11-S101.11-DI103_LV
@@ -129,9 +134,13 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 13-LIC011,Level control,Control loop,PV/SP/OP,13-V101,A10,U13,0 - 100,%,47.62,29.62,37.62,57.62,65.62,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V101.13-LIC011_PV
 13-PIC012,Pressure control,Control loop,PV/SP/OP,13-V101,A10,U13,0 - 20,barg,4.794,1.194,2.794,6.794,8.394,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V101.13-PIC012_PV
 13-TI013,Temperature,Indicator,PV,13-V101,A10,U13,0 - 200,degC,70.63,34.63,50.63,90.63,106.6,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V101.13-TI013_PV
+13-ZI014,Level control valve position,Indicator,PV,13-V101,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V101.13-ZI014_PV
+13-ZI015,Pressure control valve position,Indicator,PV,13-V101,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V101.13-ZI015_PV
 13-LIC021,Level control,Control loop,PV/SP/OP,13-V102,A10,U13,0 - 100,%,53.04,35.04,43.04,63.04,71.04,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V102.13-LIC021_PV
 13-PIC022,Pressure control,Control loop,PV/SP/OP,13-V102,A10,U13,0 - 20,barg,7.28,3.68,5.28,9.28,10.88,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V102.13-PIC022_PV
 13-TI023,Temperature,Indicator,PV,13-V102,A10,U13,0 - 200,degC,54.65,18.65,34.65,74.65,90.65,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V102.13-TI023_PV
+13-ZI024,Level control valve position,Indicator,PV,13-V102,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V102.13-ZI024_PV
+13-ZI025,Pressure control valve position,Indicator,PV,13-V102,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-V102.13-ZI025_PV
 13-XS031,Running feedback,Status,PV,13-P101,A10,U13,0 / 1,,,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-XS031_PV
 13-PT032,Discharge pressure,Indicator,PV,13-P101,A10,U13,0 - 40,barg,23.03,15.83,19.03,27.03,30.23,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-PT032_PV
 13-II033,Motor current,Indicator,PV,13-P101,A10,U13,0 - 250,A,127.3,82.32,102.3,152.3,172.3,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-II033_PV
@@ -139,6 +148,7 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 13-TI035,Bearing temperature,Indicator,PV,13-P101,A10,U13,0 - 120,degC,66.8,45.2,54.8,78.8,88.4,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-TI035_PV
 13-FIC036,Discharge flow control,Control loop,PV/SP/OP,13-P101,A10,U13,0 - 400,m3/h,152.6,80.6,112.6,192.6,224.6,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-FIC036_PV
 13-JI037,Hydraulic power,Calculated,CV,13-P101,A10,U13,0 - 500,kW,,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-JI037_CV
+13-ZI038,Flow control valve position,Indicator,PV,13-P101,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P101.13-ZI038_PV
 13-XS041,Running feedback,Status,PV,13-P102,A10,U13,0 / 1,,,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-XS041_PV
 13-PT042,Discharge pressure,Indicator,PV,13-P102,A10,U13,0 - 40,barg,19.7,12.5,15.7,23.7,26.9,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-PT042_PV
 13-II043,Motor current,Indicator,PV,13-P102,A10,U13,0 - 250,A,80.06,35.06,55.06,105.1,125.1,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-II043_PV
@@ -146,6 +156,7 @@ tag,service,type,signals,equipment,area,unit,range,eu,normal,LL,L,H,HH,rate,pid,
 13-TI045,Bearing temperature,Indicator,PV,13-P102,A10,U13,0 - 120,degC,47.16,25.56,35.16,59.16,68.76,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-TI045_PV
 13-FIC046,Discharge flow control,Control loop,PV/SP/OP,13-P102,A10,U13,0 - 400,m3/h,233.5,161.5,193.5,273.5,305.5,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-FIC046_PV
 13-JI047,Hydraulic power,Calculated,CV,13-P102,A10,U13,0 - 500,kW,,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-JI047_CV
+13-ZI048,Flow control valve position,Indicator,PV,13-P102,A10,U13,0 - 100,%,50,,,,,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-P102.13-ZI048_PV
 13-TI051,Hot side inlet temperature,Indicator,PV,13-E101,A10,U13,0 - 400,degC,251.8,179.8,211.8,291.8,323.8,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-E101.13-TI051_PV
 13-TI052,Hot side outlet temperature,Indicator,PV,13-E101,A10,U13,0 - 400,degC,104.8,32.81,64.81,144.8,176.8,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-E101.13-TI052_PV
 13-TI053,Cold side inlet temperature,Indicator,PV,13-E101,A10,U13,0 - 200,degC,33.79,,13.79,53.79,69.79,fast,NVR-PID-13-01,ns=2;s=NVR.A10.U13.13-E101.13-TI053_PV

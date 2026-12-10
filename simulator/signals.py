@@ -45,8 +45,11 @@ class Simulation:
         self.span = np.maximum(self.hi - self.lo, 1e-9)
 
         loop_pv = {pv.index for pv, _, _ in plant.loops}
-        self._init_sensors([t for t in tags if t.kind == "pv" and t.index not in loop_pv])
+        tracking = [t for t in tags if t.kind == "pv" and t.params.get("tracks")]
+        tracked = {t.index for t in tracking}
+        self._init_sensors([t for t in tags if t.kind == "pv" and t.index not in loop_pv and t.index not in tracked])
         self._init_loops(plant.loops)
+        self._init_tracking(tracking, plant.equipment)
         self._init_status([t for t in tags if t.kind == "status"])
         self._init_gates(plant.equipment)
         self._init_calcs(plant.equipment)
@@ -133,6 +136,32 @@ class Simulation:
         self.values[self.l_pv] = self.l_lo + self.l_span * np.clip(meas, 0, 1)
         self.values[self.l_sp] = self.l_lo + self.l_span * self.l_usp
         self.values[self.l_op] = op * 100
+
+    # ---------------------------------------------------------------- valve position feedback
+    def _init_tracking(self, tags, equipment):
+        # position transmitters (ZI): follow the loop output with the valve's stroke lag, a small
+        # calibration offset and noise
+        wanted, src = {t.index for t in tags}, {}
+        for eq in equipment:
+            for t in eq.tags:
+                if t.index in wanted:
+                    src[t.index] = eq.keys[t.params["tracks"] + "_op"].index
+        self.tr_idx = np.array([t.index for t in tags], dtype=int)
+        self.tr_src = np.array([src[t.index] for t in tags], dtype=int)
+        span = self.span[self.tr_idx]
+        self.tr_tau = np.maximum(_arr(tags, "stroke", 4.0), 1e-3)
+        self.tr_noise = _arr(tags, "noise") * span
+        self.tr_offset = self.rng.normal(0, 0.005, len(tags)) * span
+        self.tr_state = self.values[self.tr_src] + self.tr_offset
+        self.values[self.tr_idx] = self.tr_state
+
+    def _step_tracking(self):
+        if len(self.tr_idx) == 0:
+            return
+        a = np.minimum(self.dt / self.tr_tau, 1.0)
+        self.tr_state += a * (self.values[self.tr_src] + self.tr_offset - self.tr_state)
+        out = self.tr_state + self.tr_noise * self.rng.standard_normal(len(self.tr_idx))
+        self.values[self.tr_idx] = np.clip(out, self.lo[self.tr_idx], self.hi[self.tr_idx])
 
     # ---------------------------------------------------------------- status
     def _init_status(self, tags):
@@ -318,6 +347,7 @@ class Simulation:
         self._step_status(t)
         self._step_sensors(t)
         self._step_loops()
+        self._step_tracking()
         self._apply_gates()
         lab = self._step_labs(t)
         # faults hit the published signal before calculations, so CVs inherit stuck or spiking inputs

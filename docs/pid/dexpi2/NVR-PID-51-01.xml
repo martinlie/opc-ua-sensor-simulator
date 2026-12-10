@@ -16,6 +16,11 @@
    <ClassReference type="Core/QualifiedValue" />
   </CompositionProperty>
  </ClassExtension>
+ <ClassExtension name="NvrValve" baseType="Plant/Piping.OperatedValve">
+  <DataProperty name="NormalPosition" lower="0" upper="1" isOrdered="false" isUnique="true">
+   <DataTypeReference type="Core/DataTypes.MultiLanguageString" />
+  </DataProperty>
+ </ClassExtension>
  <Object type="Core/EngineeringModel">
   <Data property="ExportDateTime">
    <DateTime>2026-12-08T00:00:00</DateTime>

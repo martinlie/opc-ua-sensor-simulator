@@ -155,7 +155,9 @@ TEXT_SIZE = {"il": 2.2, "in": 2.1, "sym": 2.6, "big": 5, "note": 1.9, "eqtag": 3
              "h1": 9, "h2": 5, "tb-title": 4.2, "tb-sub": 3.2, "tb-small": 2.3, "tb-tiny": 1.8, "notes": 2.2,
              "tbl": 2.8}
 CENTERED = {"il", "in", "sym", "mid", "eqtag", "eqname"}
-WIDTH = {"thin": 0.2, "sig": 0.2, "proc": 0.5, "frame": 0.5, "bub": 0.3, "vfill": 0.25, "opc": 0.4}
+WIDTH = {"thin": 0.2, "sig": 0.2, "proc": 0.5, "frame": 0.5, "bub": 0.3, "vfill": 0.25, "vclosed": 0.25, "opc": 0.4}
+POSITION_TEXT = {"NO": "NormallyOpen", "NC": "NormallyClosed", "LO": "LockedOpen", "LC": "LockedClosed"}
+VALVE_NAME = {"block": "block valve", "check": "check valve", "vent": "vent valve", "drain": "drain valve"}
 TOKEN = re.compile(r"[MmLlHhVvAaZz]|-?(?:\d+\.?\d*|\.\d+)(?:[eE]-?\d+)?")
 
 
@@ -283,7 +285,7 @@ def svg_primitives(svg, texts=True):
                 continue
             width = next((WIDTH[k] for k in WIDTH if k in cls), 0.35)
             dash = "Dash" if cls & {"dash", "sig"} else "Solid"
-            fill = "Solid" if cls & {"fill", "arrow"} else "Transparent"
+            fill = "Solid" if cls & {"fill", "arrow", "vclosed"} else "Transparent"
             st = {"width": width, "dash": dash, "fill": fill}
             if tag == "circle":
                 r = float(c.get("r"))
@@ -362,6 +364,12 @@ def text(text, x, y, size, centered=True):
             "align": "CenterBottom" if centered else "LeftBottom"}
 
 
+def label_text(text, x, y, anchor, size=1.6):
+    """Text anchored like the SVG: mid, start or end."""
+    return {"kind": "text", "text": text, "pos": (x, y), "size": size,
+            "align": {"mid": "CenterBottom", "start": "LeftBottom", "end": "RightBottom"}[anchor]}
+
+
 # ---------------------------------------------------------------------------------------------- shapes
 
 class FakeInstrument:
@@ -370,7 +378,11 @@ class FakeInstrument:
         self.pv = type("T", (), {"desc": ""})()
 
 
-def shape_catalogue(w, em):
+def hv_shape(v):
+    return f"HV_{v['cls']}{'_closed' if P.is_closed(v) else ''}"
+
+
+def shape_catalogue(w, em, extra=None):
     cat = w.obj(em, "ShapeCatalogues", "Core/Diagram.ShapeCatalogue", "ShapeCatalogue_NVR")
     w.data(cat, "Name", "NVR P&ID symbols")
     shapes = {}
@@ -380,6 +392,7 @@ def shape_catalogue(w, em):
     sources["OPC_in"] = P.offpage(0, 0, "", "in")
     sources["OPC_out"] = P.offpage(0, 0, "", "out")
     sources["ARROW"] = P.arrow(0, 0, "r")
+    sources.update(extra or {})
     for name, svg in sources.items():
         s = w.obj(cat, "Shapes", "Core/Diagram.Shape", "Shape_" + name)
         w.data(s, "Name", name)
@@ -390,13 +403,13 @@ def shape_catalogue(w, em):
     return shapes
 
 
-def shape_usage(w, parent, shape_id, x, y, rotation=0.0):
+def shape_usage(w, parent, shape_id, x, y, rotation=0.0, scale=1.0):
     u = w.obj(parent, "Elements", "Core/Diagram.ShapeUsage")
     w.data(u, "IsMirrored", False)
     w.data(u, "Position", point(x, y))
     w.data(u, "Rotation", float(rotation))
-    w.data(u, "ScaleX", 1.0)
-    w.data(u, "ScaleY", 1.0)
+    w.data(u, "ScaleX", float(scale))
+    w.data(u, "ScaleY", float(scale))
     w.ref(u, "Shape", shape_id)
     return u
 
@@ -453,6 +466,10 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
         ET.SubElement(p, "DataTypeReference", type="Core/DataTypes.MultiLanguageString")
     p = ET.SubElement(ext, "CompositionProperty", name="Values", lower="0", isOrdered="true")
     ET.SubElement(p, "ClassReference", type="Core/QualifiedValue")
+    ext = ET.SubElement(root, "ClassExtension", name="NvrValve", baseType="Plant/Piping.OperatedValve")
+    p = ET.SubElement(ext, "DataProperty", name="NormalPosition", lower="0", upper="1", isOrdered="false",
+                      isUnique="true")
+    ET.SubElement(p, "DataTypeReference", type="Core/DataTypes.MultiLanguageString")
 
     em = w.obj(None, None, "Core/EngineeringModel")
     w.data(em, "ExportDateTime", datetime.fromisoformat(today))
@@ -506,7 +523,17 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
     w.data(dia, "MinY", 0.0)
     w.data(dia, "Name", dwg)
     w.ref(dia, "Represents", "PlantModel")
-    shapes = shape_catalogue(w, em)
+    extra = {}
+    for ln in model["lines"]:
+        for it in ln["valves"]:
+            for v in ([it["branch"]["valve"]] if it["kind"] == "tee" else [it]):
+                if v["kind"] != "control":
+                    extra[hv_shape(v)] = P.valve_body(v["cls"], P.is_closed(v))
+            if it["kind"] == "tee":
+                extra["END_" + it["branch"]["end"]["kind"]] = P.end_fitting(it["branch"]["end"]["kind"], 0, 0)
+        if ln.get("end"):
+            extra["END_" + ln["end"]["kind"]] = P.end_fitting(ln["end"]["kind"], 0, 0)
+    shapes = shape_catalogue(w, em, dict(sorted(extra.items())))
     if frame:
         border = w.obj(dia, "Groups", "Core/Diagram.Border")
         for p in svg_primitives(model["frame"]):
@@ -555,6 +582,13 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
                 node = pipe_node(w, nz, sid("NODE", eq.id, n), sizes.get((eq.id, n)))
                 node_position(w, g, *rec[key], node)
                 nozzle_node[(eq.id, n)] = (nz.get("id"), node)
+        for n, at in rec["extra_nozzles"]:
+            # vent (N4) and drain (N5) nozzles on detailed units
+            nz = w.obj(o, "Nozzles", "Plant/ProcessEquipment.ProcessNozzle", sid("NZ", eq.id, n))
+            w.data(nz, "SubTagName", n)
+            node = pipe_node(w, nz, sid("NODE", eq.id, n), P.BRANCH_SIZE)
+            node_position(w, g, *at, node)
+            nozzle_node[(eq.id, n)] = (nz.get("id"), node)
         rec["obj"] = o
     for ln in model["lines"]:
         if ln["fluid"] == "FG":
@@ -568,55 +602,54 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
 
     # piping
     valve_ids = {}
-    for k, ln in enumerate(model["lines"], 1):
-        pns_id = sid("PNS", unit.id, k)
-        pns = w.obj(pm, "PipingNetworkSystems", "Plant/Piping.PipingNetworkSystem", pns_id)
-        size = ln["label"].split("-")[0] if ln["label"] else None
-        fluid = ln["label"].split("-")[1] if ln["label"] else ln["fluid"]
-        w.data(pns, "FluidCode", fluid)
-        w.data(pns, "LineNumber", ln["label"])
-        if size:
-            w.data(pns, "NominalDiameterNumericalValueRepresentation", size.rstrip('"'))
-            w.data(pns, "NominalDiameterRepresentation", size)
-            w.data(pns, "NominalDiameterTypeRepresentation", "NPS")
-        seg_id = pns_id + "_S1"
+
+    def segment(pns, pns_id, n, fluid, size=None):
+        seg_id = f"{pns_id}_S{n}"
         seg = w.obj(pns, "Segments", "Plant/Piping.PipingNetworkSegment", seg_id)
         w.data(seg, "FlowDirection",
                Enum("Plant/Enumerations.PipingNetworkSegmentFlowClassification.SingleFlowPipingNetworkSegment"))
         w.data(seg, "FluidCode", fluid)
-        w.data(seg, "PrimarySecondaryPipingNetworkSegment",
-               Enum("Plant/Enumerations.PrimarySecondaryPipingNetworkSegmentClassification.PrimaryPipingNetworkSegment"))
-        w.data(seg, "SegmentNumber", "S1")
-        g_sys = group(w, dia, "Groups", pns_id)
-        if ln.get("label_pos"):
-            lab = w.obj(g_sys, "Groups", "Plant/Diagram.PipingNetworkSystemLabel")
-            add_primitive(w, lab, "Elements", text(ln["label"], *ln["label_pos"], 1.8), [(pns_id, "LineNumber")])
-        g_seg = group(w, g_sys, "Groups", seg_id)
-
-        # the chain of items along the line: (item id, node in, node out, position in, position out)
-        pts = list(ln["pts"])
-        chain = []
-        op = ln["offpage"]
-        if ln["from"] is not None:
-            nz, node = nozzle_node[(ln["from"].id, "N2")]
-            chain.append((nz, None, node, None, pts[0]))
-        elif op and op["side"] == "in":
-            chain.append(offpage(w, seg, g_seg, shapes, dwg, op, pts[0], size))
+        if size:
+            # a vent or drain branch
+            w.data(seg, "NominalDiameterRepresentation", size)
         else:
-            # fuel gas supply: drawn from a free end
-            free = node_position(w, g_seg, *pts[0], None)
-            chain.append((None, None, None, None, pts[0], free))
-        for v in sorted(ln["valves"], key=lambda v: v["x"] * (1 if pts[-1][0] >= pts[0][0] else -1)):
-            num = f"{unit.id[1:]}-{v['label'].replace(' ', '')}"
-            vid = sid("V", num)
+            w.data(seg, "PrimarySecondaryPipingNetworkSegment",
+                   Enum("Plant/Enumerations.PrimarySecondaryPipingNetworkSegmentClassification."
+                        "PrimaryPipingNetworkSegment"))
+        w.data(seg, "SegmentNumber", f"S{n}")
+        return seg_id, seg
+
+    def add_valve(seg, g_seg, v, size):
+        """A control, manual or check valve on a segment: (item id, node in, node out, position in, position out)."""
+        rot = math.radians(v.get("rot", 0.0))
+        h = v["h"]
+        a = (v["x"] - h * math.cos(rot), v["y"] - h * math.sin(rot))
+        b = (v["x"] + h * math.cos(rot), v["y"] + h * math.sin(rot))
+        if v["kind"] == "control":
+            vid = sid("V", f"{unit.id[1:]}-{v['label'].replace(' ', '')}")
             vo = w.obj(seg, "Items", f"Plant/Piping.{v['cls']}", vid)
             w.data(vo, "Operation", Enum("Plant/Enumerations.OperationClassification.ContinuousOperation"))
             w.data(vo, "PipingComponentName", "control valve")
             w.data(vo, "PipingComponentNumber", v["label"].replace(" ", ""))
-            n1 = pipe_node(w, vo, vid + "_N1", size)
-            n2 = pipe_node(w, vo, vid + "_N2", size)
-            gv = group(w, g_seg, "Groups", vid)
-            st = w.obj(gv, "Groups", "Core/Diagram.Static")
+            if v.get("position_ins"):
+                pi = w.obj(vo, "PersistentIdentifiers", "Core/PersistentIdentifier")
+                w.data(pi, "Context", "OPC UA NodeId position")
+                w.data(pi, "Value", f"ns={P.NS};s={v['position_ins'].pv.path}")
+        else:
+            vid = sid("V", v["tag"])
+            vo = w.obj(seg, "Items", f"Plant/Piping.{v['cls']}", vid)
+            w.data(vo, "PipingComponentName", VALVE_NAME[v["kind"]])
+            w.data(vo, "PipingComponentNumber", v["tag"].split("-", 1)[1])
+            if v["position"]:
+                w.data(vo, "/NvrValve.NormalPosition", mls(POSITION_TEXT[v["position"]]))
+            pi = w.obj(vo, "PersistentIdentifiers", "Core/PersistentIdentifier")
+            w.data(pi, "Context", "NVR valve tag")
+            w.data(pi, "Value", v["tag"])
+        n1 = pipe_node(w, vo, vid + "_N1", size)
+        n2 = pipe_node(w, vo, vid + "_N2", size)
+        gv = group(w, g_seg, "Groups", vid)
+        st = w.obj(gv, "Groups", "Core/Diagram.Static")
+        if v["kind"] == "control":
             shape_usage(w, st, shapes["VALVE"], v["x"], v["y"])
             add_primitive(w, st, "Elements", text(v["label"], v["x"], v["y"] + 4.4, 1.9),
                           [(vid, "PipingComponentNumber")])
@@ -625,21 +658,46 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
                 lab = w.obj(ga, "Groups", "Plant/Diagram.FailActionLabel")
                 add_primitive(w, lab, "Elements", text(v["fail"], v["x"] + 2.9, v["y"] - 2.4, 1.9, False),
                               [(vid + "_ACT", "FailActionRepresentation")])
-            a, b = (v["x"] - 2.5, v["y"]), (v["x"] + 2.5, v["y"])
-            node_position(w, gv, *a, n1)
-            node_position(w, gv, *b, n2)
-            chain.append((vid, n1, n2, a, b))
-            valve_ids[id(v)] = vid
-        if ln["to"] is not None:
-            nz, node = nozzle_node[(ln["to"].id, "N3" if ln["fluid"] == "FG" else "N1")]
-            chain.append((nz, node, None, pts[-1], None))
         else:
-            chain.append(offpage(w, seg, g_seg, shapes, dwg, op, pts[-1], size))
-        if ln.get("text"):
-            st = w.obj(g_seg, "Groups", "Core/Diagram.Static")
-            add_primitive(w, st, "Elements", text(ln["text"][0], ln["text"][1], ln["text"][2], 1.9, False))
+            shape_usage(w, st, shapes[hv_shape(v)], v["x"], v["y"], rotation=round(v["rot"] % 360, 3),
+                        scale=v["scale"])
+            lab = w.obj(gv, "Groups", "Plant/Diagram.ValveLabel")
+            lx, ly, la = v["label_pos"]
+            add_primitive(w, lab, "Elements", label_text(v["label"], lx, ly, la), [(vid, "PipingComponentNumber")])
+            if v["position"] in ("LO", "LC"):
+                mx, my, ma = v["mark_pos"]
+                add_primitive(w, lab, "Elements", label_text(v["position"], mx, my, ma))
+        node_position(w, gv, *a, n1)
+        node_position(w, gv, *b, n2)
+        valve_ids[id(v)] = vid
+        return (vid, n1, n2, a, b)
 
-        # pipes between consecutive items; bends of the centre line become inner points
+    def add_tee(seg, g_seg, t, size):
+        tid = sid("TEE", t["branch"]["valve"]["tag"])
+        to = w.obj(seg, "Items", "Plant/Piping.PipeTee", tid)
+        w.data(to, "PipingComponentName", "branch tee")
+        n1 = pipe_node(w, to, tid + "_N1", size)
+        n2 = pipe_node(w, to, tid + "_N2", size)
+        n3 = pipe_node(w, to, tid + "_N3", t["branch"]["size"])
+        gt = group(w, g_seg, "Groups", tid)
+        at = (t["x"], t["y"])
+        for n in (n1, n2, n3):
+            node_position(w, gt, *at, n)
+        return (tid, n1, n2, at, at), n3
+
+    def add_end(seg, g_seg, end, owner_tag, size):
+        eid = sid("END", owner_tag)
+        o = w.obj(seg, "Items", f"Plant/Piping.{end['kind']}", eid)
+        w.data(o, "PipingComponentName", "drain funnel" if end["kind"] == "Funnel" else "vent")
+        node = pipe_node(w, o, eid + "_N", size)
+        ge = group(w, g_seg, "Groups", eid)
+        shape_usage(w, w.obj(ge, "Groups", "Core/Diagram.Static"), shapes["END_" + end["kind"]], end["x"], end["y"])
+        at = (end["x"], end["y"])
+        node_position(w, ge, *at, node)
+        return (eid, node, None, at, None)
+
+    def connect(seg, seg_id, g_seg, chain, pts, arrow):
+        """Pipes between consecutive items; bends of the centre line become inner points."""
         for j in range(len(chain) - 1):
             src, dst = chain[j], chain[j + 1]
             pipe_id = sid(seg_id, "P", j + 1)
@@ -649,15 +707,15 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             w.ref(pipe, "TargetItem", dst[0])
             w.ref(pipe, "TargetNode", dst[1])
             start, end = src[4], dst[3]
-            inner = [q for q in pts[1:-1] if between(q, start, end, pts)]
+            inner = P.cut(pts, P.along(pts, start), P.along(pts, end))[1:-1]
             gp = group(w, g_seg, "Groups", pipe_id)
             st = w.obj(gp, "Groups", "Core/Diagram.Static")
             cl = w.obj(st, "Elements", "Core/Diagram.ConnectorLine")
             w.data(cl, "InnerPoints", *(point(*q) for q in inner))
             w.ref(cl, "Source", src[5] if len(src) > 5 else sid("NP", src[2]))
             w.ref(cl, "Target", sid("NP", dst[1]))
-            w.data(cl, "Stroke", stroke(0.5))
-            if j == len(chain) - 2:
+            w.data(cl, "Stroke", stroke(0.5 if arrow else 0.35))
+            if arrow and j == len(chain) - 2:
                 last = ([start] + inner + [end])[-2:]
                 ang = math.degrees(math.atan2(last[1][1] - last[0][1], last[1][0] - last[0][0]))
                 shape_usage(w, st, shapes["ARROW"], *end, rotation=round(ang % 360, 3))
@@ -665,6 +723,65 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
         w.ref(seg, "SourceNode", chain[0][2])
         w.ref(seg, "TargetItem", chain[-1][0])
         w.ref(seg, "TargetNode", chain[-1][1])
+
+    for k, ln in enumerate(model["lines"], 1):
+        pns_id = sid("PNS", unit.id, k)
+        pns = w.obj(pm, "PipingNetworkSystems", "Plant/Piping.PipingNetworkSystem", pns_id)
+        size = ln["label"].split("-")[0] if ln["label"] else ln.get("size")
+        fluid = ln["label"].split("-")[1] if ln["label"] else ln["fluid"]
+        w.data(pns, "FluidCode", fluid)
+        w.data(pns, "LineNumber", ln["label"])
+        if size:
+            w.data(pns, "NominalDiameterNumericalValueRepresentation", size.rstrip('"'))
+            w.data(pns, "NominalDiameterRepresentation", size)
+            w.data(pns, "NominalDiameterTypeRepresentation", "NPS")
+        seg_id, seg = segment(pns, pns_id, 1, fluid, ln.get("size"))
+        g_sys = group(w, dia, "Groups", pns_id)
+        if ln.get("label_pos"):
+            lab = w.obj(g_sys, "Groups", "Plant/Diagram.PipingNetworkSystemLabel")
+            add_primitive(w, lab, "Elements", text(ln["label"], *ln["label_pos"], 1.8), [(pns_id, "LineNumber")])
+        g_seg = group(w, g_sys, "Groups", seg_id)
+
+        # the chain of items along the line: (item id, node in, node out, position in, position out)
+        pts = list(ln["pts"])
+        chain, branches = [], []
+        op = ln["offpage"]
+        if ln["from"] is not None:
+            nz, node = nozzle_node[(ln["from"].id, ln.get("from_nozzle", "N2"))]
+            chain.append((nz, None, node, None, pts[0]))
+        elif op and op["side"] == "in":
+            chain.append(offpage(w, seg, g_seg, shapes, dwg, op, pts[0], size))
+        else:
+            # fuel gas supply: drawn from a free end
+            free = node_position(w, g_seg, *pts[0], None)
+            chain.append((None, None, None, None, pts[0], free))
+        for it in ln["valves"]:
+            if it["kind"] == "tee":
+                item, n3 = add_tee(seg, g_seg, it, size)
+                chain.append(item)
+                branches.append((it, item, n3))
+            else:
+                chain.append(add_valve(seg, g_seg, it, size))
+        if ln["to"] is not None:
+            nz, node = nozzle_node[(ln["to"].id, "N3" if ln["fluid"] == "FG" else "N1")]
+            chain.append((nz, node, None, pts[-1], None))
+        elif ln.get("end"):
+            chain.append(add_end(seg, g_seg, ln["end"], ln["valves"][-1]["tag"], size))
+        else:
+            chain.append(offpage(w, seg, g_seg, shapes, dwg, op, pts[-1], size))
+        if ln.get("text"):
+            st = w.obj(g_seg, "Groups", "Core/Diagram.Static")
+            add_primitive(w, st, "Elements", text(ln["text"][0], ln["text"][1], ln["text"][2], 1.9, False))
+        connect(seg, seg_id, g_seg, chain, pts, arrow=not ln.get("end"))
+
+        # vent and drain branches from tees on this line: one more segment each
+        for n, (t, item, n3) in enumerate(branches, 2):
+            br = t["branch"]
+            bseg_id, bseg = segment(pns, pns_id, n, fluid, br["size"])
+            g_b = group(w, g_sys, "Groups", bseg_id)
+            bchain = [(item[0], None, n3, None, item[3]), add_valve(bseg, g_b, br["valve"], br["size"]),
+                      add_end(bseg, g_b, br["end"], br["valve"]["tag"], br["size"])]
+            connect(bseg, bseg_id, g_b, bchain, br["pts"], arrow=False)
 
     # instrumentation
     for rec in model["instruments"]:
@@ -697,7 +814,7 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             qualified(w, f, pv.hi, "Rated", "UpperLimit", f"Range high {P.fmt(pv.hi)} {pv.eu}")
             if ins.kind not in ("cv", "status"):
                 qualified(w, f, pv.base, "Operating", "Normal", f"Normal {P.fmt(pv.base)} {pv.eu}")
-            if ins.kind in ("pv", "loop"):
+            if ins.kind in ("pv", "loop") and not pv.params.get("tracks"):
                 lim = limit_levels([pv.base], [pv.lo], [pv.hi])
                 for key, name, rng in ((-2, "LL", "LowerLimit"), (-1, "L", "LowerLimit"), (1, "H", "UpperLimit"),
                                        (2, "HH", "UpperLimit")):
@@ -718,10 +835,14 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
 
         leader = {"kind": "polyline", "pts": rec["leader"], "width": 0.2, "dash": "Solid", "fill": "Transparent"}
         if ins.kind in ("pv", "loop", "status"):
-            eq_obj = next(r["obj"] for r in model["equipment"] if r["eq"] is eq)
-            nz_id = sid("NZ", eq.id, "I", ins.number, ins.letters)
-            nz = w.obj(eq_obj, "Nozzles", "Plant/ProcessEquipment.InstrumentNozzle", nz_id)
-            w.data(nz, "SubTagName", f"{cat}{mod}{ins.number}")
+            if rec.get("valve"):
+                # valve position transmitter: sensing location is the control valve itself
+                nz_id = valve_ids[id(rec["valve"])]
+            else:
+                eq_obj = next(r["obj"] for r in model["equipment"] if r["eq"] is eq)
+                nz_id = sid("NZ", eq.id, "I", ins.number, ins.letters)
+                nz = w.obj(eq_obj, "Nozzles", "Plant/ProcessEquipment.InstrumentNozzle", nz_id)
+                w.data(nz, "SubTagName", f"{cat}{mod}{ins.number}")
             sg_id = pif_id + "_PSGF"
             s = w.obj(f, "ProcessSignalGeneratingFunctions", "Plant/Instrumentation.ProcessSignalGeneratingFunction",
                       sg_id)
@@ -772,24 +893,6 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
     if not frame:
         fit_extent(dia)
     return root, w
-
-
-def between(q, start, end, pts):
-    """Centre-line bend q lies on the stretch from start to end (pts are ordered along the line)."""
-    def idx(p):
-        best = min(range(len(pts) - 1), key=lambda i: seg_dist(p, pts[i], pts[i + 1]))
-        a = pts[best]
-        return best + math.dist(a, p) / max(math.dist(a, pts[best + 1]), 1e-9)
-    i = pts.index(q)
-    return idx(start) < i < idx(end)
-
-
-def seg_dist(p, a, b):
-    ax, ay = a
-    bx, by = b
-    dx, dy = bx - ax, by - ay
-    t = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / max(dx * dx + dy * dy, 1e-12)))
-    return math.dist(p, (ax + t * dx, ay + t * dy))
 
 
 def qualified(w, f, value, scope, rng, display):

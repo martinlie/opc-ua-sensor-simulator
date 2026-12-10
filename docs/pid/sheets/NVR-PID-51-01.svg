@@ -10,6 +10,12 @@
 .sheet .fill{fill:#000}
 .sheet .bub{fill:#fff;stroke-width:0.3}
 .sheet .vfill{fill:#fff;stroke-width:0.25}
+.sheet .vclosed{fill:#000;stroke-width:0.25}
+.sheet .br{stroke-width:0.35}
+.sheet .hvl{font-size:1.6px}
+.sheet .halo{paint-order:stroke;stroke:#fff;stroke-width:0.6px;stroke-linejoin:round}
+.sheet .start{text-anchor:start}
+.sheet .end{text-anchor:end}
 .sheet .proc{stroke-width:0.5}
 .sheet .arrow{fill:#000;stroke:none}
 .sheet .il{font-size:2.2px;font-weight:bold;text-anchor:middle}

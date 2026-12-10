@@ -37,6 +37,8 @@ class Equipment:
     path: str
     template: str
     tags: List[Tag] = field(default_factory=list)
+    # manual valves, check valves, vents and drains for the P&ID (only on detailed units, else None)
+    piping: Optional[dict] = field(default=None, repr=False)
     # local key -> tag (loops register key, key_sp and key_op)
     keys: Dict[str, Tag] = field(default_factory=dict, repr=False)
 
@@ -47,6 +49,7 @@ class Unit:
     name: str
     path: str
     equipment: List[Equipment] = field(default_factory=list)
+    detailed: bool = False   # P&ID test bed: manual valves, drains, vents and valve position tags
 
 
 @dataclass
@@ -120,7 +123,7 @@ def load_plant(config_path=DEFAULT_CONFIG, trains: int = 1, seed: int = 42) -> P
             for u in a["units"]:
                 code = f"{u['id']}{train_suffix(train)}"
                 unit = Unit(f"U{code}", u["name"] + (f" Train {train_suffix(train)}" if train else ""),
-                            f"{area.path}.U{code}")
+                            f"{area.path}.U{code}", detailed=bool(u.get("detailed")))
                 area.units.append(unit)
                 # Per-unit RNG so base values do not change when --trains changes
                 rng = np.random.default_rng([seed, zlib.crc32(code.encode())])
@@ -130,12 +133,15 @@ def load_plant(config_path=DEFAULT_CONFIG, trains: int = 1, seed: int = 42) -> P
                     for k in range(count):
                         seq += 1
                         eq_id = f"{code}-{tpl['prefix']}{101 + k}"
-                        eq = Equipment(eq_id, tpl.get("desc", tname), f"{unit.path}.{eq_id}", tname)
+                        eq = Equipment(eq_id, tpl.get("desc", tname), f"{unit.path}.{eq_id}", tname,
+                                       piping=tpl.get("piping") if unit.detailed else None)
                         unit.equipment.append(eq)
                         all_eq.append(eq)
                         if len(tpl["tags"]) > 9:
                             raise ValueError(f"template {tname}: max 9 tag definitions")
                         for i, tdef in enumerate(tpl["tags"], start=1):
+                            if tdef.get("detailed") and not unit.detailed:
+                                continue   # numbering stays the same with or without these tags
                             p = _merge(defaults, tdef)
                             kind = p["kind"]
                             loop_no = f"{seq:02d}{i}"
@@ -160,6 +166,10 @@ def load_plant(config_path=DEFAULT_CONFIG, trains: int = 1, seed: int = 42) -> P
                                     rate = "lab"
                                 t = new_tag(eq, f"{stem}_{POSTFIX[kind]}", kind, "Double", p, rate, base)
                                 eq.keys[p["key"]] = t
+                        for t in eq.tags:
+                            tr = t.params.get("tracks")
+                            if tr and (eq.keys.get(tr) is None or tr + "_op" not in eq.keys):
+                                raise ValueError(f"{t.name}: tracks must name a loop of {tname}, not {tr!r}")
                         # lab tags that follow an online PV take its base value
                         for t in eq.tags:
                             f = t.params.get("follows")
