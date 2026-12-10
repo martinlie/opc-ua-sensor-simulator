@@ -88,6 +88,18 @@ When a pump, compressor or generator trips, its running status goes `False` and 
 
 Everything lives in [`simulator/plant.yaml`](simulator/plant.yaml): areas, units, the equipment mix per unit, tag templates, ranges, noise, drift and time constants. Edit it to build your own plant.
 
+Loops that drive a control valve also declare the valve's DEXPI class (`valve:`) and fail action (`fail:` FC fail closed, FO fail open, FL fail last). They don't change the simulation; the [P&ID documentation](#pid-documentation) and the [DEXPI export](#dexpi-export) use them:
+
+| Loop | Valve | Class | Fail action |
+|---|---|---|---|
+| Pump discharge flow (FIC) | FV | `GlobeValve` | FC |
+| Column bottom level (LIC) | LV | `GlobeValve` | FC |
+| Column reflux flow (FIC) | FV | `GlobeValve` | FO |
+| Fired heater coil outlet temperature (TIC) | TV (fuel gas) | `GlobeValve` | FC |
+| Drum level (LIC) | LV | `GlobeValve` | FC |
+| Drum pressure (PIC) | PV | `ButterflyValve` | FO |
+| Reactor pressure (PIC) | PV | `AngleGlobeValve` | FO |
+
 ## Sensor faults
 
 By default 1 % of sensor and lab tags are in a fault at any time (`--faults`). The faults start at random times, last on average 10 min (`--fault-duration`), and are of these types:
