@@ -172,6 +172,8 @@ Only changed values are written. Every 10 s the server logs its throughput: writ
 
 To go beyond that, increase `--fast-ms`, use `--no-metadata`, or run several server instances on different ports.
 
+For 100k to 1M tags, use the Rust runtime in [`rust/`](rust/README.md). It serves the same plant model, exported with `tools/export_plant.py`, and has the same address space, signals, alarms and events. It handles 1,057,000 tags (`--trains 1000`) and adds an in-memory history (default 10 min), so clients can read back what they missed while reconnecting. Its endpoint is `opc.tcp://127.0.0.1:4840/`, without the `/opcua/` path.
+
 Export the full tag list (NodeId, tag, kind, data type, unit, range, rate, description) for your client configuration:
 
 ```bash

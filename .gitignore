@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 tags.csv
 .DS_Store
+
+# Rust server certificates (created where nvr-server / nvr-load start) and exported plant models
+pki/
+pki-client/
+plant-*.json

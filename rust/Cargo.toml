@@ -1,0 +1,14 @@
+[workspace]
+members = ["nvr-server", "nvr-load"]
+resolver = "2"
+
+[profile.release]
+debug = 1
+
+# async-opcua-nodes 0.19.0 with two event filter fixes (search for "nvr-server patch"):
+#  * evaluate.rs compare_op: Equals/InList also compare NodeIds and strings (upstream: numbers only),
+#    so filters on EventType work (python asyncua uses InList)
+#  * validation.rs validate: an invalid select clause gives a null field instead of being dropped,
+#    so event field lists keep one entry per select clause
+[patch.crates-io]
+async-opcua-nodes = { path = "vendor/async-opcua-nodes" }
