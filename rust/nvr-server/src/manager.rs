@@ -63,10 +63,12 @@ pub struct Shared {
     /// setpoints written by clients since the last tick (loop position, value)
     pub sp_writes: Mutex<Vec<(usize, f64)>>,
     pub history: History,
+    /// most values one HistoryRead call returns over all its nodes; the rest gets continuation points
+    pub history_max_values: usize,
 }
 
 impl Shared {
-    pub fn new(plant: Arc<Plant>, metadata: bool, history: History) -> Self {
+    pub fn new(plant: Arc<Plant>, metadata: bool, history: History, history_max_values: usize) -> Self {
         let n = plant.tags.len();
         let sp_loop = plant.loops.iter().enumerate().map(|(k, l)| (l[1], k as u32)).collect();
         Shared {
@@ -81,6 +83,7 @@ impl Shared {
             sp_loop,
             sp_writes: Mutex::new(Vec::new()),
             history,
+            history_max_values: history_max_values.max(1),
         }
     }
 
@@ -388,6 +391,11 @@ impl InMemoryNodeManagerImpl for NvrManager {
         };
         let frames = sh.history.snapshot();
         let now = DateTime::now();
+        // A reply must fit the message size the client negotiated, also when it asks for every value
+        // (numValuesPerNode 0). Part 11 lets the server return fewer values with a continuation point,
+        // so stop at a total budget per call. The first node with data always gets values, so every
+        // call makes progress.
+        let mut budget = sh.history_max_values;
         for node in nodes.iter_mut() {
             let Some(tag) = sh.tag_of(node.node_id()) else {
                 node.set_status(StatusCode::BadNodeIdUnknown);
@@ -403,6 +411,14 @@ impl InMemoryNodeManagerImpl for NvrManager {
                 },
                 None => default,
             };
+            if budget == 0 {
+                // nothing read: hand back where this node starts so the client asks again
+                node.set_next_continuation_point(Some(ContinuationPoint::new(Box::new(cp))));
+                node.set_status(StatusCode::Good);
+                node.set_result(HistoryData { data_values: Some(Vec::new()) });
+                continue;
+            }
+            let limit = per_node.min(budget);
             let in_range = |t: i64| if cp.forward { t >= cp.next && t < cp.stop } else { t <= cp.next && t > cp.stop };
             // samples (source time, frame, position) in read order
             let lab = sh.plant.tags[tag].kind == Kind::Lv;
@@ -430,17 +446,18 @@ impl InMemoryNodeManagerImpl for NvrManager {
                 for fi in range {
                     if let Some(pos) = frames[fi].find(tag as u32) {
                         hits.push((frames[fi].time, fi, pos));
-                        if hits.len() > per_node {
+                        if hits.len() > limit {
                             break;
                         }
                     }
                 }
             }
-            let next = hits.get(per_node).map(|h| h.0);
-            let values: Vec<DataValue> = hits.iter().take(per_node).map(|&(t, fi, pos)| {
+            let next = hits.get(limit).map(|h| h.0);
+            let values: Vec<DataValue> = hits.iter().take(limit).map(|&(t, fi, pos)| {
                 let f = &frames[fi];
                 sh.data_value(tag, f.vals[pos], (f.tags[pos] >> 30) as u8, t, now)
             }).collect();
+            budget -= values.len();
             node.set_next_continuation_point(next.map(|n| ContinuationPoint::new(Box::new(HistCp { next: n, ..cp }))));
             node.set_status(if values.is_empty() { StatusCode::GoodNoData } else { StatusCode::Good });
             node.set_result(HistoryData { data_values: Some(values) });

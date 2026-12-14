@@ -72,6 +72,10 @@ struct Args {
     /// Memory cap for the history in MB; the oldest data goes first
     #[arg(long, default_value_t = 4096.0)]
     history_mb: f64,
+    /// Most values one HistoryRead call returns over all its nodes (about 30 bytes each); the rest comes
+    /// with continuation points, so replies fit the client's message size even with numValuesPerNode 0
+    #[arg(long, default_value_t = 1_000_000)]
+    history_max_values: usize,
     /// Seconds between status lines
     #[arg(long, default_value_t = 10.0)]
     stats_s: f64,
@@ -112,7 +116,7 @@ async fn main() {
         now: epoch_s(),
     }).unwrap_or_else(|e| panic!("{e}"));
 
-    let shared = Arc::new(Shared::new(plant.clone(), !a.no_metadata, History::new(a.history_s, a.history_mb)));
+    let shared = Arc::new(Shared::new(plant.clone(), !a.no_metadata, History::new(a.history_s, a.history_mb), a.history_max_values));
     let n = plant.tags.len();
     let sh = shared.clone();
     let manager = InMemoryNodeManagerBuilder::new(move |ctx: ServerContext, space: &mut AddressSpace| {

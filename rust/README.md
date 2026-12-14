@@ -74,6 +74,7 @@ The export step takes `--trains` and its own `--seed`, which picks the plant's b
 | `--no-metadata` | | leave out EURange, EngineeringUnits, state texts and the HA configuration |
 | `--deadband` | 0 | exception reporting in % of range (see below) |
 | `--history-s`, `--history-mb` | 600, 4096 | in-memory history window and memory cap |
+| `--history-max-values` | 1000000 | most values one HistoryRead call returns over all its nodes (about 30 bytes each); the rest comes with continuation points |
 | `--stats-s` | 10 | status line interval |
 
 Logging uses `RUST_LOG` (default `info,opcua=warn`).
@@ -90,6 +91,7 @@ The random number streams differ from numpy's, so individual values differ betwe
 ## What is new
 
 * **History.** Every published value is kept in memory for `--history-s` seconds, at about 12 bytes per sample. HistoryRead supports ReadRawModifiedDetails (raw only): forward and backward, `numValuesPerNode` with continuation points, start inclusive and end exclusive. Lab values are found by their sample time. Setpoints are stepped, so a client that only needs the value at the start of a gap should read the value before it.
+* **History replies fit the client.** A HistoryRead returns at most `--history-max-values` values in total (about 30 MB at the default), also when the client asks for every value (`numValuesPerNode` 0). The remaining values come with continuation points, as Part 11 allows. Without this, a wide read with no limit gave `BadResponseTooLarge` on clients that accept 64 MB messages. Clients must follow continuation points; lower the value for clients with a smaller message size.
 * **Exception reporting.** `--deadband 0.5` publishes an analog value only after it has moved 0.5 % of its range since the last published value, like a DCS or historian with exception reporting. Setpoints, status, lab values and quality changes are always published. This cuts a 1M-tag plant from about 770k to about 240k changes per second.
 
 ## Measured (i7-10850H, 6 cores, 32 GB, Windows)
