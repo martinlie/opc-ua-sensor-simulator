@@ -86,6 +86,42 @@ struct Args {
     deadband: f64,
 }
 
+/// Memory the process has committed (private bytes on Windows, resident set elsewhere), in MB.
+#[cfg(windows)]
+fn process_mb() -> f64 {
+    #[repr(C)]
+    #[derive(Default)]
+    struct Counters {
+        cb: u32,
+        page_fault_count: u32,
+        peak_working_set: usize,
+        working_set: usize,
+        quota_peak_paged_pool: usize,
+        quota_paged_pool: usize,
+        quota_peak_non_paged_pool: usize,
+        quota_non_paged_pool: usize,
+        pagefile: usize,
+        peak_pagefile: usize,
+        private: usize,
+    }
+    unsafe extern "system" {
+        fn GetCurrentProcess() -> isize;
+        fn K32GetProcessMemoryInfo(process: isize, counters: *mut Counters, cb: u32) -> i32;
+    }
+    let mut c = Counters { cb: std::mem::size_of::<Counters>() as u32, ..Default::default() };
+    // SAFETY: the pseudo handle needs no closing and the struct matches PROCESS_MEMORY_COUNTERS_EX
+    let ok = unsafe { K32GetProcessMemoryInfo(GetCurrentProcess(), &mut c, c.cb) };
+    if ok != 0 { c.private as f64 / 1048576.0 } else { f64::NAN }
+}
+
+#[cfg(not(windows))]
+fn process_mb() -> f64 {
+    std::fs::read_to_string("/proc/self/status").ok()
+        .and_then(|s| s.lines().find(|l| l.starts_with("VmRSS:"))
+            .and_then(|l| l.split_whitespace().nth(1)?.parse::<f64>().ok()))
+        .map_or(f64::NAN, |kb| kb / 1024.0)
+}
+
 fn epoch_s() -> f64 {
     SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs_f64()
 }
@@ -303,9 +339,9 @@ fn publisher(sh: Arc<Shared>, mut sim: sim::Sim, subs: Arc<SubscriptionCache>, a
             let (hs, hn, hb) = sh.history.stats();
             let (ev, act) = alarms.as_ref().map(|al| (al.events, al.active_count)).unwrap_or((0, 0));
             info!("{:.0} writes/s | sim {:.1} ms, publish {:.1} ms per tick | faults bad {} stuck {} uncertain {} spike {} \
-                   | alarms active {act}, events {ev} | history {hs:.0} s, {:.1}M samples, {:.0} MB{}",
+                   | alarms active {act}, events {ev} | history {hs:.0} s, {:.1}M samples, {:.0} MB | process {:.0} MB{}",
                   writes as f64 / el, step_s * 1e3 / stat_ticks as f64, pub_s * 1e3 / stat_ticks as f64,
-                  f[0], f[1], f[2], f[3], hn as f64 / 1e6, hb as f64 / 1048576.0,
+                  f[0], f[1], f[2], f[3], hn as f64 / 1e6, hb as f64 / 1048576.0, process_mb(),
                   if late > 0 { format!(" | {late} late ticks") } else { String::new() });
             if late > 0 {
                 warn!("publisher cannot keep up with --fast-ms {}", a.fast_ms);
