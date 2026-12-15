@@ -122,6 +122,9 @@ fn process_mb() -> f64 {
         .map_or(f64::NAN, |kb| kb / 1024.0)
 }
 
+/// Nodes per HistoryRead call (clients size their batches from this OperationLimit).
+const MAX_NODES_PER_HISTORY_READ: usize = 100_000;
+
 fn epoch_s() -> f64 {
     SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs_f64()
 }
@@ -169,7 +172,10 @@ async fn main() {
         .max_array_length(4_000_000)
         .max_message_size(512 * 1024 * 1024)
         .max_chunk_count(8192)
-        .max_history_continuation_points(1000)
+        // HistoryRead stops at --history-max-values and gives every node it did not finish a
+        // continuation point, so one call with max_nodes_per_history_read_data nodes can need that
+        // many; with fewer, the rest got BadNoContinuationPoints and clients skipped those tags
+        .max_history_continuation_points(2 * MAX_NODES_PER_HISTORY_READ)
         .max_session_timeout_ms(3_600_000)
         .diagnostics_enabled(false);
     {
@@ -179,7 +185,7 @@ async fn main() {
             l.subscriptions.max_notifications_per_publish = 200_000;
             l.operational.max_monitored_items_per_call = 2_000_000;
             l.operational.max_nodes_per_read = 2_000_000;
-            l.operational.max_nodes_per_history_read_data = 100_000;
+            l.operational.max_nodes_per_history_read_data = MAX_NODES_PER_HISTORY_READ;
             l.operational.max_nodes_per_browse = 100_000;
         l.operational.max_nodes_per_write = 100_000;
     }
