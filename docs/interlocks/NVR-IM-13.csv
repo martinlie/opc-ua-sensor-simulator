@@ -1,0 +1,22 @@
+Cause & effect matrix,NVR-IM-13,Unit 13 Desalter,varde-ic-matrix-csv/1
+
+,,,,,,,,,,,,,,effect,E1,E2,E3,E4,E5,E6,E7,E8,E9,E10
+,,,,,,,,,,,,,,tag,13-P101,13-LV011,13-LV011,13-PV012,13-LV021,13-LV021,13-PV022,13-FV036,13-P102,13-FV046
+,,,,,,,,,,,,,,action,stop,close,open,open,close,open,open,close,stop,close
+,,,,,,,,,,,,,,safe state,stopped,closed,open,open,closed,open,open,closed,stopped,closed
+,,,,,,,,,,,,,,reset,manual,manual,manual,manual,manual,manual,manual,manual,manual,manual
+,,,,,,,,,,,,,,override max h,8,8,8,no,8,8,no,8,8,8
+function,function name,level,sil,sif,system,cause,tag,parameter,condition,limit,unit,delay s,voting,inhibit max h,,,,,,,,,,
+IF-13-001,13-V101 low low level,PSD-3,,,dcs-safety,C1,13-LIC011,PV,LL,29.62,%,3,1oo1,12,X,X,,,,,,,,
+IF-13-002,13-V101 high high level,PSD-3,,,dcs,C2,13-LIC011,PV,HH,65.62,%,3,1oo1,12,,,X,,,,,,,
+IF-13-003,13-V101 high high pressure,PSD-2,1,SIF-13-003,sis,C3,13-PIC012,PV,HH,8.39,barg,1,1oo1,4,,,,X,,,,,,
+IF-13-004,13-V102 low low level,PSD-3,,,dcs-safety,C4,13-LIC021,PV,LL,35.04,%,3,1oo1,12,X,,,,X,,,,,
+IF-13-005,13-V102 high high level,PSD-3,,,dcs,C5,13-LIC021,PV,HH,71.04,%,3,1oo1,12,,,,,,X,,,,
+IF-13-006,13-V102 high high pressure,PSD-2,1,SIF-13-006,sis,C6,13-PIC022,PV,HH,10.88,barg,1,1oo1,4,,,,,,,X,,,
+IF-13-007,13-P101 low discharge pressure,PSD-3,,,dcs,C7,13-PT032,PV,LL,15.83,barg,5,1oo1,12,X,,,,,,,,,
+IF-13-008,13-P101 high high bearing vibration,PSD-3,,,dcs-safety,C8,13-VI034,PV,HH,7.22,mm/s,2,1oo1,12,X,,,,,,,,,
+IF-13-009,13-P101 stopped,PSD-3,,,dcs,C9,13-XS031,PV,stopped,,,0,1oo1,12,,,,,,,,X,,
+IF-13-010,13-P102 low discharge pressure,PSD-3,,,dcs,C10,13-PT042,PV,LL,12.5,barg,5,1oo1,12,,,,,,,,,X,
+IF-13-011,13-P102 high high bearing vibration,PSD-3,,,dcs-safety,C11,13-VI044,PV,HH,5.22,mm/s,2,1oo1,12,,,,,,,,,X,
+IF-13-012,13-P102 stopped,PSD-3,,,dcs,C12,13-XS041,PV,stopped,,,0,1oo1,12,,,,,,,,,,X
+IF-13-013,Unit 13 feed low low flow,PSD-3,,,dcs,C13,13-FT199,PV,LL,40,m3/h,5,1oo1,12,X,,,,,,,,,

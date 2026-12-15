@@ -1,0 +1,48 @@
+{
+  "matrix": "NVR-IM-13",
+  "differences": [
+    {
+      "kind": "missing_in_implementation",
+      "function": "IF-13-001",
+      "cause": "C1",
+      "effect": "E1",
+      "detail": "13-V101 low low level: stop 13-P101 is not wired"
+    },
+    {
+      "kind": "not_in_matrix",
+      "cause_tag": "13-TI035",
+      "condition": "HH",
+      "effect_tag": "13-P101",
+      "reference": [
+        "13-TI035.DACA.PVHHALM.FL",
+        "13-P101.DEVCTLA.SI"
+      ],
+      "detail": "13-P101 stops on 13-TI035 HH in the DCS, not in the matrix"
+    },
+    {
+      "kind": "limit",
+      "function": "IF-13-002",
+      "cause": "C2",
+      "tag": "13-LIC011",
+      "condition": "HH",
+      "matrix": 65.62,
+      "implemented": 70.62,
+      "point": "13-LIC011.DACA",
+      "parameter": "PVHHALM.TP"
+    },
+    {
+      "kind": "wrong_system",
+      "function": "IF-13-004",
+      "matrix": "dcs-safety",
+      "implemented": "dcs",
+      "detail": "13-V102 low low level is wired to the effect's process interlock pin (II), not SI"
+    },
+    {
+      "kind": "cause_not_on_pid",
+      "function": "IF-13-013",
+      "cause": "C13",
+      "tag": "13-FT199",
+      "detail": "13-FT199 is in the DCS and the matrix, on no P&ID"
+    }
+  ]
+}

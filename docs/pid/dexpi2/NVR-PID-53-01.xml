@@ -23,7 +23,7 @@
  </ClassExtension>
  <Object type="Core/EngineeringModel">
   <Data property="ExportDateTime">
-   <DateTime>2026-12-08T00:00:00</DateTime>
+   <DateTime>2026-12-15T00:00:00</DateTime>
   </Data>
   <Data property="OriginatingSystemName">
    <String>opc-ua-sensor-simulator tools/dexpi2_export.py</String>
@@ -79,7 +79,7 @@
        <String>16</String>
       </Data>
       <Data property="CreationDateRepresentation">
-       <String>2026-12-08</String>
+       <String>2026-12-15</String>
       </Data>
       <Data property="ProcessPlantIdentificationCode">
        <String>NVR</String>
@@ -687,6 +687,16 @@
           <Data property="PipingComponentNumber">
            <String>LV031</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>53-LV031</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_53_LV031_N1" type="Plant/Piping.PipingNode" />
            <Object id="V_53_LV031_N2" type="Plant/Piping.PipingNode" />
@@ -702,6 +712,16 @@
           <Data property="PipingComponentNumber">
            <String>PV032</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>53-PV032</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_53_PV032_N1" type="Plant/Piping.PipingNode" />
            <Object id="V_53_PV032_N2" type="Plant/Piping.PipingNode" />

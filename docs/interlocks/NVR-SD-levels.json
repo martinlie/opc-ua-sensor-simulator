@@ -1,0 +1,25 @@
+{
+  "format": "varde-shutdown-levels/1",
+  "plant": "NVR",
+  "levels": [
+    {
+      "id": "ESD-1",
+      "name": "Plant emergency shutdown",
+      "trips": [
+        "PSD-2"
+      ]
+    },
+    {
+      "id": "PSD-2",
+      "name": "Unit process shutdown",
+      "trips": [
+        "PSD-3"
+      ]
+    },
+    {
+      "id": "PSD-3",
+      "name": "Equipment shutdown",
+      "trips": []
+    }
+  ]
+}

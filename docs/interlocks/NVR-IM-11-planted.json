@@ -1,0 +1,48 @@
+{
+  "matrix": "NVR-IM-11",
+  "differences": [
+    {
+      "kind": "missing_in_implementation",
+      "function": "IF-11-003",
+      "cause": "C3",
+      "effect": "E2",
+      "detail": "11-C101 low low bottom level: stop 11-P101 is not wired"
+    },
+    {
+      "kind": "not_in_matrix",
+      "cause_tag": "11-TI035",
+      "condition": "HH",
+      "effect_tag": "11-P101",
+      "reference": [
+        "11-TI035.DACA.PVHHALM.FL",
+        "11-P101.DEVCTLA.SI"
+      ],
+      "detail": "11-P101 stops on 11-TI035 HH in the DCS, not in the matrix"
+    },
+    {
+      "kind": "limit",
+      "function": "IF-11-002",
+      "cause": "C2",
+      "tag": "11-TI012",
+      "condition": "HH",
+      "matrix": 308.34,
+      "implemented": 338.34,
+      "point": "11-TI012.DACA",
+      "parameter": "PVHHALM.TP"
+    },
+    {
+      "kind": "wrong_system",
+      "function": "IF-11-006",
+      "matrix": "dcs-safety",
+      "implemented": "dcs",
+      "detail": "11-P101 high high bearing vibration is wired to the effect's process interlock pin (II), not SI"
+    },
+    {
+      "kind": "cause_not_on_pid",
+      "function": "IF-11-017",
+      "cause": "C17",
+      "tag": "11-FT199",
+      "detail": "11-FT199 is in the DCS and the matrix, on no P&ID"
+    }
+  ]
+}

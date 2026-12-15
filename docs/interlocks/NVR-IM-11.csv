@@ -1,0 +1,26 @@
+Cause & effect matrix,NVR-IM-11,Unit 11 Crude Distillation,varde-ic-matrix-csv/1
+
+,,,,,,,,,,,,,,effect,E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11
+,,,,,,,,,,,,,,tag,11-TV011,11-P101,11-LV025,11-FV036,11-P102,11-FV046,11-P103,11-FV056,11-LV091,11-LV091,11-PV092
+,,,,,,,,,,,,,,action,close,stop,close,close,stop,close,stop,close,close,open,open
+,,,,,,,,,,,,,,safe state,closed,stopped,closed,closed,stopped,closed,stopped,closed,closed,open,open
+,,,,,,,,,,,,,,reset,manual,manual,manual,manual,manual,manual,manual,manual,manual,manual,manual
+,,,,,,,,,,,,,,override max h,no,8,8,8,8,8,8,8,8,8,no
+function,function name,level,sil,sif,system,cause,tag,parameter,condition,limit,unit,delay s,voting,inhibit max h,,,,,,,,,,,
+IF-11-001,11-H101 high high firebox pressure,PSD-2,2,SIF-11-001,sis,C1,11-PI015,PV,HH,0.32,mbar,1,1oo1,4,X,,,,,,,,,,
+IF-11-002,11-H101 high high stack temperature,PSD-3,,,dcs,C2,11-TI012,PV,HH,308.34,degC,10,1oo1,12,X,,,,,,,,,,
+IF-11-003,11-C101 low low bottom level,PSD-3,,,dcs-safety,C3,11-LIC025,PV,LL,40.5,%,5,1oo1,12,,X,X,,,,,,,,
+IF-11-004,11-C101 high high top pressure,PSD-2,2,SIF-11-004,sis,C4,11-PT023,PV,HH,1.78,barg,2,1oo1,4,X,,,,,,,,,,
+IF-11-005,11-P101 low discharge pressure,PSD-3,,,dcs,C5,11-PT032,PV,LL,16.11,barg,5,1oo1,12,,X,,,,,,,,,
+IF-11-006,11-P101 high high bearing vibration,PSD-3,,,dcs-safety,C6,11-VI034,PV,HH,5.43,mm/s,2,1oo1,12,,X,,,,,,,,,
+IF-11-007,11-P101 stopped,PSD-3,,,dcs,C7,11-XS031,PV,stopped,,,0,1oo1,12,,,,X,,,,,,,
+IF-11-008,11-P102 low discharge pressure,PSD-3,,,dcs,C8,11-PT042,PV,LL,8.17,barg,5,1oo1,12,,,,,X,,,,,,
+IF-11-009,11-P102 high high bearing vibration,PSD-3,,,dcs-safety,C9,11-VI044,PV,HH,5.53,mm/s,2,1oo1,12,,,,,X,,,,,,
+IF-11-010,11-P102 stopped,PSD-3,,,dcs,C10,11-XS041,PV,stopped,,,0,1oo1,12,,,,,,X,,,,,
+IF-11-011,11-P103 low discharge pressure,PSD-3,,,dcs,C11,11-PT052,PV,LL,13.88,barg,5,1oo1,12,,,,,,,X,,,,
+IF-11-012,11-P103 high high bearing vibration,PSD-3,,,dcs-safety,C12,11-VI054,PV,HH,5.44,mm/s,2,1oo1,12,,,,,,,X,,,,
+IF-11-013,11-P103 stopped,PSD-3,,,dcs,C13,11-XS051,PV,stopped,,,0,1oo1,12,,,,,,,,X,,,
+IF-11-014,11-V101 low low level,PSD-3,,,dcs-safety,C14,11-LIC091,PV,LL,40,%,3,1oo1,12,,X,,,,,,,X,,
+IF-11-015,11-V101 high high level,PSD-3,,,dcs,C15,11-LIC091,PV,HH,76,%,3,1oo1,12,,,,,,,,,,X,
+IF-11-016,11-V101 high high pressure,PSD-2,1,SIF-11-016,sis,C16,11-PIC092,PV,HH,12.99,barg,1,1oo1,4,,,,,,,,,,,X
+IF-11-017,Unit 11 feed low low flow,PSD-3,,,dcs,C17,11-FT199,PV,LL,40,m3/h,5,1oo1,12,,X,,,,,,,,,

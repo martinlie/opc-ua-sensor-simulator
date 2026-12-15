@@ -23,7 +23,7 @@
  </ClassExtension>
  <Object type="Core/EngineeringModel">
   <Data property="ExportDateTime">
-   <DateTime>2026-12-08T00:00:00</DateTime>
+   <DateTime>2026-12-15T00:00:00</DateTime>
   </Data>
   <Data property="OriginatingSystemName">
    <String>opc-ua-sensor-simulator tools/dexpi2_export.py</String>
@@ -79,7 +79,7 @@
        <String>4</String>
       </Data>
       <Data property="CreationDateRepresentation">
-       <String>2026-12-08</String>
+       <String>2026-12-15</String>
       </Data>
       <Data property="ProcessPlantIdentificationCode">
        <String>NVR</String>
@@ -1180,6 +1180,16 @@
           <Data property="PipingComponentNumber">
            <String>TV011</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-TV011</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_TV011_N1" type="Plant/Piping.PipingNode" />
            <Object id="V_12_TV011_N2" type="Plant/Piping.PipingNode" />
@@ -1379,6 +1389,16 @@
           <Data property="PipingComponentNumber">
            <String>LV025</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-LV025</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_LV025_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">
@@ -1414,6 +1434,16 @@
           <Data property="PipingComponentNumber">
            <String>FV026</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-FV026</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_FV026_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">
@@ -1508,6 +1538,16 @@
           <Data property="PipingComponentNumber">
            <String>LV071</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-LV071</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_LV071_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">
@@ -1543,6 +1583,16 @@
           <Data property="PipingComponentNumber">
            <String>PV072</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-PV072</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_PV072_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">
@@ -1637,6 +1687,16 @@
           <Data property="PipingComponentNumber">
            <String>FV036</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-FV036</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_FV036_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">
@@ -1725,6 +1785,16 @@
           <Data property="PipingComponentNumber">
            <String>FV046</String>
           </Data>
+          <Components property="PersistentIdentifiers">
+           <Object type="Core/PersistentIdentifier">
+            <Data property="Context">
+             <String>NVR valve tag</String>
+            </Data>
+            <Data property="Value">
+             <String>12-FV046</String>
+            </Data>
+           </Object>
+          </Components>
           <Components property="Nodes">
            <Object id="V_12_FV046_N1" type="Plant/Piping.PipingNode">
             <Data property="NominalDiameterRepresentation">

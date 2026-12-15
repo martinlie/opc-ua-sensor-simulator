@@ -1,0 +1,627 @@
+{
+  "format": "varde-ic-matrix/1",
+  "matrix": "NVR-IM-13",
+  "title": "Unit 13 Desalter",
+  "plant": "NVR",
+  "unit": "13",
+  "date": "2026-12-15",
+  "source": "opc-ua-sensor-simulator tools/interlock_export.py",
+  "functions": [
+    {
+      "id": "IF-13-001",
+      "name": "13-V101 low low level",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs-safety",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-002",
+      "name": "13-V101 high high level",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-003",
+      "name": "13-V101 high high pressure",
+      "level": "PSD-2",
+      "sil": 1,
+      "sif": "SIF-13-003",
+      "system": "sis",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-004",
+      "name": "13-V102 low low level",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs-safety",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-005",
+      "name": "13-V102 high high level",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-006",
+      "name": "13-V102 high high pressure",
+      "level": "PSD-2",
+      "sil": 1,
+      "sif": "SIF-13-006",
+      "system": "sis",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-007",
+      "name": "13-P101 low discharge pressure",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-008",
+      "name": "13-P101 high high bearing vibration",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs-safety",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-009",
+      "name": "13-P101 stopped",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-010",
+      "name": "13-P102 low discharge pressure",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-011",
+      "name": "13-P102 high high bearing vibration",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs-safety",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-012",
+      "name": "13-P102 stopped",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "IF-13-013",
+      "name": "Unit 13 feed low low flow",
+      "level": "PSD-3",
+      "sil": null,
+      "sif": null,
+      "system": "dcs",
+      "hazop": null,
+      "sheets": [
+        "NVR-PID-13-01"
+      ],
+      "notes": ""
+    }
+  ],
+  "causes": [
+    {
+      "id": "C1",
+      "function": "IF-13-001",
+      "parameter": "PV",
+      "condition": "LL",
+      "limit": {
+        "value": 29.62,
+        "unit": "%",
+        "alarm": "LL"
+      },
+      "delay_s": 3,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-LIC011"
+    },
+    {
+      "id": "C2",
+      "function": "IF-13-002",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 65.62,
+        "unit": "%",
+        "alarm": "HH"
+      },
+      "delay_s": 3,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-LIC011"
+    },
+    {
+      "id": "C3",
+      "function": "IF-13-003",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 8.39,
+        "unit": "barg",
+        "alarm": "HH"
+      },
+      "delay_s": 1,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 4
+      },
+      "tag": "13-PIC012"
+    },
+    {
+      "id": "C4",
+      "function": "IF-13-004",
+      "parameter": "PV",
+      "condition": "LL",
+      "limit": {
+        "value": 35.04,
+        "unit": "%",
+        "alarm": "LL"
+      },
+      "delay_s": 3,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-LIC021"
+    },
+    {
+      "id": "C5",
+      "function": "IF-13-005",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 71.04,
+        "unit": "%",
+        "alarm": "HH"
+      },
+      "delay_s": 3,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-LIC021"
+    },
+    {
+      "id": "C6",
+      "function": "IF-13-006",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 10.88,
+        "unit": "barg",
+        "alarm": "HH"
+      },
+      "delay_s": 1,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 4
+      },
+      "tag": "13-PIC022"
+    },
+    {
+      "id": "C7",
+      "function": "IF-13-007",
+      "parameter": "PV",
+      "condition": "LL",
+      "limit": {
+        "value": 15.83,
+        "unit": "barg",
+        "alarm": "LL"
+      },
+      "delay_s": 5,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-PT032"
+    },
+    {
+      "id": "C8",
+      "function": "IF-13-008",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 7.22,
+        "unit": "mm/s",
+        "alarm": "HH"
+      },
+      "delay_s": 2,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-VI034"
+    },
+    {
+      "id": "C9",
+      "function": "IF-13-009",
+      "parameter": "PV",
+      "condition": "stopped",
+      "limit": null,
+      "delay_s": 0,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-XS031"
+    },
+    {
+      "id": "C10",
+      "function": "IF-13-010",
+      "parameter": "PV",
+      "condition": "LL",
+      "limit": {
+        "value": 12.5,
+        "unit": "barg",
+        "alarm": "LL"
+      },
+      "delay_s": 5,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-PT042"
+    },
+    {
+      "id": "C11",
+      "function": "IF-13-011",
+      "parameter": "PV",
+      "condition": "HH",
+      "limit": {
+        "value": 5.22,
+        "unit": "mm/s",
+        "alarm": "HH"
+      },
+      "delay_s": 2,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-VI044"
+    },
+    {
+      "id": "C12",
+      "function": "IF-13-012",
+      "parameter": "PV",
+      "condition": "stopped",
+      "limit": null,
+      "delay_s": 0,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-XS041"
+    },
+    {
+      "id": "C13",
+      "function": "IF-13-013",
+      "parameter": "PV",
+      "condition": "LL",
+      "limit": {
+        "value": 40.0,
+        "unit": "m3/h",
+        "alarm": "LL"
+      },
+      "delay_s": 5,
+      "voting": "1oo1",
+      "inhibit": {
+        "allowed": true,
+        "max_h": 12
+      },
+      "tag": "13-FT199"
+    }
+  ],
+  "effects": [
+    {
+      "id": "E1",
+      "tag": "13-P101",
+      "action": "stop",
+      "safe_state": "stopped",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E2",
+      "tag": "13-LV011",
+      "action": "close",
+      "safe_state": "closed",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E3",
+      "tag": "13-LV011",
+      "action": "open",
+      "safe_state": "open",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E4",
+      "tag": "13-PV012",
+      "action": "open",
+      "safe_state": "open",
+      "reset": "manual",
+      "override": {
+        "allowed": false,
+        "max_h": null
+      }
+    },
+    {
+      "id": "E5",
+      "tag": "13-LV021",
+      "action": "close",
+      "safe_state": "closed",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E6",
+      "tag": "13-LV021",
+      "action": "open",
+      "safe_state": "open",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E7",
+      "tag": "13-PV022",
+      "action": "open",
+      "safe_state": "open",
+      "reset": "manual",
+      "override": {
+        "allowed": false,
+        "max_h": null
+      }
+    },
+    {
+      "id": "E8",
+      "tag": "13-FV036",
+      "action": "close",
+      "safe_state": "closed",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E9",
+      "tag": "13-P102",
+      "action": "stop",
+      "safe_state": "stopped",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    },
+    {
+      "id": "E10",
+      "tag": "13-FV046",
+      "action": "close",
+      "safe_state": "closed",
+      "reset": "manual",
+      "override": {
+        "allowed": true,
+        "max_h": 8
+      }
+    }
+  ],
+  "links": [
+    {
+      "function": "IF-13-001",
+      "cause": "C1",
+      "effect": "E1",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-001",
+      "cause": "C1",
+      "effect": "E2",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-002",
+      "cause": "C2",
+      "effect": "E3",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-003",
+      "cause": "C3",
+      "effect": "E4",
+      "delay_s": 0,
+      "system": "sis"
+    },
+    {
+      "function": "IF-13-004",
+      "cause": "C4",
+      "effect": "E1",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-004",
+      "cause": "C4",
+      "effect": "E5",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-005",
+      "cause": "C5",
+      "effect": "E6",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-006",
+      "cause": "C6",
+      "effect": "E7",
+      "delay_s": 0,
+      "system": "sis"
+    },
+    {
+      "function": "IF-13-007",
+      "cause": "C7",
+      "effect": "E1",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-008",
+      "cause": "C8",
+      "effect": "E1",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-009",
+      "cause": "C9",
+      "effect": "E8",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-010",
+      "cause": "C10",
+      "effect": "E9",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-011",
+      "cause": "C11",
+      "effect": "E9",
+      "delay_s": 0,
+      "system": "dcs-safety"
+    },
+    {
+      "function": "IF-13-012",
+      "cause": "C12",
+      "effect": "E10",
+      "delay_s": 0,
+      "system": "dcs"
+    },
+    {
+      "function": "IF-13-013",
+      "cause": "C13",
+      "effect": "E1",
+      "delay_s": 0,
+      "system": "dcs"
+    }
+  ]
+}
