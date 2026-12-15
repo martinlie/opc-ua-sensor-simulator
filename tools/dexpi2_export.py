@@ -18,7 +18,8 @@ Plant model (Plant/PlantModel):
 
 OPC UA data, using standard DEXPI constructs where they exist:
   PersistentIdentifiers           Context "OPC UA NodeId <signal>" (PV, SP, OP, CV, LV), Value ns=2;s=...; the
-                                  instrument tag (e.g. 11-FIC026) with Context "NVR instrument tag"
+                                  instrument tag (e.g. 11-FIC026) with Context "NVR instrument tag"; valves (control and
+                                  manual) carry their tag (e.g. 11-FV026, 11-HV012) with Context "NVR valve tag"
   /NvrInstrument.Values           Core/QualifiedValue objects: instrument range (Scope Rated, LowerLimit/
                                   UpperLimit), normal value (Operating, Normal), alarm limits (Alarm, LL/L/H/HH)
   /NvrInstrument.Service, .EngineeringUnit, .UpdateRate
@@ -631,6 +632,10 @@ def export_unit(plant, area, unit, model, dwg, dwg_of_unit, today, sheet, sheets
             w.data(vo, "Operation", Enum("Plant/Enumerations.OperationClassification.ContinuousOperation"))
             w.data(vo, "PipingComponentName", "control valve")
             w.data(vo, "PipingComponentNumber", v["label"].replace(" ", ""))
+            # the valve's full tag, as manual valves have it, so an interlock matrix can name it
+            pi = w.obj(vo, "PersistentIdentifiers", "Core/PersistentIdentifier")
+            w.data(pi, "Context", "NVR valve tag")
+            w.data(pi, "Value", f"{unit.id[1:]}-{v['label'].replace(' ', '')}")
             if v.get("position_ins"):
                 pi = w.obj(vo, "PersistentIdentifiers", "Core/PersistentIdentifier")
                 w.data(pi, "Context", "OPC UA NodeId position")

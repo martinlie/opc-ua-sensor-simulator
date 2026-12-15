@@ -284,7 +284,7 @@ Model  name="NVR_PID_11_01"  uri="urn:nvr:pid:NVR-PID-11-01"
 
 **Valves and flow.** The valve class and fail action of each control valve come from `simulator/plant.yaml` (`valve:` and `fail:` on the loop tags, for example `valve: ButterflyValve, fail: FO` on the drum pressure loop). Every `PipingNetworkSegment` has `FlowDirection` `SingleFlowPipingNetworkSegment`, and its pipes run from source to target in the direction of flow. The fail action is drawn next to the actuator with a `FailActionLabel` bound to `FailActionRepresentation`. The DEXPI 1.3 files carry the same data as the `ComponentClass` of the valve and as the generic attributes `FailActionSpecialization`, `FailActionRepresentationAssignmentClass` and `FlowDirectionSpecialization`.
 
-**Manual valves and isolation.** On detailed units every manual valve has a `PersistentIdentifier` with context `NVR valve tag` (`11-HV001`), its tag as `PipingComponentNumber`, and its normal position in `/NvrValve.NormalPosition` (`NormallyOpen`, `NormallyClosed`, `LockedOpen`, `LockedClosed`); a control valve with a `ZI` carries the position NodeId with context `OPC UA NodeId position`. Following the pipes' source and target nodes through the valves and tees gives the isolation boundaries, and the `ZI` values give the live position of the control valves on them. In the DEXPI 1.3 files the same data is in the generic attributes `NormalPosition`, `PositionTag` and `PositionNodeId` (set `NvrAttributes`), and the branch segments connect from connection point 3 of the `PipeTee`.
+**Manual valves and isolation.** Every valve has a `PersistentIdentifier` with context `NVR valve tag` with its full tag (control valves `11-FV026`, manual valves `11-HV001`). On detailed units every manual valve has its tag as `PipingComponentNumber`, and its normal position in `/NvrValve.NormalPosition` (`NormallyOpen`, `NormallyClosed`, `LockedOpen`, `LockedClosed`); a control valve with a `ZI` carries the position NodeId with context `OPC UA NodeId position`. Following the pipes' source and target nodes through the valves and tees gives the isolation boundaries, and the `ZI` values give the live position of the control valves on them. In the DEXPI 1.3 files the same data is in the generic attributes `NormalPosition`, `PositionTag` and `PositionNodeId` (set `NvrAttributes`), and the branch segments connect from connection point 3 of the `PipeTee`.
 
 #### Validation
 
@@ -298,6 +298,25 @@ python tools/dexpi_validate.py              # all exports
 ```
 
 The class model ([`tools/dexpi_schemas/dexpi-2.0.1/classes.json`](tools/dexpi_schemas/dexpi-2.0.1/classes.json)) is derived from the model sources of the [DEXPI Specification 2.0.1](https://gitlab.com/dexpi/Specification) by `build_dexpi2_classes.py`, which reads them with `ast` without running them. Literals of enumerations that the specification defines in spreadsheets (units of measure, most `Plant/Enumerations`) are not in those sources, so the validator lists them instead of checking them. The exports use literals that appear in the official example P&ID (`FailClose`, `FailOpen`, `CentralLocation`, `PrimaryPipingNetworkSegment`) or, where the example has none, the names published in [OPC 30250 (OPC UA for DEXPI)](https://reference.opcfoundation.org/specs/OPC-30250/9.23) (`SingleFlowPipingNetworkSegment`, `ContinuousOperation`).
+
+### Interlock matrices
+
+```bash
+python tools/interlock_export.py    # writes docs/interlocks
+```
+
+For each detailed unit the export writes an interlock (cause & effect) matrix and two synthetic control-system reports that implement it, with known differences, as test data for importing and validating interlocks:
+
+| File | What it is |
+|---|---|
+| `NVR-IM-<unit>.json` | The matrix (`varde-ic-matrix/1`): functions (shutdown level, SIL, SIF, implementing system), causes (tag, condition, limit, delay, voting, inhibit), effects (tag, action, safe state, reset, override) and links |
+| `NVR-IM-<unit>.csv` | The same matrix as a cause & effect grid, as a spreadsheet holds it (`varde-ic-matrix-csv/1`): effect rows on top, causes as rows, `X` (or `X+5s`) in a cell |
+| `NVR-REF-<unit>.csv` | An Experion-style cross-module reference report: each cause's alarm flag, through a logic module (`11IF003L`), to the effect's interlock pin (`DEVCTLA.SI` on a pump, `PIDA.SI` on a control valve's loop; `II` for a process interlock). A link of the separate safety system shows only as the trip status from the safety controller over `ECI` |
+| `NVR-PNT-<unit>.csv` | An Experion-style point report: every DCS point with description, range, unit and alarm trip points (`PVHHALM.TP` … `PVLLALM.TP`), the logic modules, and their text comments (in Norwegian) |
+| `NVR-IM-<unit>-planted.json` | The differences between the matrix and the reports, which a validation must find, and nothing else: a link not wired, a link not in the matrix, a different limit, a safety interlock wired as a process interlock, and a cause on a tag on no P&ID |
+| `NVR-SD-levels.json` | The shutdown levels and which trips which (`varde-shutdown-levels/1`) |
+
+The interlocks come from the `interlocks:` sections of the templates in `simulator/plant.yaml` (see the comment at its top), the limits from the server's alarm limits, and the targets ("next pump", a loop's control valve) from the P&ID layout, so the matrix, the drawings and the live tags agree. The reports only look like an Experion export: page header rows before the column header, quoted fields, negative numbers as `="-2.5"`, `NAN` for a limit not configured and `NA` for not applicable, a byte order mark, CRLF line ends and UTF-8 text; block and pin names are invented. The reference report lists each connection from both ends. Delays and voting inside a logic module are not in either report.
 
 ## Options
 

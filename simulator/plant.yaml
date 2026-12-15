@@ -36,10 +36,33 @@
 # open / closed, locked open / closed; not for check valves). Quote them: YAML reads a bare NO as false.
 #
 # For lab (lv) tags noise and drift are fractions of the value itself, not of the range.
+#
+# interlocks (detailed units only; tools/interlock_export.py writes the cause & effect matrix and the synthetic
+# control-system reports from them; they do not affect the simulation):
+#   name     the interlock function's name; {eq} is the equipment id
+#   cause    key of the template's tag and its condition: LL | L | H | HH (the tag's alarm limit of that level,
+#            which must be enabled) or stopped (a status tag); delay in seconds
+#   effects  each a target and an action (stop | close | open):
+#              self                  the equipment itself (a pump's motor)
+#              valve <key>           the control valve of one of its loops
+#              next <template>       the nearest equipment of that template downstream along the process line
+#              previous <template>   ... upstream; either can be followed by valve <key>
+#   level    the shutdown level (see shutdown_levels); sil and the implementing system:
+#            dcs (process interlock) | dcs-safety (safety interlock in the DCS) | sis (separate safety system)
 
 plant:
   id: NVR
   name: Nordvik Refinery
+
+# Shutdown levels, highest first; a level trips the levels it names.
+shutdown_levels:
+  - {id: ESD-1, name: Plant emergency shutdown, trips: [PSD-2]}
+  - {id: PSD-2, name: Unit process shutdown, trips: [PSD-3]}
+  - {id: PSD-3, name: Equipment shutdown, trips: []}
+
+# What an interlock allows unless it says otherwise: inhibiting its cause and overriding its effects, with a
+# time limit in hours (0 = not allowed), and how an effect is reset.
+interlock_defaults: {inhibit_h: 12, override_h: 8, sil_inhibit_h: 4, sil_override_h: 0, reset: manual, voting: 1oo1}
 
 defaults:
   pv:     {noise: 0.003, drift: 0.02, tau: 900, daily: 0.0}
@@ -64,6 +87,13 @@ templates:
       inlet:  [{type: block, valve: GateValve, position: "NO"}]
       outlet: [{type: check, valve: SwingCheckValve}, {type: block, valve: GateValve, position: "NO"},
                {type: vent, valve: BallValve, position: "NC"}]
+    interlocks:
+      - {name: "{eq} low discharge pressure", cause: {key: pd, cond: LL, delay: 5},
+         effects: [{target: self, action: stop}], level: PSD-3, system: dcs}
+      - {name: "{eq} high high bearing vibration", cause: {key: vib, cond: HH, delay: 2},
+         effects: [{target: self, action: stop}], level: PSD-3, system: dcs-safety}
+      - {name: "{eq} stopped", cause: {key: run, cond: stopped, delay: 0},
+         effects: [{target: valve flow, action: close}], level: PSD-3, system: dcs}
 
   compressor:
     prefix: K
@@ -89,6 +119,11 @@ templates:
       - {key: lvl,    isa: LIC, kind: loop, desc: Bottom level control, eu: "%", range: [0, 100], base: [40, 60], tau_p: 180, valve: GlobeValve, fail: FC}
       - {key: reflux, isa: FIC, kind: loop, desc: Reflux flow control, eu: m3/h, range: [0, 300], base: [80, 160], valve: GlobeValve, fail: FO}
       - {key: dp,     isa: PDI, kind: cv, desc: Column differential pressure, eu: mbar, range: [0, 2000], expr: "(pbot - ptop) * 1000"}
+    interlocks:
+      - {name: "{eq} low low bottom level", cause: {key: lvl, cond: LL, delay: 5},
+         effects: [{target: next pump, action: stop}, {target: valve lvl, action: close}], level: PSD-3, system: dcs-safety}
+      - {name: "{eq} high high top pressure", cause: {key: ptop, cond: HH, delay: 2},
+         effects: [{target: previous furnace valve cot, action: close}], level: PSD-2, system: sis, sil: 2}
 
   exchanger:
     prefix: E
@@ -113,6 +148,11 @@ templates:
       - {key: fg,    isa: FI,  desc: Fuel gas flow, eu: Nm3/h, range: [0, 5000], base: [1500, 3000]}
       - {key: draft, isa: PI,  desc: Firebox draft, eu: mbar, range: [-10, 5], base: [-3, -1]}
       - {key: eff,   isa: UI,  kind: cv, desc: Thermal efficiency, eu: "%", range: [0, 100], expr: "clip(100 - 0.045 * (stack - 25) - 0.6 * o2, 0, 100)"}
+    interlocks:
+      - {name: "{eq} high high firebox pressure", cause: {key: draft, cond: HH, delay: 1},
+         effects: [{target: valve cot, action: close}], level: PSD-2, system: sis, sil: 2}
+      - {name: "{eq} high high stack temperature", cause: {key: stack, cond: HH, delay: 10},
+         effects: [{target: valve cot, action: close}], level: PSD-3, system: dcs}
 
   drum:
     prefix: V
@@ -128,6 +168,13 @@ templates:
       downstream: [{type: block, valve: GateValve, position: "NO"}]
       vent:  {valve: BallValve, position: "NC"}
       drain: {valve: GateValve, position: "LC"}
+    interlocks:
+      - {name: "{eq} low low level", cause: {key: lvl, cond: LL, delay: 3},
+         effects: [{target: next pump, action: stop}, {target: valve lvl, action: close}], level: PSD-3, system: dcs-safety}
+      - {name: "{eq} high high level", cause: {key: lvl, cond: HH, delay: 3},
+         effects: [{target: valve lvl, action: open}], level: PSD-3, system: dcs}
+      - {name: "{eq} high high pressure", cause: {key: pres, cond: HH, delay: 1},
+         effects: [{target: valve pres, action: open}], level: PSD-2, system: sis, sil: 1}
 
   reactor:
     prefix: R
