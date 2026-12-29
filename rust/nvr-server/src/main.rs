@@ -6,6 +6,7 @@
 
 mod alarms;
 mod calc;
+mod dcs;
 mod history;
 mod manager;
 mod plant;
@@ -20,8 +21,9 @@ use clap::Parser;
 use opcua::server::address_space::AddressSpace;
 use opcua::server::node_manager::memory::InMemoryNodeManagerBuilder;
 use opcua::server::node_manager::ServerContext;
-use opcua::server::{ServerBuilder, SubscriptionCache};
-use opcua::types::{AttributeId, DateTime};
+use opcua::crypto::SecurityPolicy;
+use opcua::server::{ServerBuilder, SubscriptionCache, ANONYMOUS_USER_TOKEN_ID};
+use opcua::types::{AttributeId, DateTime, MessageSecurityMode};
 use tracing::{info, warn};
 
 use history::{Frame, History};
@@ -164,6 +166,13 @@ async fn main() {
     let mut builder = ServerBuilder::new_anonymous("Nordvik Refinery OPC UA simulator")
         .application_uri("urn:opc-ua-sensor-simulator:server")
         .product_uri("urn:opc-ua-sensor-simulator")
+        // encrypted, for clients that write only over a protected connection; any client certificate is
+        // accepted, as anyone may use the endpoint without security
+        .add_endpoint("basic256sha256_sign_encrypt", (
+            "/", SecurityPolicy::Basic256Sha256, MessageSecurityMode::SignAndEncrypt,
+            &[ANONYMOUS_USER_TOKEN_ID] as &[&str],
+        ))
+        .trust_client_certs(true)
         .create_sample_keypair(true)
         .pki_dir("./pki")
         .host(&a.host)
@@ -193,6 +202,33 @@ async fn main() {
     let subs = handle.subscriptions().clone();
     info!("Serving {n} tags on opc.tcp://{}:{}/ (namespace {}), history {} s", a.host, a.port, plant.namespace,
           a.history_s);
+
+    // commands typed in the server's window; without one, reading ends at once
+    let (sh, su) = (shared.clone(), subs.clone());
+    std::thread::Builder::new().name("commands".into())
+        .spawn(move || {
+            for line in std::io::stdin().lines().map_while(Result::ok) {
+                let line = line.trim();
+                if !line.is_empty() {
+                    let (changed, said) = sh.dcs.command(line);
+                    sh.notify_dcs(&su, changed);
+                    info!("DCS: {said}");
+                }
+            }
+        }).unwrap();
+
+    // the link to a supervisory controller goes by the second, whatever the simulation's tick and load
+    let (sh, su) = (shared.clone(), subs.clone());
+    std::thread::Builder::new().name("dcs".into())
+        .spawn(move || {
+            let mut next = Instant::now();
+            loop {
+                sh.notify_dcs(&su, sh.dcs.step(Instant::now()));
+                // seconds that were missed, as when the computer slept, are not caught up on
+                next = (next + Duration::from_secs(1)).max(Instant::now());
+                std::thread::sleep(next.saturating_duration_since(Instant::now()));
+            }
+        }).unwrap();
 
     let args = Arc::new(a);
     let sh = shared.clone();

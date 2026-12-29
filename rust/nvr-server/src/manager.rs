@@ -13,7 +13,7 @@ use opcua::server::address_space::{add_namespaces, AddressSpace};
 use opcua::server::diagnostics::NamespaceMetadata;
 use opcua::server::node_manager::memory::InMemoryNodeManagerImpl;
 use opcua::server::node_manager::{HistoryNode, ParsedReadValueId, RequestContext, ServerContext, WriteNode};
-use opcua::server::ContinuationPoint;
+use opcua::server::{ContinuationPoint, SubscriptionCache};
 use opcua::sync::RwLock as UaRwLock;
 use opcua::types::{
     AttributeId, DataTypeId, DataValue, DateTime, EUInformation, ExtensionObject, HistoryData, Identifier,
@@ -21,6 +21,7 @@ use opcua::types::{
     StatusCode, TimestampsToReturn, UAString, VariableTypeId, Variant,
 };
 
+use crate::dcs::{Changed, Dcs};
 use crate::history::{History, TAG_MASK};
 use crate::plant::{Kind, Plant};
 use crate::sim::{BAD, UNCERTAIN};
@@ -62,6 +63,8 @@ pub struct Shared {
     pub sp_loop: HashMap<u32, u32>,
     /// setpoints written by clients since the last tick (loop position, value)
     pub sp_writes: Mutex<Vec<(usize, f64)>>,
+    /// the link to a supervisory controller
+    pub dcs: Dcs,
     pub history: History,
     /// most values one HistoryRead call returns over all its nodes; the rest gets continuation points
     pub history_max_values: usize,
@@ -75,6 +78,7 @@ impl Shared {
             values: plant.tags.iter().map(|t| AtomicU64::new(t.base.to_bits())).collect(),
             quality: (0..n).map(|_| AtomicU8::new(0)).collect(),
             source: (0..n).map(|_| AtomicI64::new(DateTime::now().checked_ticks())).collect(),
+            dcs: Dcs::new(&plant.id),
             plant,
             ns: OnceLock::new(),
             metadata,
@@ -100,6 +104,17 @@ impl Shared {
             server_timestamp: Some(server),
             ..Default::default()
         }
+    }
+
+    /// Tag of the link to a supervisory controller, of a NodeId in our namespace.
+    fn dcs_of(&self, id: &NodeId) -> Option<usize> {
+        if Some(&id.namespace) != self.ns.get() { None } else { self.dcs.tag_of(id) }
+    }
+
+    /// Tells the subscribers what changed on that link.
+    pub fn notify_dcs(&self, subs: &SubscriptionCache, changed: Vec<Changed>) {
+        let ids: Vec<NodeId> = changed.iter().map(|c| self.dcs.node_id(self.ns(), c.0)).collect();
+        subs.notify_data_change(changed.into_iter().zip(&ids).map(|((_, v), id)| (v, id, AttributeId::Value)));
     }
 
     /// Tag index of a NodeId in our namespace.
@@ -170,6 +185,7 @@ pub fn build_address_space(sh: &Shared, ns: u16, space: &mut AddressSpace) {
     obj(space, &root, &p.id, &p.name, &p.name, &ObjectId::ObjectsFolder.into(), true);
     // the Server object forwards events from everything below the plant
     space.insert_reference(&ObjectId::Server.into(), &root, ReferenceTypeId::HasNotifier);
+    sh.dcs.build(ns, &root, space);
     let mut ids = Vec::with_capacity(p.tags.len());
     for a in &p.areas {
         let an = NodeId::new(ns, a.path.clone());
@@ -300,6 +316,9 @@ impl InMemoryNodeManagerImpl for NvrManager {
                     sh.source[t].load(Ordering::Relaxed),
                     now,
                 )),
+                (AttributeId::Value, None) if sh.dcs_of(&n.node_id).is_some() => {
+                    out.push(sh.dcs_of(&n.node_id).map(|i| sh.dcs.read(i)).unwrap_or_default());
+                }
                 _ => {
                     out.push(DataValue::default());
                     others.push(k);
@@ -321,6 +340,23 @@ impl InMemoryNodeManagerImpl for NvrManager {
         let mut changed = Vec::new();
         for n in nodes.iter_mut() {
             let w = n.value();
+            if let Some(i) = sh.dcs_of(&w.node_id) {
+                let whole = w.attribute_id == AttributeId::Value
+                    && matches!(w.index_range, opcua::types::NumericRange::None);
+                let done = match &w.value.value {
+                    _ if !whole => Err(StatusCode::BadNotWritable),
+                    Some(v) => sh.dcs.write(i, v),
+                    None => Err(StatusCode::BadTypeMismatch),
+                };
+                match done {
+                    Ok(changed) => {
+                        sh.notify_dcs(&context.subscriptions, changed);
+                        n.set_status(StatusCode::Good);
+                    }
+                    Err(e) => n.set_status(e),
+                }
+                continue;
+            }
             let Some(tag) = sh.tag_of(&w.node_id) else {
                 n.set_status(StatusCode::BadNodeIdUnknown);
                 continue;

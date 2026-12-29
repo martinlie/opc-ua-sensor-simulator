@@ -26,7 +26,7 @@ You need Rust (stable, 1.80 or later) and the Python environment from the main R
    .\rust\target\release\nvr-server.exe --plant plant-100.json --port 4840
    ```
 
-Clients connect to `opc.tcp://127.0.0.1:4840/` with security None and anonymous login. Press Ctrl+C to stop the server. Add `--host 0.0.0.0` to accept connections from other machines.
+Clients connect to `opc.tcp://127.0.0.1:4840/` with anonymous login, either with security None or with Basic256Sha256 and SignAndEncrypt. The server accepts any client certificate; the client must trust the server's, `pki/own/cert.der`. Press Ctrl+C to stop the server. Add `--host 0.0.0.0` to accept connections from other machines.
 
 The endpoint has no `/opcua/` path, unlike the Python server's `opc.tcp://127.0.0.1:4840/opcua/`. A client still using `/opcua/` is rejected with `BadTcpEndpointUrlInvalid`.
 
@@ -95,6 +95,20 @@ The random number streams differ from numpy's, so individual values differ betwe
 
   Backfill only covers the history window (`--history-s`, default 600 s): after a longer outage, only its last 10 minutes come back. Each extra 10 minutes on a 100k-tag plant costs about 530 MB.
 * **Exception reporting.** `--deadband 0.5` publishes an analog value only after it has moved 0.5 % of its range since the last published value, like a DCS or historian with exception reporting. Setpoints, status, lab values and quality changes are always published. This cuts a 1M-tag plant from about 770k to about 240k changes per second.
+
+* **Supervisory control.** For programs that write setpoints, such as a controller in a historian, the object `NVR.DCS` holds the control system's side of the link. The Python server does not have it.
+
+  | Tag | Type | |
+  |---|---|---|
+  | `FromDcs` | UInt32 | Counts up every second |
+  | `ToDcs` | UInt32, writable | The controller returns the number from `FromDcs` |
+  | `Count`, `Toggle` | UInt32, Boolean, writable | For a controller that only counts, or only changes a bit |
+  | `Remote` | Boolean, writable | True: the controller may write. False: the operators have the loops |
+  | `Lost` | Boolean | No sign of life for 30 s |
+
+  A change of `ToDcs`, `Count` or `Toggle` is a sign of life. After 30 s without one, `Lost` goes true and `Remote` goes false. `Remote` never goes back by itself: an operator sets it, and only while the controller is alive. It is a signal, not a lock, so setpoints can still be written in local. The server starts in local.
+
+  Type commands in the server's window to be the operator: `remote`, `local`, `stall` (`FromDcs` stands still, as when the DCS program has stopped), `run`, and `dcs` (print the tags).
 
 ## Measured (i7-10850H, 6 cores, 32 GB, Windows)
 
