@@ -6,6 +6,7 @@
 
 mod alarms;
 mod calc;
+mod dcs;
 mod history;
 mod manager;
 mod plant;
@@ -20,8 +21,9 @@ use clap::Parser;
 use opcua::server::address_space::AddressSpace;
 use opcua::server::node_manager::memory::InMemoryNodeManagerBuilder;
 use opcua::server::node_manager::ServerContext;
-use opcua::server::{ServerBuilder, SubscriptionCache};
-use opcua::types::{AttributeId, DateTime};
+use opcua::crypto::SecurityPolicy;
+use opcua::server::{ServerBuilder, SubscriptionCache, ANONYMOUS_USER_TOKEN_ID};
+use opcua::types::{AttributeId, DateTime, MessageSecurityMode};
 use tracing::{info, warn};
 
 use history::{Frame, History};
@@ -164,6 +166,13 @@ async fn main() {
     let mut builder = ServerBuilder::new_anonymous("Nordvik Refinery OPC UA simulator")
         .application_uri("urn:opc-ua-sensor-simulator:server")
         .product_uri("urn:opc-ua-sensor-simulator")
+        // encrypted, for clients that write only over a protected connection; any client certificate is
+        // accepted, as anyone may use the endpoint without security
+        .add_endpoint("basic256sha256_sign_encrypt", (
+            "/", SecurityPolicy::Basic256Sha256, MessageSecurityMode::SignAndEncrypt,
+            &[ANONYMOUS_USER_TOKEN_ID] as &[&str],
+        ))
+        .trust_client_certs(true)
         .create_sample_keypair(true)
         .pki_dir("./pki")
         .host(&a.host)
@@ -193,6 +202,20 @@ async fn main() {
     let subs = handle.subscriptions().clone();
     info!("Serving {n} tags on opc.tcp://{}:{}/ (namespace {}), history {} s", a.host, a.port, plant.namespace,
           a.history_s);
+
+    // commands typed in the server's window; without one, reading ends at once
+    let (sh, su) = (shared.clone(), subs.clone());
+    std::thread::Builder::new().name("commands".into())
+        .spawn(move || {
+            for line in std::io::stdin().lines().map_while(Result::ok) {
+                let line = line.trim();
+                if !line.is_empty() {
+                    let (changed, said) = sh.dcs.command(line);
+                    sh.notify_dcs(&su, changed);
+                    info!("DCS: {said}");
+                }
+            }
+        }).unwrap();
 
     let args = Arc::new(a);
     let sh = shared.clone();
@@ -231,6 +254,7 @@ fn publisher(sh: Arc<Shared>, mut sim: sim::Sim, subs: Arc<SubscriptionCache>, a
 
     let period = Duration::from_millis(a.fast_ms);
     let mut next = Instant::now();
+    let mut dcs_next = next;
     let mut tick: u64 = 0;
     let (mut writes, mut step_s, mut pub_s, mut late, mut stat_ticks) = (0u64, 0f64, 0f64, 0u64, 0u64);
     let mut last_stats = Instant::now();
@@ -246,6 +270,12 @@ fn publisher(sh: Arc<Shared>, mut sim: sim::Sim, subs: Arc<SubscriptionCache>, a
         next += period;
         let t0 = Instant::now();
         let now = epoch_s();
+
+        // the link to a supervisory controller goes by the second, whatever the tick
+        if t0 >= dcs_next {
+            dcs_next = t0 + Duration::from_millis(990);
+            sh.notify_dcs(&subs, sh.dcs.step(t0));
+        }
 
         // client setpoint writes since the last tick
         for (pos, v) in std::mem::take(&mut *sh.sp_writes.lock().unwrap()) {
