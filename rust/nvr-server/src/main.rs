@@ -217,6 +217,19 @@ async fn main() {
             }
         }).unwrap();
 
+    // the link to a supervisory controller goes by the second, whatever the simulation's tick and load
+    let (sh, su) = (shared.clone(), subs.clone());
+    std::thread::Builder::new().name("dcs".into())
+        .spawn(move || {
+            let mut next = Instant::now();
+            loop {
+                sh.notify_dcs(&su, sh.dcs.step(Instant::now()));
+                // seconds that were missed, as when the computer slept, are not caught up on
+                next = (next + Duration::from_secs(1)).max(Instant::now());
+                std::thread::sleep(next.saturating_duration_since(Instant::now()));
+            }
+        }).unwrap();
+
     let args = Arc::new(a);
     let sh = shared.clone();
     let ar = args.clone();
@@ -254,7 +267,6 @@ fn publisher(sh: Arc<Shared>, mut sim: sim::Sim, subs: Arc<SubscriptionCache>, a
 
     let period = Duration::from_millis(a.fast_ms);
     let mut next = Instant::now();
-    let mut dcs_next = next;
     let mut tick: u64 = 0;
     let (mut writes, mut step_s, mut pub_s, mut late, mut stat_ticks) = (0u64, 0f64, 0f64, 0u64, 0u64);
     let mut last_stats = Instant::now();
@@ -270,12 +282,6 @@ fn publisher(sh: Arc<Shared>, mut sim: sim::Sim, subs: Arc<SubscriptionCache>, a
         next += period;
         let t0 = Instant::now();
         let now = epoch_s();
-
-        // the link to a supervisory controller goes by the second, whatever the tick
-        if t0 >= dcs_next {
-            dcs_next = t0 + Duration::from_millis(990);
-            sh.notify_dcs(&subs, sh.dcs.step(t0));
-        }
 
         // client setpoint writes since the last tick
         for (pos, v) in std::mem::take(&mut *sh.sp_writes.lock().unwrap()) {
